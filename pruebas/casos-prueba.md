@@ -8,8 +8,9 @@
 - Proyecto Jira complementario: ATDEMO.
 - Automatización principal: AUTO-OPS-01-PrimeraRespuesta.
 - Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
+- Automatización de pruebas: TEST-OPS-01-Contingencia.
 - Agente: ROVO-OPS-PrimeraRespuesta.
-- Tipo de pruebas: funcionales, de integración y de regresión.
+- Tipo de pruebas: funcionales, de integración, de regresión y de contingencia controlada.
 
 ## 2. Objetivo
 
@@ -31,6 +32,16 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 - Condición de inclusión configurada en la automatización principal.
 - Permiso para que otras automatizaciones desencadenen la automatización principal.
 - Permisos necesarios para consultar documentación, crear tickets, vincular solicitudes y publicar comentarios.
+
+### Precondiciones específicas de contingencia
+
+- Copia independiente de la automatización principal, denominada TEST-OPS-01-Contingencia.
+- Desencadenador manual restringido al grupo autorizado y a la consulta JQL `project = OPDEMO AND key = OPDEMO-16`.
+- Ticket OPDEMO-16 con origen Directa.
+- Entrada manual obligatoria `respuestaSimulada`, accesible mediante `{{userInputs.respuestaSimulada}}`.
+- Sustitución de la ejecución de Rovo por una respuesta simulada y extracción de sus atributos mediante variables de procesamiento.
+- Todas las ramas de la automatización de pruebas configuradas exclusivamente como notas internas.
+- Habilitación temporal durante las pruebas y deshabilitación al finalizar.
 
 ## 4. Casos de prueba
 
@@ -142,7 +153,7 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 - Requerimiento asociado: RNF-06.
 - Objetivo: verificar el comportamiento de la automatización ante resultados no válidos.
 - Entrada: respuesta incompleta, inválida o que no cumple las condiciones establecidas.
-- Procedimiento: provocar de manera controlada un resultado no válido y revisar el flujo de ejecución.
+- Procedimiento: ejecutar TEST-OPS-01-Contingencia con una respuesta simulada que no cumpla las condiciones de las ramas IF y ELSE IF; revisar la auditoría y la nota interna. El caso CP-OPS-23 especifica la combinación inconsistente utilizada. Las respuestas incompletas o con JSON malformado constituyen variantes adicionales que requieren validación independiente.
 - Resultado esperado: generación de una nota interna solicitando revisión manual, sin publicar información al cliente.
 
 ### CP-OPS-11: Actualización de la base de conocimiento
@@ -270,6 +281,88 @@ Las notas internas y los mensajes de confirmación de recepción no se considera
   4. Revisar la actividad del ticket.
 - Resultado esperado: la solicitud no supera la condición de inclusión y permanece disponible para la atención manual, sin ejecución de Rovo.
 
+### CP-OPS-21: Validación controlada de la rama de respuesta pública
+
+- Requerimientos asociados: RF-04, RF-09, RNF-02 y RNF-06.
+- Tipo de prueba: controlada, con respuesta simulada.
+- Objetivo: verificar la extracción de atributos y la selección de la rama IF ante una respuesta compatible con GU2.
+- Automatización: TEST-OPS-01-Contingencia.
+- Ticket: OPDEMO-16.
+- Entrada:
+
+```json
+{
+  "tipo_respuesta": "PUBLICA",
+  "clasificacion_documental": "GU2",
+  "categoria": "Prueba de control",
+  "documento": "CHG-OPE-GU2-0001_PRUEBA",
+  "url_documento": null,
+  "respuesta": "Respuesta funcional simulada para validar el procesamiento del JSON."
+}
+```
+
+- Procedimiento:
+  1. Ejecutar manualmente la automatización e ingresar el JSON.
+  2. Revisar la extracción de los atributos en la auditoría.
+  3. Verificar la ejecución de la rama IF.
+  4. Comprobar el contenido de la nota identificada como PRUEBA DE CONTINGENCIA - RAMA PUBLICA y su visibilidad interna.
+- Resultado esperado: selección de IF y generación de una nota interna con el contenido simulado, sin publicar una respuesta al cliente.
+
+### CP-OPS-22: Validación controlada de la rama de nota interna
+
+- Requerimientos asociados: RF-05, RF-07, RF-09, RNF-02 y RNF-06.
+- Tipo de prueba: controlada, con respuesta simulada.
+- Objetivo: verificar la selección de ELSE IF y la construcción de una nota interna.
+- Automatización: TEST-OPS-01-Contingencia.
+- Ticket: OPDEMO-16.
+- Entrada:
+
+```json
+{
+  "tipo_respuesta": "INTERNA",
+  "clasificacion_documental": "GU1",
+  "categoria": "Gestion de usuarios",
+  "documento": "CHG-OPE-GU1-0002_PRUEBA",
+  "url_documento": null,
+  "respuesta": "La solicitud requiere la intervencion de un analista de Operaciones. Respuesta interna simulada para validar la rama ELSE IF."
+}
+```
+
+- Procedimiento:
+  1. Ejecutar manualmente la automatización e ingresar el JSON.
+  2. Revisar los atributos recuperados en la auditoría.
+  3. Verificar la selección de ELSE IF.
+  4. Comprobar la nota identificada como PRUEBA DE CONTINGENCIA - RAMA INTERNA, su clasificación, contenido, referencia documental simulada y visibilidad.
+- Resultado esperado: generación de una nota interna con clasificación GU1, contenido y referencia simulada, solicitando revisión del analista. El enlace permanece vacío por tratarse de un valor nulo.
+
+### CP-OPS-23: Validación controlada de la rama de contingencia
+
+- Requerimientos asociados: RF-07, RF-09, RNF-02 y RNF-06.
+- Tipo de prueba: negativa controlada, con respuesta simulada.
+- Objetivo: verificar que una combinación incompatible entre tipo de respuesta y clasificación documental no sea aceptada por las ramas IF o ELSE IF.
+- Automatización: TEST-OPS-01-Contingencia.
+- Ticket: OPDEMO-16.
+- Entrada:
+
+```json
+{
+  "tipo_respuesta": "PUBLICA",
+  "clasificacion_documental": "GU1",
+  "categoria": "Gestion de usuarios",
+  "documento": "CHG-OPE-GU1-0002_PRUEBA",
+  "url_documento": null,
+  "respuesta": "Respuesta inconsistente simulada para validar el mecanismo de contingencia."
+}
+```
+
+- Procedimiento:
+  1. Ejecutar manualmente la automatización e ingresar el JSON.
+  2. Verificar que los atributos PUBLICA y GU1 se recuperen correctamente.
+  3. Comprobar que IF y ELSE IF no satisfacen sus condiciones.
+  4. Verificar la ejecución de ELSE y la nota interna identificada como PRUEBA DE CONTINGENCIA - RAMA ELSE.
+  5. Comprobar que no se publica información al cliente y que el ticket permanece pendiente de atención.
+- Resultado esperado: generación de una nota interna indicando que no fue posible validar el resultado y que se requiere revisión manual por un analista de Operaciones.
+
 ## 5. Criterios de evaluación
 
 - APROBADO: el resultado obtenido coincide con el resultado esperado.
@@ -287,7 +380,9 @@ Las pruebas deberán respaldarse mediante:
 - Capturas de los comentarios públicos e internos.
 - Referencias a la documentación consultada.
 - Registro de incidencias y acciones correctivas.
+- JSON de entrada simulados, registros de auditoría y notas internas de las pruebas de contingencia.
 
 ## 7. Consideraciones
 
 La ejecución de estas pruebas en el ambiente DEMO permite validar la viabilidad funcional de la solución. Sus resultados no reemplazan las pruebas requeridas para la implementación definitiva en el ambiente corporativo de Chattigo.
+Las pruebas CP-OPS-21 a CP-OPS-23 verifican la lógica de selección de ramas en una copia controlada del flujo. No acreditan por sí solas la ejecución real de Rovo, la existencia de los documentos simulados, la publicación efectiva de respuestas públicas ni la gestión de errores que interrumpan el flujo antes de evaluar sus condiciones. Sus tiempos y notas internas no se incluyen en el indicador de primera respuesta funcional. La automatización de pruebas debe permanecer deshabilitada fuera de las sesiones de validación.

@@ -7,10 +7,10 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 
 ### Pendiente
 
-- Verificación de los valores dinámicos del comentario de escalamiento.
-- Validación de solicitudes sin origen identificado.
-- Prueba de regresión del escenario SIN_DOCUMENTACION.
-- Pruebas controladas del bloque de contingencia.
+- Consolidación de la evidencia de los valores dinámicos del comentario de escalamiento (comprobación funcional informada como exitosa).
+- Consolidación de la evidencia de exclusión de solicitudes sin origen identificado (prueba informada como exitosa).
+- Consolidación de la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16.
+- Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
 - Validación de actualización de la base de conocimiento.
 - Pruebas de seguridad y permisos.
 - Evaluación cuantitativa de la calidad de las respuestas automatizadas.
@@ -19,6 +19,62 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 - Pruebas finales de integración.
 - Consolidación de la versión 1.0.0-demo.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [0.3.0-demo] – 2026-12-22
+
+### Incorporado
+
+- Automatización temporal TEST-OPS-01-Contingencia, derivada de la lógica de la automatización principal.
+- Desencadenador manual restringido al ticket OPDEMO-16, con origen Directa y entrada obligatoria respuestaSimulada.
+- Procesamiento de respuestas JSON simuladas y registros de auditoría para verificar los atributos extraídos.
+- Casos CP-OPS-21, CP-OPS-22 y CP-OPS-23, asociados a las tres ramas condicionales.
+- Exportación del JSON de la automatización temporal en estado deshabilitado.
+
+### Correcciones realizadas
+
+- INC-OPS-004: sustitución de asObject por jsonStringToObject() para interpretar la entrada de texto simulada.
+- INC-OPS-005: utilización de las variables extraídas en las condiciones y comentarios de prueba, evitando contenido vacío.
+- INC-OPS-006: ajuste de la prevención de comentarios duplicados en la acción de prueba correspondiente para permitir la repetición controlada.
+- Las correcciones anteriores se aplicaron a la automatización temporal, sin modificar la automatización principal.
+
+### Validación
+
+| Caso | Ticket | Escenario | Rama | Resultado |
+|------|--------|-----------|------|-----------|
+| CP-OPS-21 | OPDEMO-16 | PUBLICA + GU2 | IF | Aprobado |
+| CP-OPS-22 | OPDEMO-16 | INTERNA + GU1 | ELSE IF | Aprobado |
+| CP-OPS-23 | OPDEMO-16 | PUBLICA + GU1 | ELSE | Aprobado |
+
+- CP-OPS-10 aprobado para el escenario de respuesta inconsistente, utilizando la misma evidencia de CP-OPS-23.
+- Las tres ramas generaron exclusivamente notas internas; no se publicaron respuestas simuladas al cliente.
+- Deshabilitación de TEST-OPS-01-Contingencia al finalizar las pruebas.
+- Se informó además la comprobación exitosa del enlace dinámico del escalamiento, la exclusión de solicitudes sin origen y la regresión SIN_DOCUMENTACION. Se mantiene pendiente consolidar sus evidencias y reconciliar los estados del registro de resultados cuando corresponda.
+
+### Indicadores de validación
+
+- Casos definidos: 23.
+- Casos aprobados: 17 (73,91 %).
+- Casos con validación parcial: 1 (4,35 %).
+- Casos pendientes: 5 (21,74 %).
+- Casos con estado final fallido: 0.
+- Incidencias técnicas registradas y corregidas: 6 de 6.
+- Escenarios controlados de contingencia aprobados: 3 de 3.
+
+Los indicadores reproducen el estado documentado en pruebas/resultados-demo.md. CP-OPS-10 y CP-OPS-23 comparten evidencia y no representan ejecuciones independientes. Los porcentajes no representan el avance de la implementación corporativa.
+
+### Artefactos técnicos incorporados o actualizados
+
+- automatizaciones/automatizaciones_TEST-OPS-01-Contingencia.json
+- automatizaciones/configuracion-flujo.md
+- automatizaciones/smart-values.md
+- pruebas/casos-prueba.md
+- pruebas/resultados-demo.md
+- documentacion/registro-incidencias.md
+- CHANGELOG.md
+
+### Consideraciones de alcance
+
+Las pruebas controladas validan la lógica condicional de la automatización temporal mediante entradas simuladas. No acreditan una caída real de Rovo, la gestión de todas las respuestas inválidas ni la existencia de los documentos ficticios utilizados. Las notas internas de prueba se excluyen del KPI de primera respuesta funcional. La implementación corporativa continúa pendiente.
 
 ## [0.2.0-demo] – 2026-12-22
 

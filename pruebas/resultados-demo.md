@@ -10,6 +10,7 @@
 - Proyecto Jira complementario: ATDEMO.
 - Automatización principal: AUTO-OPS-01-PrimeraRespuesta.
 - Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
+- Automatización de prueba: TEST-OPS-01-Contingencia (deshabilitada al finalizar).
 - Agente: ROVO-OPS-PrimeraRespuesta.
 - Versión inicial de referencia: 0.1.0-demo.
 
@@ -32,7 +33,7 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-07 | Nota interna con documentación                            | APROBADO           |
 | CP-OPS-08 | Generación de respuesta pública                           | APROBADO           |
 | CP-OPS-09 | Ausencia de documentación                                 | APROBADO           |
-| CP-OPS-10 | Ejecución del bloque de contingencia                      | VALIDACIÓN PARCIAL |
+| CP-OPS-10 | Ejecución del bloque de contingencia                      | APROBADO           |
 | CP-OPS-11 | Actualización de la base de conocimiento                  | PENDIENTE          |
 | CP-OPS-12 | Seguridad y permisos                                      | PENDIENTE          |
 | CP-OPS-13 | Medición de tiempos de respuesta                          | PENDIENTE          |
@@ -43,6 +44,9 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-18 | Regresión del procesamiento de solicitudes directas GU1   | APROBADO           |
 | CP-OPS-19 | Regresión del procesamiento de solicitudes directas GU2   | APROBADO           |
 | CP-OPS-20 | Exclusión de solicitudes sin origen identificado          | PENDIENTE          |
+| CP-OPS-21 | Validación controlada PUBLICA + GU2                        | APROBADO           |
+| CP-OPS-22 | Validación controlada INTERNA + GU1                        | APROBADO           |
+| CP-OPS-23 | Validación controlada PUBLICA + GU1                        | APROBADO           |
 
 ## 4. Resultados detallados
 
@@ -139,18 +143,17 @@ Incidencia asociada: INC-OPS-002.
 - Tipo de respuesta: INTERNA.
 - Resultado obtenido: generación de una nota interna informando la ausencia de documentación y la necesidad de intervención de un analista.
 - Ticket de prueba inicial: pendiente de identificar en las evidencias históricas.
-- Evidencia: EV-DEMO-09.
+- Ticket de regresión: OPDEMO-16 (22/12/2026), solicitud de integración personalizada con ERP-DEMO-X99. Se observa nota interna real con clasificación SIN_DOCUMENTACION, sin referencia documental y con solicitud de revisión por un analista.
+- Evidencia: EV-DEMO-09 y captura de OPDEMO-16 anterior a las notas simuladas.
 - Estado: APROBADO.
 
 ### CP-OPS-10: Ejecución del bloque de contingencia
 
-Resultado obtenido: durante las pruebas iniciales, la automatización ejecutó el bloque de contingencia cuando la condición de clasificación documental no fue satisfecha.
+Resultado inicial: la automatización ejecutó el bloque de contingencia cuando la condición de clasificación documental no fue satisfecha, generando una nota interna de revisión manual.
 
-Se observó la generación de una nota interna solicitando revisión manual.
+Validación complementaria: el 22/12/2026 se ejecutó TEST-OPS-01-Contingencia sobre OPDEMO-16 con un JSON válido sintácticamente, pero inconsistente en su clasificación (PUBLICA + GU1). Se verificó la ejecución de ELSE y la publicación de una nota interna, sin respuesta al cliente. Véase CP-OPS-23.
 
-Estado: VALIDACIÓN PARCIAL.
-
-Queda pendiente la ejecución de pruebas controladas con diferentes respuestas inválidas o incompletas.
+Estado: APROBADO para el escenario controlado definido. Las variantes con JSON malformado, campos incompletos o fallo de ejecución del agente requieren pruebas independientes.
 
 ### CP-OPS-11: Actualización de la base de conocimiento
 
@@ -309,6 +312,44 @@ Queda pendiente comprobar si la configuración del campo permite generar este es
 
 Estado: PENDIENTE.
 
+### CP-OPS-21: Validación controlada de respuesta PUBLICA + GU2
+
+- Fecha: 22/12/2026.
+- Ticket: OPDEMO-16.
+- Automatización: TEST-OPS-01-Contingencia.
+- Hora de inicio: 10:12:40; acción de comentario: 10:12:42.
+- ID de auditoría: `54f9ef0f-d869-4bc9-9b75-23309cfdfdd6`.
+- Tiempo total mostrado por Jira: 0,40 segundos.
+- Entrada: PUBLICA, GU2, documento CHG-OPE-GU2-0001_PRUEBA, URL nula y respuesta funcional simulada.
+- Resultado: extracción correcta de los atributos, ejecución de IF y nota interna con el encabezado [PRUEBA DE CONTINGENCIA - RAMA PUBLICA] y el contenido simulado completo.
+- Estado: APROBADO.
+
+### CP-OPS-22: Validación controlada de respuesta INTERNA + GU1
+
+- Fecha: 22/12/2026.
+- Ticket: OPDEMO-16.
+- Automatización: TEST-OPS-01-Contingencia.
+- Hora de inicio: 10:14:34; acción de comentario: 10:14:37.
+- ID de auditoría: `69888432-5928-401d-8935-d2c5a733c0b8`.
+- Tiempo total mostrado por Jira: 0,30 segundos.
+- Entrada: INTERNA, GU1, documento CHG-OPE-GU1-0002_PRUEBA, URL nula y respuesta simulada de apoyo al analista.
+- Resultado: ejecución de ELSE IF y nota interna con clasificación GU1, contenido, referencia documental simulada y solicitud de revisión manual. El enlace vacío es coherente con el valor nulo de entrada.
+- Estado: APROBADO.
+
+### CP-OPS-23: Validación controlada de respuesta inconsistente PUBLICA + GU1
+
+- Fecha: 22/12/2026.
+- Ticket: OPDEMO-16.
+- Automatización: TEST-OPS-01-Contingencia.
+- Hora de inicio: 10:17:13; acción de comentario: 10:17:16.
+- ID de auditoría: `860d57e6-4f56-4283-ada4-c39d9e2b9ed9`.
+- Tiempo total mostrado por Jira: 0,31 segundos.
+- Entrada: PUBLICA, GU1, documento CHG-OPE-GU1-0002_PRUEBA, URL nula y respuesta inconsistente simulada.
+- Resultado: las condiciones IF y ELSE IF no se cumplieron; ELSE generó una nota interna indicando que no fue posible validar el resultado y solicitando revisión manual. El ticket permaneció esperando por ayuda.
+- Estado: APROBADO.
+
+Las tres ejecuciones finalizaron con éxito según la auditoría. Todas las ramas de la copia de prueba publicaron exclusivamente notas internas; no se ejecutó Rovo ni se consultó Confluence durante estas simulaciones. Los documentos con sufijo PRUEBA son datos ficticios. Los tiempos mostrados por Jira no representan tiempos de primera respuesta funcional. La automatización fue deshabilitada y exportada al finalizar.
+
 ## 5. Registro de incidencias
 
 | Identificador     | Problema                                                                     | Acción correctiva                                                                  | Estado    |
@@ -320,6 +361,14 @@ Estado: PENDIENTE.
 El detalle histórico de las incidencias iniciales se encuentra disponible en el archivo documentacion/registro-incidencias.md.
 
 La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas complementarias del 22/12/2026.
+
+### Incidencias observadas durante las pruebas de contingencia
+
+- Extracción vacía de atributos al utilizar asObject sobre el texto simulado: se corrigió mediante jsonStringToObject() para la entrada manual.
+- Comentario de la rama IF sin contenido dinámico: se corrigió utilizando `{{contenidoRespuesta}}` en lugar de `{{respuestaPrueba.asObject.respuesta}}`.
+- Supresión de comentarios repetidos durante las iteraciones: la auditoría registró que no se añadió un comentario nuevo. Las ejecuciones finales permitieron comprobar la publicación de las notas esperadas.
+
+Estas observaciones corresponden a la copia de prueba y no sustituyen las incidencias históricas de la automatización principal. Su numeración definitiva se conciliará con documentacion/registro-incidencias.md.
 
 ## 6. Indicadores de ejecución
 
@@ -333,7 +382,7 @@ La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas compl
 - Casos con estado final fallido: 0.
 - Porcentaje de casos aprobados: 50 %.
 
-### Resultados actualizados
+### Resultados complementarios previos a la contingencia
 
 - Fecha: 22/12/2026.
 - Casos de prueba definidos: 20.
@@ -346,7 +395,7 @@ La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas compl
 - Escenarios funcionales principales validados inicialmente: 3 de 3.
 - Escenarios de regresión ejecutados y aprobados: 2 de 2.
 
-### Distribución de resultados
+### Distribución previa a la contingencia
 
 | Estado             | Cantidad | Porcentaje |
 |--------------------|----------|------------|
@@ -357,6 +406,22 @@ La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas compl
 | Total              | 20       | 100 %      |
 
 El porcentaje de casos aprobados corresponde al 65 % del plan de pruebas actualizado.
+
+### Resultados actualizados tras las pruebas de contingencia
+
+- Fecha: 22/12/2026.
+- Escenarios controlados aprobados: 3 de 3.
+- Casos definidos: 23.
+
+| Estado | Cantidad | Porcentaje |
+|--------|----------|------------|
+| Aprobado | 17 | 73,91 % |
+| Validación parcial | 1 | 4,35 % |
+| Pendiente | 5 | 21,74 % |
+| Fallido | 0 | 0 % |
+| Total | 23 | 100 % |
+
+CP-OPS-10 y CP-OPS-23 comparten evidencia; no representan dos ejecuciones independientes. Los intentos de ajuste previos no se contabilizan como casos adicionales ni como estados finales fallidos.
 
 Este indicador representa exclusivamente la proporción de casos de prueba aprobados. No constituye un porcentaje de avance de la implementación corporativa ni del cumplimiento total de los requerimientos.
 
@@ -398,11 +463,21 @@ Este indicador representa exclusivamente la proporción de casos de prueba aprob
 | Visualización de la respuesta pública de OPDEMO-14              | CP-OPS-08 y CP-OPS-19      |
 | Registro de auditoría de OPDEMO-14                              | CP-OPS-02 y CP-OPS-19      |
 
+### Evidencias de contingencia y regresión SIN_DOCUMENTACION
+
+| Evidencia | Caso relacionado |
+|-----------|------------------|
+| Nota interna real SIN_DOCUMENTACION de OPDEMO-16 | CP-OPS-09 |
+| Auditoría y nota interna de las 10:12:40 | CP-OPS-21 |
+| Auditoría y nota interna de las 10:14:34 | CP-OPS-22 |
+| Auditoría y nota interna de las 10:17:13 | CP-OPS-10 y CP-OPS-23 |
+| Exportación JSON de TEST-OPS-01-Contingencia en estado DISABLED | CP-OPS-21 a CP-OPS-23 |
+
 Las referencias deberán asociarse a las capturas efectivamente disponibles.
 
 ## 8. Validaciones pendientes
 
-- Pruebas controladas del bloque de contingencia.
+- Variantes adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente (no cubiertas por la simulación aprobada).
 - Validación de actualización de la base de conocimiento.
 - Validación exhaustiva de seguridad y permisos.
 - Evaluación cuantitativa de la calidad de las respuestas.
@@ -410,7 +485,7 @@ Las referencias deberán asociarse a las capturas efectivamente disponibles.
 - Validación del cálculo del tiempo promedio de primera respuesta funcional.
 - Verificación de los valores dinámicos del comentario de escalamiento.
 - Validación del comportamiento de solicitudes sin origen identificado.
-- Prueba de regresión del escenario SIN_DOCUMENTACION después de las últimas modificaciones.
+- Conservar la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16 junto con la nota interna real ya observada.
 - Ejecución de pruebas en el ambiente corporativo.
 
 ## 9. Conclusión
@@ -423,6 +498,8 @@ Las pruebas complementarias permitieron verificar el mecanismo de escalamiento e
 
 Asimismo, las pruebas de regresión permitieron comprobar que las modificaciones realizadas no afectaron la generación de notas internas con documentación GU1 ni la generación de respuestas públicas GU2.
 
+Las pruebas controladas posteriores confirmaron la selección de las tres ramas de la copia de contingencia, incluida la derivación a revisión manual ante una clasificación inconsistente. No acreditan por sí solas la disponibilidad de Rovo ni la seguridad exhaustiva del flujo principal.
+
 Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
 
 La implementación en el ambiente productivo de Chattigo permanece pendiente debido a restricciones de permisos, aprobaciones y cambios de prioridades organizacionales.
@@ -433,6 +510,6 @@ Por consiguiente, todavía no es posible determinar el impacto real de la soluci
 
 Los resultados fueron documentados retrospectivamente en el repositorio Git, utilizando las pruebas ejecutadas y los registros de auditoría disponibles durante la implementación DEMO.
 
-Las configuraciones de ambas automatizaciones se encuentran respaldadas mediante archivos JSON exportados desde Jira Automation.
+Las configuraciones de las tres automatizaciones se encuentran respaldadas mediante archivos JSON exportados desde Jira Automation.
 
 El control de versiones permite registrar progresivamente las nuevas funcionalidades, pruebas, correcciones y modificaciones realizadas durante las diferentes etapas del proyecto.

@@ -113,6 +113,78 @@ Posteriormente, se ejecutaron pruebas adicionales para verificar que la correcci
 
 **Estado:** corregido y validado en ambiente DEMO para los escenarios evaluados.
 
+## INC-OPS-004 – Interpretación del JSON simulado
+
+**Componente:** Jira Automation – TEST-OPS-01-Contingencia.
+
+**Fecha de identificación y corrección:** 22/12/2026.
+
+**Ticket:** OPDEMO-16.
+
+**Problema detectado:** el registro de auditoría mostraba el JSON completo recibido, pero los cinco atributos extraídos aparecían vacíos. La prueba positiva ejecutaba la rama ELSE en lugar de IF.
+
+**Causa identificada:** la propiedad `asObject` utilizada sobre la variable de texto `respuestaPrueba` no recuperaba los atributos en este contexto. La entrada manual es distinta de la respuesta nativa del agente Rovo.
+
+**Acción correctiva:** utilizar `jsonStringToObject()` sobre la entrada manual y almacenar los atributos en variables independientes:
+
+| Variable | Smart Value |
+|---|---|
+| tipoRespuesta | `{{jsonStringToObject(userInputs.respuestaSimulada).tipo_respuesta}}` |
+| clasificacionDocumental | `{{jsonStringToObject(userInputs.respuestaSimulada).clasificacion_documental}}` |
+| contenidoRespuesta | `{{jsonStringToObject(userInputs.respuestaSimulada).respuesta}}` |
+| documentoReferencia | `{{jsonStringToObject(userInputs.respuestaSimulada).documento}}` |
+| urlDocumento | `{{jsonStringToObject(userInputs.respuestaSimulada).url_documento}}` |
+
+Las condiciones IF y ELSE IF se adaptaron para utilizar las variables extraídas. La automatización principal conserva `agentResponse.asObject`.
+
+**Resultado:** extracción correcta de los atributos, incluyendo el valor vacío esperado para una URL nula, y selección correcta de las tres ramas en los escenarios evaluados.
+
+**Casos de prueba asociados:** CP-OPS-10, CP-OPS-21, CP-OPS-22 y CP-OPS-23.
+
+**Estado:** corregido y validado en ambiente DEMO.
+
+## INC-OPS-005 – Contenido vacío en comentarios simulados
+
+**Componente:** Jira Automation – TEST-OPS-01-Contingencia.
+
+**Fecha de identificación y corrección:** 22/12/2026.
+
+**Ticket:** OPDEMO-16.
+
+**Problema detectado:** la rama IF se ejecutaba correctamente y generaba una nota interna, pero el contenido de la respuesta no aparecía en el comentario.
+
+**Causa identificada:** las acciones de comentario conservaban referencias a `respuestaPrueba.asObject`, aunque las variables ya se habían corregido.
+
+**Acción correctiva:** sustituir las referencias anteriores por `{{contenidoRespuesta}}` en la rama IF y por `{{clasificacionDocumental}}`, `{{contenidoRespuesta}}`, `{{documentoReferencia}}` y `{{urlDocumento}}` en ELSE IF.
+
+**Resultado:** las notas internas de ambas ramas mostraron el contenido simulado esperado. La URL vacía fue coherente con el valor nulo de entrada.
+
+**Casos de prueba asociados:** CP-OPS-21 y CP-OPS-22.
+
+**Estado:** corregido y validado en ambiente DEMO.
+
+## INC-OPS-006 – Supresión de comentarios en ejecuciones repetidas
+
+**Componente:** Jira Automation – TEST-OPS-01-Contingencia.
+
+**Fecha de identificación y corrección:** 22/12/2026.
+
+**Ticket:** OPDEMO-16.
+
+**Problema detectado:** durante la repetición de la prueba positiva, la auditoría registraba la ejecución de la rama IF, pero no se incorporaba una nueva nota interna.
+
+**Causa identificada:** comportamiento asociado a la opción de prevención de comentarios duplicados en la acción de comentario de prueba.
+
+**Acción correctiva:** desactivar dicha opción en la acción de prueba correspondiente y repetir la ejecución con el mismo JSON. Se conservó la visibilidad interna de los comentarios y la restricción al ticket OPDEMO-16.
+
+**Resultado:** se generó una nueva nota interna con el contenido completo y se aprobó la prueba positiva. Posteriormente se validaron las ramas ELSE IF y ELSE.
+
+**Casos de prueba asociados:** CP-OPS-21; antecedente de las validaciones CP-OPS-22 y CP-OPS-23.
+
+**Estado:** corregido y validado en ambiente DEMO.
+
+La prevención de duplicados es una medida de configuración, no una falla intrínseca de Jira. El ajuste se realizó exclusivamente para facilitar la repetición de pruebas controladas.
+
 ## Resumen de incidencias
 
 | Identificador | Componente             | Fecha      | Estado    |
@@ -120,11 +192,14 @@ Posteriormente, se ejecutaron pruebas adicionales para verificar que la correcci
 | INC-OPS-001   | Jira Automation – Rovo | 29/11/2026 | Corregido |
 | INC-OPS-002   | Jira Automation        | 29/11/2026 | Corregido |
 | INC-OPS-003   | Jira Automation        | 22/12/2026 | Corregido |
+| INC-OPS-004   | Jira Automation – Pruebas | 22/12/2026 | Corregido |
+| INC-OPS-005   | Jira Automation – Pruebas | 22/12/2026 | Corregido |
+| INC-OPS-006   | Jira Automation – Pruebas | 22/12/2026 | Corregido |
 
 ### Indicadores
 
-- Total de incidencias identificadas: 3.
-- Incidencias corregidas: 3.
+- Total de incidencias identificadas: 6.
+- Incidencias corregidas: 6.
 - Incidencias abiertas registradas: 0.
 - Porcentaje de corrección de incidencias registradas: 100 %.
 
@@ -136,10 +211,13 @@ Las incidencias INC-OPS-001 e INC-OPS-002 fueron identificadas y corregidas ante
 
 La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas complementarias del 22/12/2026, después de iniciar el control de versiones del proyecto.
 
+Las incidencias INC-OPS-004 a INC-OPS-006 corresponden a la automatización temporal de contingencia, deshabilitada después de las pruebas. No acreditan una caída real del servicio Rovo ni modifican el KPI de primera respuesta funcional.
+
 La configuración corregida se encuentra respaldada mediante los archivos JSON exportados desde Jira Automation:
 
 - automatizaciones/automatizaciones_AUTO-OP-01-PrimeraRespuesta.json
 - automatizaciones/automatizaciones_AUTO-AT-01-EscalamientoOperaciones.json
+- automatizaciones/automatizaciones_TEST-OPS-01-Contingencia.json
 
 Los resultados de las pruebas asociadas se encuentran documentados en:
 

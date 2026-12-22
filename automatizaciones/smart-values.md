@@ -7,6 +7,7 @@ Centralizar la documentación de las variables, valores inteligentes y expresion
 
 - AUTO-OPS-01-PrimeraRespuesta.
 - AUTO-AT-01-EscalamientoOperaciones.
+- TEST-OPS-01-Contingencia.
 
 ## 1. Flujo AUTO-OPS-01-PrimeraRespuesta
 
@@ -142,16 +143,100 @@ La solicitud queda pendiente de atención por parte del equipo de Operaciones.
 
 El campo Origen de la solicitud se establece durante la creación del ticket, permitiendo que el flujo de primeras respuestas funcionales identifique y excluya las solicitudes escaladas.
 
-## 3. Convenciones de nomenclatura
+## 3. Flujo TEST-OPS-01-Contingencia
+
+### Entrada y variables de procesamiento
+
+El desencadenador manual solicita un campo obligatorio de tipo párrafo llamado `respuestaSimulada`. La prueba está restringida mediante JQL a `project = OPDEMO AND key = OPDEMO-16` y requiere origen Directa.
+
+| Variable | Smart Value |
+|---|---|
+| respuestaPrueba | `{{userInputs.respuestaSimulada}}` |
+| tipoRespuesta | `{{jsonStringToObject(userInputs.respuestaSimulada).tipo_respuesta}}` |
+| clasificacionDocumental | `{{jsonStringToObject(userInputs.respuestaSimulada).clasificacion_documental}}` |
+| contenidoRespuesta | `{{jsonStringToObject(userInputs.respuestaSimulada).respuesta}}` |
+| documentoReferencia | `{{jsonStringToObject(userInputs.respuestaSimulada).documento}}` |
+| urlDocumento | `{{jsonStringToObject(userInputs.respuestaSimulada).url_documento}}` |
+
+La variable `respuestaPrueba` conserva el texto de entrada para auditoría. La función `jsonStringToObject()` procesa directamente la entrada manual. A diferencia de la automatización principal, no existe una respuesta real del agente Rovo en este flujo.
+
+### Condiciones de validación
+
+| Rama | Smart Value | Operador | Valor |
+|---|---|---|---|
+| IF | `{{tipoRespuesta}}` | Igual a | PUBLICA |
+| IF | `{{clasificacionDocumental}}` | Igual a | GU2 |
+| IF | `{{contenidoRespuesta.trim.length}}` | Mayor que | 0 |
+| IF | `{{documentoReferencia}}` | Coincide con expresión regular | `^CHG-OPE-GU2-.+$` |
+| ELSE IF | `{{tipoRespuesta}}` | Igual a | INTERNA |
+| ELSE IF | `{{clasificacionDocumental}}` | Coincide con expresión regular | `^(GU1\|SIN_DOCUMENTACION\|GU2)$` |
+| ELSE IF | `{{contenidoRespuesta.trim.length}}` | Mayor que | 0 |
+
+Cada bloque exige el cumplimiento conjunto de sus condiciones. ELSE se ejecuta cuando ninguna de las ramas anteriores coincide. La expresión regular comprueba la nomenclatura, no la existencia del documento. La URL no es una condición de selección de rama.
+
+### Construcción de comentarios
+
+Rama IF:
+
+```text
+[PRUEBA DE CONTINGENCIA - RAMA PUBLICA]
+
+{{contenidoRespuesta}}
+```
+
+Rama ELSE IF:
+
+```text
+[PRUEBA DE CONTINGENCIA - RAMA INTERNA]
+
+Análisis preliminar simulado de Rovo.
+
+Clasificación: {{clasificacionDocumental}}
+
+{{contenidoRespuesta}}
+
+Documento de referencia: {{documentoReferencia}}
+
+Enlace: {{urlDocumento}}
+
+Se requiere revisión por parte de un analista de Operaciones.
+```
+
+Rama ELSE:
+
+```text
+[PRUEBA DE CONTINGENCIA - RAMA ELSE]
+
+No fue posible validar el resultado del procesamiento automatizado de Rovo.
+
+Se requiere la revisión manual de la solicitud por parte de un analista de Operaciones.
+```
+
+Las tres acciones generan exclusivamente notas internas (`publicComment: false`). Incluso la rama denominada PUBLICA es una simulación interna. Un valor JSON nulo en `url_documento` se visualizó como un campo vacío durante las pruebas.
+
+### Registros de auditoría
+
+```text
+Ticket: {{issue.key}} Modo de ejecución: PRUEBA DE CONTINGENCIA Respuesta simulada: {{respuestaPrueba}}
+```
+
+```text
+PRUEBA DE CONTINGENCIA TIPO: [{{tipoRespuesta}}] CLASIFICACION: [{{clasificacionDocumental}}] DOCUMENTO: [{{documentoReferencia}}] URL: [{{urlDocumento}}] RESPUESTA: [{{contenidoRespuesta}}]
+```
+
+El flujo se deshabilitó al finalizar las pruebas. No invoca Rovo, no modifica el estado del ticket y sus notas no se incluyen en el KPI de primera respuesta funcional.
+
+## 4. Convenciones de nomenclatura
 
 - Variables de Jira Automation: camelCase.
 - Atributos JSON: snake_case.
 - Identificadores documentales: códigos estandarizados en mayúsculas.
 - Automatizaciones de Operaciones: prefijo AUTO-OPS.
 - Automatizaciones de Atención al Cliente: prefijo AUTO-AT.
+- Automatizaciones de pruebas de Operaciones: prefijo TEST-OPS.
 - Identificadores de proyectos DEMO: OPDEMO y ATDEMO.
 
-## 4. Correcciones técnicas
+## 5. Correcciones técnicas
 
 Durante las pruebas iniciales se identificaron las siguientes incidencias:
 
@@ -161,9 +246,15 @@ Durante las pruebas iniciales se identificaron las siguientes incidencias:
 
 3. El flujo de primeras respuestas funcionales no se desencadenaba cuando la solicitud era creada mediante otra automatización. Se modificó su configuración para permitir que otras automatizaciones y acciones de usuario desencadenen el flujo.
 
+4. En el flujo de contingencia, el uso de `respuestaPrueba.asObject` no recuperaba correctamente los atributos del texto simulado. Se utilizó `jsonStringToObject(userInputs.respuestaSimulada)` directamente para cada atributo.
+
+5. Los comentarios de prueba inicialmente utilizaban expresiones de extracción que no devolvían el contenido esperado. Se reemplazaron por las variables de procesamiento ya calculadas, como `{{contenidoRespuesta}}`.
+
+6. Durante las repeticiones de prueba, Jira omitió comentarios repetidos. La configuración final exportada establece `addCommentOnce: false` en las tres acciones de comentario del flujo de contingencia.
+
 Las correcciones fueron verificadas mediante pruebas funcionales en el ambiente DEMO.
 
-## 5. Reutilización y mantenibilidad
+## 6. Reutilización y mantenibilidad
 
 La extracción de los atributos de la respuesta de Rovo se realiza mediante variables de procesamiento y expresiones Smart Values.
 
@@ -171,9 +262,9 @@ La utilización de una estructura JSON estandarizada facilita la identificación
 
 Los Smart Values utilizados en el flujo de escalamiento permiten reutilizar dinámicamente la información del ticket original y del ticket generado, evitando incorporar identificadores y enlaces estáticos en la configuración.
 
-La separación de responsabilidades entre ambos flujos facilita su mantenimiento, modificación y control de versiones.
+La separación de responsabilidades entre los tres flujos facilita su mantenimiento, modificación y control de versiones.
 
-## 6. Trazabilidad y validación
+## 7. Trazabilidad y validación
 
 La ejecución de los flujos y la evaluación de sus condiciones pueden verificarse mediante los registros de auditoría de Jira Automation.
 
@@ -187,5 +278,15 @@ Las pruebas realizadas el 22 de diciembre de 2026 permitieron verificar:
 - Recuperación de atributos de la respuesta JSON de Rovo.
 - Generación de notas internas con documentación.
 - Generación de respuestas públicas al cliente.
+
+Las pruebas controladas en OPDEMO-16 del 22 de diciembre de 2026 verificaron adicionalmente:
+
+| Hora de inicio | Entrada simulada | Rama | Resultado |
+|---|---|---|---|
+| 10:12:40 | PUBLICA / GU2 | IF | Nota interna con contenido simulado recuperado correctamente. |
+| 10:14:34 | INTERNA / GU1 | ELSE IF | Nota interna con clasificación, contenido y documento. |
+| 10:17:13 | PUBLICA / GU1 | ELSE | Nota interna de contingencia por inconsistencia. |
+
+Estas pruebas validan la extracción de atributos y la selección de ramas con entradas simuladas. No acreditan una recuperación ante una caída real de Rovo ni la existencia de los documentos ficticios.
 
 Queda pendiente verificar directamente en el comentario del ticket original la resolución de los Smart Values createdIssue.key y createdIssue.url.

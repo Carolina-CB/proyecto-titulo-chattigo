@@ -1,0 +1,564 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": 515333533941692,
+      "clientKey": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "name": "TEST-OPS-01-Contingencia",
+      "state": "DISABLED",
+      "description": "Esta es la primera automatización configurada en el espacio de OPDEMO",
+      "authorAccountId": "712020:a42682dc-9993-467a-9e41-d67176e98c16",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+      },
+      "created": 1797943595163,
+      "updated": 1797945134283,
+      "trigger": {
+        "id": "bae47690-69f3-4a46-a74e-051d476292e1",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.manual.trigger.issue",
+        "value": {
+          "inputFromUsers": true,
+          "inputPrompts": [
+            {
+              "inputType": "PARAGRAPH",
+              "displayName": "respuestaSimulada",
+              "required": true,
+              "variableName": "respuestaSimulada",
+              "defaultValue": ""
+            }
+          ],
+          "groups": [
+            "1307b549-5208-4a21-8234-9a47577e93ef"
+          ],
+          "issueFilter": null,
+          "jQLFilter": null
+        },
+        "conditions": [
+          {
+            "id": "8407df5b-45d2-4133-8515-5f0d9d17154e",
+            "parentId": null,
+            "conditionParentId": "bae47690-69f3-4a46-a74e-051d476292e1",
+            "component": "CONDITION",
+            "type": "jira.jql.condition",
+            "value": "project = OPDEMO AND key = OPDEMO-16",
+            "conditions": [],
+            "children": [],
+            "schemaVersion": 1,
+            "connectionId": null,
+            "checksum": null
+          }
+        ],
+        "children": [],
+        "schemaVersion": 3,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "2a00b5ef-e9c0-4192-8dc8-d2f67c750f06",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Origen de la solicitud"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "Directa",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "a40c2250-effd-4532-852b-03e1f04d32b5",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_1797943245612",
+            "name": {
+              "type": "FREE",
+              "value": "respuestaPrueba"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{userInputs.respuestaSimulada}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "72780aba-4f24-410f-bdc5-eae5955075d2",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "Ticket: {{issue.key}} Modo de ejecución: PRUEBA DE CONTINGENCIA Respuesta simulada: {{respuestaPrueba}}",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "de11594d-31b7-4340-a8fd-9b077d486ab8",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_1795982649619",
+            "name": {
+              "type": "FREE",
+              "value": "tipoRespuesta"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{jsonStringToObject(userInputs.respuestaSimulada).tipo_respuesta}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "dc578194-d353-49ca-a9e3-785743db752e",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_1795982672256",
+            "name": {
+              "type": "FREE",
+              "value": "clasificacionDocumental"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{jsonStringToObject(userInputs.respuestaSimulada).clasificacion_documental}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "6e28f889-13bb-4179-89d7-83ef89dd4bfe",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_1795982692769",
+            "name": {
+              "type": "FREE",
+              "value": "contenidoRespuesta"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{jsonStringToObject(userInputs.respuestaSimulada).respuesta}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "2dc06b17-3ba6-4469-b75b-6b895bbcd921",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_1795982708902",
+            "name": {
+              "type": "FREE",
+              "value": "documentoReferencia"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{jsonStringToObject(userInputs.respuestaSimulada).documento}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "a9d665ab-6cae-4598-a2c1-bbe7db40e5d1",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_1795982724488",
+            "name": {
+              "type": "FREE",
+              "value": "urlDocumento"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{jsonStringToObject(userInputs.respuestaSimulada).url_documento}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "e6e95483-7dcc-45a1-90d1-434d3a5c2f4a",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "PRUEBA DE CONTINGENCIA TIPO: [{{tipoRespuesta}}] CLASIFICACION: [{{clasificacionDocumental}}] DOCUMENTO: [{{documentoReferencia}}] URL: [{{urlDocumento}}] RESPUESTA: [{{contenidoRespuesta}}]",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "64af1fc7-e037-4726-b0e4-70d3b7dc82cf",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.condition.container.block",
+          "value": null,
+          "conditions": [],
+          "children": [
+            {
+              "id": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+              "parentId": "64af1fc7-e037-4726-b0e4-70d3b7dc82cf",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [
+                {
+                  "id": "453df1be-d2ec-44f4-81e7-f57212262f14",
+                  "parentId": null,
+                  "conditionParentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{tipoRespuesta}}",
+                    "second": "PUBLICA",
+                    "operator": "EQUALS"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "4ad0da10-ff20-4253-9a2e-8e18c4ed7886",
+                  "parentId": null,
+                  "conditionParentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{clasificacionDocumental}}",
+                    "second": "GU2",
+                    "operator": "EQUALS"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "6b59b32d-bb22-4009-8e1d-1df0e42bcefd",
+                  "parentId": null,
+                  "conditionParentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{contenidoRespuesta.trim.length}}",
+                    "second": "0",
+                    "operator": "GREATER_THAN"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "5c361e5e-37ea-4729-9c9d-01b9d5ca9f40",
+                  "parentId": null,
+                  "conditionParentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{documentoReferencia}}",
+                    "second": "^CHG-OPE-GU2-.+$",
+                    "operator": "REGEX_MATCHES"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "children": [
+                {
+                  "id": "1a673c01-5c2a-4fbc-8d74-cd0ca854f8e0",
+                  "parentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "jira.issue.comment",
+                  "value": {
+                    "comment": "[PRUEBA DE CONTINGENCIA - RAMA PUBLICA]\n\n{{contenidoRespuesta}}",
+                    "publicComment": false,
+                    "commentVisibility": null,
+                    "sendNotifications": true,
+                    "addCommentOnce": false
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 2,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            },
+            {
+              "id": "ba382570-cd93-4cc2-b2a9-6639c292141a",
+              "parentId": "64af1fc7-e037-4726-b0e4-70d3b7dc82cf",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [
+                {
+                  "id": "efa06476-f6d0-49c5-bb60-25bc9973158e",
+                  "parentId": null,
+                  "conditionParentId": "ba382570-cd93-4cc2-b2a9-6639c292141a",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{tipoRespuesta}}",
+                    "second": "INTERNA",
+                    "operator": "EQUALS"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "e1e61142-3ec4-4713-a2f6-268ea544b70c",
+                  "parentId": null,
+                  "conditionParentId": "ba382570-cd93-4cc2-b2a9-6639c292141a",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{clasificacionDocumental}}",
+                    "second": "^(GU1|SIN_DOCUMENTACION|GU2)$",
+                    "operator": "REGEX_MATCHES"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "6da31fd7-2be3-4327-bf25-6b2e0de9d577",
+                  "parentId": null,
+                  "conditionParentId": "ba382570-cd93-4cc2-b2a9-6639c292141a",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{contenidoRespuesta.trim.length}}",
+                    "second": "0",
+                    "operator": "GREATER_THAN"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "children": [
+                {
+                  "id": "979ed37a-d44f-4721-8c2d-bdf2c13ae67a",
+                  "parentId": "ba382570-cd93-4cc2-b2a9-6639c292141a",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "jira.issue.comment",
+                  "value": {
+                    "comment": "[PRUEBA DE CONTINGENCIA - RAMA INTERNA]\n\nAnálisis preliminar simulado de Rovo.\n\nClasificación: {{clasificacionDocumental}}\n\n{{contenidoRespuesta}}\n\nDocumento de referencia: {{documentoReferencia}}\n\nEnlace: {{urlDocumento}}\n\nSe requiere revisión por parte de un analista de Operaciones.",
+                    "publicComment": false,
+                    "commentVisibility": null,
+                    "sendNotifications": true,
+                    "addCommentOnce": false
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 2,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            },
+            {
+              "id": "6cf10687-7d43-43e5-a5ca-a517ffa7dc97",
+              "parentId": "64af1fc7-e037-4726-b0e4-70d3b7dc82cf",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [],
+              "children": [
+                {
+                  "id": "cb6424d7-a2a2-4b96-bb12-1c28fcca2fd1",
+                  "parentId": "6cf10687-7d43-43e5-a5ca-a517ffa7dc97",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "jira.issue.comment",
+                  "value": {
+                    "comment": "[PRUEBA DE CONTINGENCIA - RAMA ELSE]\n\nNo fue posible validar el resultado del procesamiento automatizado de Rovo.\n\nSe requiere la revisión manual de la solicitud por parte de un analista de Operaciones.",
+                    "publicComment": false,
+                    "commentVisibility": null,
+                    "sendNotifications": true,
+                    "addCommentOnce": false
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 2,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            }
+          ],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": true,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": 515388260391711,
+          "ruleIdUuid": "01a29daf-c8b4-7d3c-8221-3b89922fc398",
+          "tagType": "IS_RULE_AN_ORCHESTRATION",
+          "tagValue": "true"
+        },
+        {
+          "id": 515388260391710,
+          "ruleIdUuid": "01a29daf-c8b4-7d3c-8221-3b89922fc398",
+          "tagType": "ORCHESTRATION_VERSION",
+          "tagValue": "6"
+        },
+        {
+          "id": 515388260391712,
+          "ruleIdUuid": "01a29daf-c8b4-7d3c-8221-3b89922fc398",
+          "tagType": "IS_RULE_UPDATED",
+          "tagValue": "true"
+        },
+        {
+          "id": 515388266119395,
+          "ruleIdUuid": "01a29daf-c8b4-7d3c-8221-3b89922fc398",
+          "tagType": "ORCHESTRATION_CONFIG_ID",
+          "tagValue": "4e52dd2d-fe09-11f1-879b-0fd24cbba4b5"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-servicedesk::site/55b2ef54-723b-40da-8204-70e55a0b04a8"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "01a29daf-c8b4-7d3c-8221-3b89922fc398",
+      "partitionId": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "checksum": {
+        "version": 3,
+        "value": "e3bfee7b4fc6d62d1aefbb651313771c61993c411b06140651afc6f1613af500"
+      },
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}
