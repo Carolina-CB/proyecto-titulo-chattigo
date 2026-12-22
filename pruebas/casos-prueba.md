@@ -4,23 +4,33 @@
 
 - Proyecto: Implementación de una Solución Inteligente para la Automatización y Apoyo de Primeras Respuestas Funcionales en la Mesa de Operaciones de Jira en Chattigo.
 - Ambiente: DEMO.
-- Proyecto Jira: OPDEMO.
-- Automatización: AUTO-OPS-01-PrimeraRespuesta.
+- Proyecto Jira principal: OPDEMO.
+- Proyecto Jira complementario: ATDEMO.
+- Automatización principal: AUTO-OPS-01-PrimeraRespuesta.
+- Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
 - Agente: ROVO-OPS-PrimeraRespuesta.
-- Tipo de pruebas: funcionales y de integración.
+- Tipo de pruebas: funcionales, de integración y de regresión.
 
 ## 2. Objetivo
 
-Validar el correcto funcionamiento de la solución mediante pruebas funcionales que permitan verificar la integración entre Jira, Rovo y Confluence, el procesamiento de solicitudes, la clasificación documental y la publicación de comentarios según el escenario identificado.
+Validar el correcto funcionamiento de la solución mediante pruebas funcionales, de integración y de regresión que permitan verificar la interacción entre Jira, Rovo y Confluence, el procesamiento de solicitudes, la clasificación documental y la publicación de comentarios según el escenario identificado.
+
+Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes mediante la diferenciación entre tickets ingresados directamente en la Mesa de Operaciones y tickets escalados desde otras áreas, garantizando el cumplimiento del alcance definido para la solución.
 
 ## 3. Precondiciones
 
-- Espacio de Operaciones configurado en Jira.
+- Espacio de Operaciones y Configuraciones (OPDEMO) configurado en Jira.
+- Espacio de Atención al Cliente (ATDEMO) configurado en Jira.
 - Base de conocimiento disponible en Confluence.
 - Documentación clasificada mediante códigos GU1 y GU2.
 - Agente Rovo configurado y habilitado.
-- Flujo de automatización activo.
-- Permisos necesarios para consultar documentación y publicar comentarios.
+- Automatización principal activa.
+- Automatización de escalamiento activa.
+- Campo personalizado Origen de la solicitud configurado.
+- Valores Directa y Escalada disponibles.
+- Condición de inclusión configurada en la automatización principal.
+- Permiso para que otras automatizaciones desencadenen la automatización principal.
+- Permisos necesarios para consultar documentación, crear tickets, vincular solicitudes y publicar comentarios.
 
 ## 4. Casos de prueba
 
@@ -34,19 +44,37 @@ Validar el correcto funcionamiento de la solución mediante pruebas funcionales 
 
 ### CP-OPS-02: Identificación de tickets automatizables
 
-- Requerimiento asociado: RF-01.
-- Objetivo: verificar que únicamente se procesan tickets incluidos en el alcance del proyecto.
+- Requerimientos asociados: RF-01 y RNF-02.
+- Objetivo: verificar que únicamente se procesan mediante Rovo los tickets incluidos en el alcance del proyecto.
 - Entrada: ticket creado directamente en la Mesa de Operaciones.
-- Procedimiento: crear una solicitud y revisar la ejecución de la automatización.
-- Resultado esperado: procesamiento del ticket cuando cumple los criterios de inclusión.
+- Proyecto: OPDEMO.
+- Origen de la solicitud: Directa.
+- Procedimiento:
+  1. Crear una solicitud directamente en OPDEMO.
+  2. Verificar el valor del campo Origen de la solicitud.
+  3. Consultar el registro de auditoría.
+  4. Verificar la aprobación de la condición de inclusión.
+  5. Comprobar la ejecución del agente Rovo.
+  6. Revisar el comentario generado.
+- Resultado esperado: la solicitud supera la condición de inclusión, es procesada por Rovo y genera una respuesta pública o nota interna según la clasificación documental.
 
 ### CP-OPS-03: Exclusión de tickets fuera del alcance
 
-- Requerimiento asociado: RF-01.
-- Objetivo: verificar que los tickets escalados desde otras áreas no sean procesados por la automatización.
-- Entrada: ticket escalado desde otra área.
-- Procedimiento: simular el ingreso de una solicitud escalada y revisar la auditoría.
-- Resultado esperado: la automatización no genera una primera respuesta para el ticket excluido.
+- Requerimientos asociados: RF-01 y RNF-02.
+- Objetivo: verificar que los tickets escalados desde otras áreas no sean procesados por Rovo.
+- Entrada: ticket escalado desde la Mesa de Atención al Cliente.
+- Proyecto de origen: ATDEMO.
+- Proyecto de destino: OPDEMO.
+- Origen de la solicitud: Escalada.
+- Procedimiento:
+  1. Crear una solicitud en ATDEMO.
+  2. Ejecutar la automatización de escalamiento.
+  3. Verificar la creación del ticket en OPDEMO.
+  4. Comprobar el valor Escalada en el campo Origen de la solicitud.
+  5. Consultar el registro de auditoría de la automatización principal.
+  6. Verificar que el ticket no cumple la condición de inclusión.
+  7. Revisar la actividad y los comentarios del ticket generado.
+- Resultado esperado: la automatización principal se desencadena, pero finaliza al evaluar la condición de origen, sin ejecutar Rovo ni generar respuestas públicas o notas internas. El ticket permanece disponible para la atención del analista.
 
 ### CP-OPS-04: Integración entre Jira y Rovo
 
@@ -150,6 +178,97 @@ Las notas internas y los mensajes de confirmación de recepción no se considera
 - Objetivo: evaluar la pertinencia, coherencia y correspondencia documental de las respuestas automatizadas.
 - Procedimiento: ejecutar una muestra de solicitudes automatizables y contrastar las respuestas generadas con la documentación de Confluence.
 - Resultado esperado: al menos el 90 % de las respuestas evaluadas cumple los criterios de calidad establecidos.
+
+### CP-OPS-15: Exclusión de solicitudes creadas en otros proyectos
+
+- Requerimientos asociados: RF-01 y RNF-02.
+- Objetivo: verificar que la creación de solicitudes en proyectos distintos de OPDEMO no desencadene la automatización principal.
+- Entrada: solicitud creada directamente en ATDEMO.
+- Procedimiento:
+  1. Crear una solicitud en ATDEMO.
+  2. Revisar la actividad del ticket.
+  3. Consultar el registro de auditoría de la automatización principal.
+  4. Verificar la ausencia de procesamiento mediante Rovo.
+- Resultado esperado: la creación del ticket en ATDEMO no desencadena la automatización principal ni genera comentarios mediante Rovo.
+
+### CP-OPS-16: Escalamiento de solicitudes entre proyectos
+
+- Tipo de prueba: integración complementaria.
+- Requerimientos relacionados: RF-01 y RNF-06.
+- Objetivo: verificar el funcionamiento del mecanismo utilizado para simular el escalamiento de solicitudes desde otras áreas.
+- Entrada: solicitud existente en ATDEMO.
+- Automatización: AUTO-AT-01-EscalamientoOperaciones.
+- Procedimiento:
+  1. Crear una solicitud en ATDEMO.
+  2. Ejecutar manualmente la automatización de escalamiento.
+  3. Verificar la creación de un nuevo ticket en OPDEMO.
+  4. Comprobar la recuperación del resumen y descripción originales.
+  5. Verificar la asignación del origen Escalada.
+  6. Comprobar la vinculación entre ambos tickets.
+  7. Verificar la incorporación del comentario interno en el ticket original.
+  8. Comprobar que el identificador y enlace del ticket generado se resuelven correctamente en el comentario.
+- Resultado esperado: creación y vinculación exitosa de la solicitud escalada, conservación de la información original y registro de la trazabilidad entre ambos proyectos.
+
+### CP-OPS-17: Interacción entre automatizaciones
+
+- Requerimientos asociados: RF-01, RNF-02 y RNF-06.
+- Objetivo: verificar que la automatización principal pueda ser desencadenada por la automatización de escalamiento y aplique correctamente el criterio de exclusión.
+- Entrada: solicitud generada automáticamente en OPDEMO desde ATDEMO.
+- Procedimiento:
+  1. Ejecutar la automatización AUTO-AT-01-EscalamientoOperaciones.
+  2. Consultar el registro de auditoría de ambas automatizaciones.
+  3. Verificar la ejecución de AUTO-OPS-01-PrimeraRespuesta.
+  4. Comprobar la evaluación del campo Origen de la solicitud.
+  5. Verificar la finalización del flujo antes de ejecutar Rovo.
+- Resultado esperado: interacción correcta entre ambas automatizaciones, con exclusión efectiva del procesamiento mediante Rovo para solicitudes escaladas.
+
+### CP-OPS-18: Regresión del procesamiento de solicitudes directas GU1
+
+- Requerimientos asociados: RF-01, RF-02, RF-03, RF-05, RF-07, RF-09 y RNF-06.
+- Objetivo: verificar que las modificaciones realizadas en la automatización principal no afecten la generación de notas internas.
+- Entrada: solicitud directa de creación de campaña.
+- Proyecto: OPDEMO.
+- Origen de la solicitud: Directa.
+- Clasificación esperada: GU1.
+- Procedimiento:
+  1. Crear una solicitud directamente en OPDEMO.
+  2. Verificar la aprobación de la condición de inclusión.
+  3. Comprobar la ejecución de Rovo.
+  4. Verificar la clasificación documental GU1.
+  5. Revisar la ejecución del bloque de nota interna.
+  6. Comprobar el contenido y visibilidad del comentario.
+  7. Verificar la referencia documental de Confluence.
+- Resultado esperado: generación de una nota interna con orientación para el analista y referencia a la documentación pertinente, sin publicar información al cliente.
+
+### CP-OPS-19: Regresión del procesamiento de solicitudes directas GU2
+
+- Requerimientos asociados: RF-01, RF-02, RF-03, RF-04, RF-09 y RNF-06.
+- Objetivo: verificar que las modificaciones realizadas en la automatización principal no afecten la generación de respuestas públicas.
+- Entrada: solicitud de orientación para conectar canales de redes sociales.
+- Proyecto: OPDEMO.
+- Origen de la solicitud: Directa.
+- Clasificación esperada: GU2.
+- Procedimiento:
+  1. Crear una solicitud directamente en OPDEMO.
+  2. Verificar la aprobación de la condición de inclusión.
+  3. Comprobar la ejecución de Rovo.
+  4. Verificar la clasificación documental GU2.
+  5. Revisar la ejecución del bloque de respuesta pública.
+  6. Comprobar el contenido y visibilidad del comentario.
+  7. Verificar el registro de la primera respuesta.
+- Resultado esperado: generación de una respuesta pública funcional que permita al cliente realizar el procedimiento documentado, sin divulgar información interna.
+
+### CP-OPS-20: Exclusión de solicitudes sin origen identificado
+
+- Requerimientos asociados: RF-01 y RNF-02.
+- Objetivo: verificar que las solicitudes sin un origen identificado no sean procesadas mediante Rovo.
+- Entrada: solicitud creada en OPDEMO con el campo Origen de la solicitud sin valor.
+- Procedimiento:
+  1. Crear una solicitud sin asignar un origen, si la configuración del campo lo permite.
+  2. Consultar el registro de auditoría.
+  3. Verificar la evaluación de la condición de inclusión.
+  4. Revisar la actividad del ticket.
+- Resultado esperado: la solicitud no supera la condición de inclusión y permanece disponible para la atención manual, sin ejecución de Rovo.
 
 ## 5. Criterios de evaluación
 

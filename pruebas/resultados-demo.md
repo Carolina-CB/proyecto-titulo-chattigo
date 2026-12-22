@@ -1,42 +1,79 @@
+
 # Resultados de pruebas funcionales – Ambiente DEMO
 
 ## 1. Identificación
 
 - Fecha de ejecución inicial: 29/11/2026.
+- Fecha de pruebas complementarias: 22/12/2026.
 - Ambiente: DEMO.
-- Proyecto Jira: OPDEMO.
-- Automatización: AUTO-OPS-01-PrimeraRespuesta.
+- Proyecto Jira principal: OPDEMO.
+- Proyecto Jira complementario: ATDEMO.
+- Automatización principal: AUTO-OPS-01-PrimeraRespuesta.
+- Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
 - Agente: ROVO-OPS-PrimeraRespuesta.
-- Versión de referencia: 0.1.0-demo.
+- Versión inicial de referencia: 0.1.0-demo.
 
 ## 2. Objetivo
 
-Registrar los resultados obtenidos durante las pruebas funcionales y de integración de la solución de automatización y apoyo de primeras respuestas funcionales, identificando incidencias, acciones correctivas y validaciones pendientes.
+Registrar los resultados obtenidos durante las pruebas funcionales, de integración y de regresión de la solución de automatización y apoyo de primeras respuestas funcionales, identificando incidencias, acciones correctivas y validaciones pendientes.
+
+Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión de solicitudes mediante la diferenciación entre tickets directos y escalados.
 
 ## 3. Resumen de resultados
 
-| ID        | Caso de prueba                            | Estado                |
-|-----------|-------------------------------------------|-----------------------|
-| CP-OPS-01 | Funcionamiento individual de Rovo         | APROBADO              |
-| CP-OPS-02 | Identificación de tickets automatizables  | VALIDACIÓN PARCIAL    |
-| CP-OPS-03 | Exclusión de tickets fuera del alcance    | PENDIENTE             |
-| CP-OPS-04 | Integración entre Jira y Rovo             | APROBADO              |
-| CP-OPS-05 | Interpretación de la respuesta JSON       | APROBADO              |
-| CP-OPS-06 | Validación de clasificación documental    | APROBADO              |
-| CP-OPS-07 | Nota interna con documentación            | APROBADO              |
-| CP-OPS-08 | Generación de respuesta pública           | APROBADO              |
-| CP-OPS-09 | Ausencia de documentación                 | APROBADO              |
-| CP-OPS-10 | Ejecución del bloque de contingencia      | VALIDACIÓN PARCIAL    |
-| CP-OPS-11 | Actualización de la base de conocimiento  | PENDIENTE             |
-| CP-OPS-12 | Seguridad y permisos                      | PENDIENTE             |
-| CP-OPS-13 | Medición de tiempos de respuesta          | PENDIENTE             |
-| CP-OPS-14 | Calidad de las respuestas automatizadas   | PENDIENTE             |
+| ID        | Caso de prueba                                            | Estado             |
+|-----------|-----------------------------------------------------------|--------------------|
+| CP-OPS-01 | Funcionamiento individual de Rovo                         | APROBADO           |
+| CP-OPS-02 | Identificación de tickets automatizables                  | APROBADO           |
+| CP-OPS-03 | Exclusión de tickets fuera del alcance                    | APROBADO           |
+| CP-OPS-04 | Integración entre Jira y Rovo                             | APROBADO           |
+| CP-OPS-05 | Interpretación de la respuesta JSON                       | APROBADO           |
+| CP-OPS-06 | Validación de clasificación documental                    | APROBADO           |
+| CP-OPS-07 | Nota interna con documentación                            | APROBADO           |
+| CP-OPS-08 | Generación de respuesta pública                           | APROBADO           |
+| CP-OPS-09 | Ausencia de documentación                                 | APROBADO           |
+| CP-OPS-10 | Ejecución del bloque de contingencia                      | VALIDACIÓN PARCIAL |
+| CP-OPS-11 | Actualización de la base de conocimiento                  | PENDIENTE          |
+| CP-OPS-12 | Seguridad y permisos                                      | PENDIENTE          |
+| CP-OPS-13 | Medición de tiempos de respuesta                          | PENDIENTE          |
+| CP-OPS-14 | Calidad de las respuestas automatizadas                   | PENDIENTE          |
+| CP-OPS-15 | Exclusión de solicitudes creadas en otros proyectos       | APROBADO           |
+| CP-OPS-16 | Escalamiento de solicitudes entre proyectos               | VALIDACIÓN PARCIAL |
+| CP-OPS-17 | Interacción entre automatizaciones                        | APROBADO           |
+| CP-OPS-18 | Regresión del procesamiento de solicitudes directas GU1   | APROBADO           |
+| CP-OPS-19 | Regresión del procesamiento de solicitudes directas GU2   | APROBADO           |
+| CP-OPS-20 | Exclusión de solicitudes sin origen identificado          | PENDIENTE          |
 
 ## 4. Resultados detallados
 
 ### CP-OPS-01: Funcionamiento individual de Rovo
 
 Resultado obtenido: el agente analizó las solicitudes de prueba, identificó la documentación relacionada y generó respuestas estructuradas de acuerdo con las instrucciones configuradas.
+
+Estado: APROBADO.
+
+### CP-OPS-02: Identificación de tickets automatizables
+
+Resultado inicial: se verificó el procesamiento de solicitudes creadas en OPDEMO, quedando pendiente la diferenciación entre solicitudes directas y escaladas.
+
+Acción complementaria: incorporación del campo personalizado Origen de la solicitud y configuración de la condición de inclusión antes de ejecutar Rovo.
+
+Resultado final: los tickets OPDEMO-13 y OPDEMO-14 superaron correctamente la condición de inclusión y fueron procesados mediante Rovo.
+
+Fecha de validación complementaria: 22/12/2026.
+
+Estado: APROBADO.
+
+### CP-OPS-03: Exclusión de tickets fuera del alcance
+
+- Ticket original: ATDEMO-2.
+- Ticket escalado: OPDEMO-12.
+- Origen de la solicitud: Escalada.
+- Fecha de ejecución: 22/12/2026.
+
+Resultado obtenido: la creación del ticket escalado desencadenó la automatización principal. Sin embargo, el ticket no cumplió la condición de origen y el flujo finalizó antes de ejecutar Rovo.
+
+No se generaron respuestas públicas ni notas internas mediante Rovo.
 
 Estado: APROBADO.
 
@@ -80,8 +117,9 @@ Incidencia asociada: INC-OPS-002.
 - Clasificación: GU1.
 - Tipo de respuesta: INTERNA.
 - Resultado obtenido: generación de una nota interna con información de apoyo para el analista y referencia a la documentación técnica relacionada.
-- Ticket de prueba final: [Completar identificador].
-- Evidencia: [Completar referencia a captura].
+- Ticket de prueba complementaria: OPDEMO-13.
+- Documento identificado: CHG-OPE-GU1-0003_creacion_campaña.
+- Evidencias: EV-DEMO-07 y capturas de OPDEMO-13.
 - Estado: APROBADO.
 
 ### CP-OPS-08: Generación de respuesta pública
@@ -90,8 +128,8 @@ Incidencia asociada: INC-OPS-002.
 - Clasificación: GU2.
 - Tipo de respuesta: PUBLICA.
 - Resultado obtenido: publicación de una respuesta funcional visible para el cliente.
-- Ticket de prueba final: [Completar identificador].
-- Evidencia: [Completar referencia a captura].
+- Ticket de prueba complementaria: OPDEMO-14.
+- Evidencias: EV-DEMO-08 y capturas de OPDEMO-14.
 - Estado: APROBADO.
 
 ### CP-OPS-09: Ausencia de documentación
@@ -100,8 +138,8 @@ Incidencia asociada: INC-OPS-002.
 - Clasificación: SIN_DOCUMENTACION.
 - Tipo de respuesta: INTERNA.
 - Resultado obtenido: generación de una nota interna informando la ausencia de documentación y la necesidad de intervención de un analista.
-- Ticket de prueba final: [Completar identificador].
-- Evidencia: [Completar referencia a captura].
+- Ticket de prueba inicial: pendiente de identificar en las evidencias históricas.
+- Evidencia: EV-DEMO-09.
 - Estado: APROBADO.
 
 ### CP-OPS-10: Ejecución del bloque de contingencia
@@ -114,67 +152,287 @@ Estado: VALIDACIÓN PARCIAL.
 
 Queda pendiente la ejecución de pruebas controladas con diferentes respuestas inválidas o incompletas.
 
+### CP-OPS-11: Actualización de la base de conocimiento
+
+La base de conocimiento se encuentra disponible y organizada en Confluence.
+
+Queda pendiente realizar una prueba controlada que permita verificar que una modificación documental sea utilizada posteriormente por Rovo.
+
+Estado: PENDIENTE.
+
+### CP-OPS-12: Seguridad y permisos
+
+Se ha comprobado la diferenciación entre comentarios públicos e internos en los escenarios funcionales ejecutados.
+
+Queda pendiente realizar pruebas específicas con diferentes perfiles de acceso, restricciones documentales e intentos de obtener información interna.
+
+Estado: PENDIENTE.
+
+### CP-OPS-13: Medición del tiempo de primera respuesta funcional
+
+Se dispone de registros de auditoría y de información temporal asociada a los tickets.
+
+Queda pendiente configurar un mecanismo de registro y reporte que permita diferenciar:
+
+- Tiempo transcurrido desde la creación del ticket hasta la primera respuesta funcional pública generada mediante Rovo.
+- Tiempo transcurrido desde la creación del ticket hasta la generación de una nota interna mediante Rovo.
+- Tiempo transcurrido desde la creación del ticket hasta la primera respuesta funcional pública entregada por un analista.
+
+Las notas internas constituyen un indicador complementario de apoyo operativo y no forman parte del cálculo de la primera respuesta funcional pública.
+
+Estado: PENDIENTE.
+
+### CP-OPS-14: Calidad de las respuestas automatizadas
+
+Las pruebas funcionales realizadas evidencian resultados favorables en los escenarios evaluados.
+
+Queda pendiente ejecutar una evaluación cuantitativa mediante una muestra de solicitudes y criterios de pertinencia, coherencia y correspondencia documental.
+
+Estado: PENDIENTE.
+
+### CP-OPS-15: Exclusión de solicitudes creadas en otros proyectos
+
+- Ticket: ATDEMO-1.
+- Proyecto: ATDEMO.
+- Escenario: creación de una solicitud fuera de OPDEMO.
+
+Resultado obtenido:
+
+- Creación exitosa del ticket.
+- Ausencia de ejecución de la automatización principal asociada a la creación del ticket.
+- Ausencia de respuestas públicas generadas mediante Rovo.
+- Ausencia de notas internas generadas mediante Rovo.
+
+Estado: APROBADO.
+
+### CP-OPS-16: Escalamiento de solicitudes entre proyectos
+
+- Automatización: AUTO-AT-01-EscalamientoOperaciones.
+- Proyecto de origen: ATDEMO.
+- Proyecto de destino: OPDEMO.
+- Fecha de ejecución: 22/12/2026.
+
+| Ticket original | Ticket generado | Resultado                      |
+|-----------------|-----------------|--------------------------------|
+| ATDEMO-1        | OPDEMO-11       | Creación y vinculación exitosa |
+| ATDEMO-2        | OPDEMO-12       | Creación y vinculación exitosa |
+
+Resultados obtenidos:
+
+- Creación exitosa de solicitudes en OPDEMO.
+- Recuperación del resumen y descripción originales.
+- Asignación del origen Escalada.
+- Asignación del tipo de solicitud correspondiente.
+- Conservación de la prioridad.
+- Vinculación entre los tickets.
+- Ejecución de la acción de incorporación de un comentario interno en el ticket original.
+
+Queda pendiente verificar directamente en el comentario del ticket original la resolución de los Smart Values createdIssue.key y createdIssue.url.
+
+Estado: VALIDACIÓN PARCIAL.
+
+### CP-OPS-17: Interacción entre automatizaciones
+
+- Ticket original: ATDEMO-2.
+- Ticket generado: OPDEMO-12.
+- Fecha de ejecución: 22/12/2026.
+
+| Automatización                     | Duración registrada |
+|------------------------------------|---------------------|
+| AUTO-AT-01-EscalamientoOperaciones | 2,90 segundos       |
+| AUTO-OPS-01-PrimeraRespuesta       | 0,38 segundos       |
+
+Resultado inicial: la creación de un ticket mediante la automatización de escalamiento no desencadenaba la automatización principal.
+
+Acción correctiva: habilitación de la opción que permite que otras automatizaciones y acciones de usuario desencadenen el flujo principal.
+
+Resultado final:
+
+- Ejecución exitosa de la automatización de escalamiento.
+- Creación del ticket OPDEMO-12.
+- Desencadenamiento de la automatización principal.
+- Evaluación de la condición de origen.
+- Rechazo del ticket por no cumplir la condición de inclusión.
+- Finalización del flujo antes de ejecutar Rovo.
+
+Las duraciones registradas corresponden a tiempos de ejecución de las automatizaciones y no a tiempos de primera respuesta funcional.
+
+Estado: APROBADO.
+
+Incidencia asociada: INC-OPS-003.
+
+### CP-OPS-18: Regresión del procesamiento de solicitudes directas GU1
+
+- Ticket: OPDEMO-13.
+- Resumen: Creación de campaña.
+- Origen: Directa.
+- Clasificación documental: GU1.
+- Fecha de ejecución: 22/12/2026.
+
+Resultados obtenidos:
+
+- Aprobación de la condición de inclusión.
+- Ejecución del agente Rovo.
+- Identificación de la documentación correspondiente en Confluence.
+- Recuperación de la referencia documental.
+- Generación de una nota interna.
+- Ausencia de respuesta pública automatizada.
+- Solicitud disponible para la atención del analista.
+
+Estado: APROBADO.
+
+### CP-OPS-19: Regresión del procesamiento de solicitudes directas GU2
+
+- Ticket: OPDEMO-14.
+- Origen: Directa.
+- Clasificación documental: GU2.
+- Fecha de ejecución: 22/12/2026.
+
+Resultados obtenidos:
+
+- Aprobación de la condición de inclusión.
+- Ejecución del agente Rovo.
+- Identificación de documentación GU2.
+- Generación de una respuesta pública al cliente.
+- Ausencia de nota interna generada mediante Rovo.
+- Registro de cumplimiento del SLA de primera respuesta en el ticket.
+
+La visualización del SLA constituye evidencia preliminar del registro temporal de Jira, pero no acredita por sí sola el cumplimiento del indicador promedio de primera respuesta funcional.
+
+Estado: APROBADO.
+
+### CP-OPS-20: Exclusión de solicitudes sin origen identificado
+
+Se incorporó este caso como prueba preventiva para verificar el comportamiento de la solución ante solicitudes que no tengan asignado un origen.
+
+Queda pendiente comprobar si la configuración del campo permite generar este escenario y ejecutar la prueba de manera controlada.
+
+Estado: PENDIENTE.
+
 ## 5. Registro de incidencias
 
-| Identificador | Problema                                      | Acción correctiva                                | Estado    |
-|---------------|-----------------------------------------------|--------------------------------------------------|-----------|
-| INC-OPS-001   | Extracción incorrecta de atributos JSON.      | Utilización de agentResponse.asObject.           | Corregido |
-| INC-OPS-002   | Evaluación incorrecta de la expresión regular.| Eliminación de caracteres de escape incorrectos. | Corregido |
+| Identificador     | Problema                                                                     | Acción correctiva                                                                  | Estado    |
+|-------------------|------------------------------------------------------------------------------|------------------------------------------------------------------------------------|-----------|
+| INC-OPS-001       | Extracción incorrecta de atributos JSON                                      | Utilización de agentResponse.asObject                                              | Corregido |
+| INC-OPS-002       | Evaluación incorrecta de la expresión regular                                | Eliminación de caracteres de escape incorrectos                                    | Corregido |
+| INC-OPS-003       | La automatización principal no se desencadenaba mediante otra automatización | Habilitación de la ejecución mediante otras automatizaciones y acciones de usuario | Corregido |
 
-El detalle de las incidencias se encuentra disponible en el archivo documentacion/registro-incidencias.md.
+El detalle histórico de las incidencias iniciales se encuentra disponible en el archivo documentacion/registro-incidencias.md.
+
+La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas complementarias del 22/12/2026.
 
 ## 6. Indicadores de ejecución
 
+### Resultados iniciales
+
+- Fecha: 29/11/2026.
 - Casos de prueba definidos: 14.
 - Casos aprobados: 7.
 - Casos con validación parcial: 2.
 - Casos pendientes: 5.
 - Casos con estado final fallido: 0.
-- Incidencias técnicas identificadas: 2.
-- Incidencias técnicas corregidas: 2.
-- Escenarios funcionales principales validados: 3 de 3.
+- Porcentaje de casos aprobados: 50 %.
 
-El porcentaje de casos aprobados corresponde al 50 % del plan de pruebas definido.
+### Resultados actualizados
 
-La totalidad de los tres escenarios funcionales principales fue validada satisfactoriamente. Este resultado no representa el porcentaje de avance de la implementación corporativa ni el cumplimiento total de los requerimientos.
+- Fecha: 22/12/2026.
+- Casos de prueba definidos: 20.
+- Casos aprobados: 13.
+- Casos con validación parcial: 2.
+- Casos pendientes: 5.
+- Casos con estado final fallido: 0.
+- Incidencias técnicas identificadas: 3.
+- Incidencias técnicas corregidas: 3.
+- Escenarios funcionales principales validados inicialmente: 3 de 3.
+- Escenarios de regresión ejecutados y aprobados: 2 de 2.
+
+### Distribución de resultados
+
+| Estado             | Cantidad | Porcentaje |
+|--------------------|----------|------------|
+| Aprobado           | 13       | 65 %       |
+| Validación parcial | 2        | 10 %       |
+| Pendiente          | 5        | 25 %       |
+| Fallido            | 0        | 0 %        |
+| Total              | 20       | 100 %      |
+
+El porcentaje de casos aprobados corresponde al 65 % del plan de pruebas actualizado.
+
+Este indicador representa exclusivamente la proporción de casos de prueba aprobados. No constituye un porcentaje de avance de la implementación corporativa ni del cumplimiento total de los requerimientos.
 
 ## 7. Registro de evidencias
 
-| Código     | Descripción                                              |
-|------------|----------------------------------------------------------|
-| EV-DEMO-01 | Configuración del espacio y documentación en Confluence. |
-| EV-DEMO-02 | Configuración del agente Rovo.                           |
-| EV-DEMO-03 | Configuración del flujo de Jira Automation.              |
-| EV-DEMO-04 | Registro de auditoría de la incidencia INC-OPS-001.      |
-| EV-DEMO-05 | Recuperación correcta de los atributos JSON.             |
-| EV-DEMO-06 | Registro de auditoría de la incidencia INC-OPS-002.      |
-| EV-DEMO-07 | Nota interna con documentación GU1.                      |
-| EV-DEMO-08 | Respuesta pública GU2.                                   |
-| EV-DEMO-09 | Nota interna por ausencia de documentación.              |
-| EV-DEMO-10 | Registro de ejecución del bloque de contingencia.        |
+### Evidencias iniciales
 
-Los códigos corresponden a la nomenclatura propuesta para organizar las evidencias. Se deberán asociar a las capturas efectivamente disponibles.
+| Código     | Descripción                                             |
+|------------|---------------------------------------------------------|
+| EV-DEMO-01 | Configuración del espacio y documentación en Confluence |
+| EV-DEMO-02 | Configuración del agente Rovo                           |
+| EV-DEMO-03 | Configuración del flujo de Jira Automation              |
+| EV-DEMO-04 | Registro de auditoría de la incidencia INC-OPS-001      |
+| EV-DEMO-05 | Recuperación correcta de los atributos JSON             |
+| EV-DEMO-06 | Registro de auditoría de la incidencia INC-OPS-002      |
+| EV-DEMO-07 | Nota interna con documentación GU1                      |
+| EV-DEMO-08 | Respuesta pública GU2                                   |
+| EV-DEMO-09 | Nota interna por ausencia de documentación              |
+| EV-DEMO-10 | Registro de ejecución del bloque de contingencia        |
+
+### Evidencias complementarias
+
+| Evidencia                                                       | Caso de prueba relacionado |
+|-----------------------------------------------------------------|----------------------------|
+| Configuración de la Mesa de Atención al Cliente                 | CP-OPS-15                  |
+| Visualización de ambas mesas                                    | CP-OPS-15                  |
+| Creación del ticket ATDEMO-1                                    | CP-OPS-15                  |
+| Ausencia de procesamiento mediante Rovo en ATDEMO               | CP-OPS-15                  |
+| Configuración del campo Origen de la solicitud                  | CP-OPS-02 y CP-OPS-03      |
+| Configuración de la automatización de escalamiento              | CP-OPS-16                  |
+| Registro de auditoría de ATDEMO-1                               | CP-OPS-16                  |
+| Visualización del ticket OPDEMO-11                              | CP-OPS-16                  |
+| Configuración del desencadenador de la automatización principal | CP-OPS-17                  |
+| Registro de auditoría de ATDEMO-2                               | CP-OPS-16 y CP-OPS-17      |
+| Registro de auditoría de exclusión de OPDEMO-12                 | CP-OPS-03 y CP-OPS-17      |
+| Visualización del ticket OPDEMO-12                              | CP-OPS-03                  |
+| Visualización de la nota interna de OPDEMO-13                   | CP-OPS-07 y CP-OPS-18      |
+| Registro de auditoría de OPDEMO-13                              | CP-OPS-02 y CP-OPS-18      |
+| Visualización de la respuesta pública de OPDEMO-14              | CP-OPS-08 y CP-OPS-19      |
+| Registro de auditoría de OPDEMO-14                              | CP-OPS-02 y CP-OPS-19      |
+
+Las referencias deberán asociarse a las capturas efectivamente disponibles.
 
 ## 8. Validaciones pendientes
 
-- Verificación completa de los criterios de inclusión y exclusión de tickets.
 - Pruebas controladas del bloque de contingencia.
 - Validación de actualización de la base de conocimiento.
 - Validación exhaustiva de seguridad y permisos.
 - Evaluación cuantitativa de la calidad de las respuestas.
-- Medición del tiempo promedio de primera respuesta funcional.
+- Configuración del mecanismo de medición de tiempos.
+- Validación del cálculo del tiempo promedio de primera respuesta funcional.
+- Verificación de los valores dinámicos del comentario de escalamiento.
+- Validación del comportamiento de solicitudes sin origen identificado.
+- Prueba de regresión del escenario SIN_DOCUMENTACION después de las últimas modificaciones.
 - Ejecución de pruebas en el ambiente corporativo.
 
 ## 9. Conclusión
 
 Las pruebas realizadas en el ambiente DEMO permitieron validar la viabilidad funcional de la arquitectura propuesta y la integración entre Jira, Confluence y Rovo.
 
-Durante la implementación se identificaron dos incidencias técnicas relacionadas con el procesamiento de respuestas estructuradas y la evaluación de condiciones. Ambas fueron corregidas y posteriormente se verificó el funcionamiento de los tres escenarios principales.
+Durante la implementación se identificaron tres incidencias técnicas relacionadas con el procesamiento de respuestas estructuradas, la evaluación de condiciones y la interacción entre automatizaciones. Las tres incidencias fueron corregidas.
 
-Los resultados constituyen una evidencia preliminar del funcionamiento de la solución y establecen una línea base para las siguientes etapas de implementación, validación y mejora continua.
+Las pruebas complementarias permitieron verificar el mecanismo de escalamiento entre proyectos, la diferenciación entre solicitudes directas y escaladas, y la exclusión de solicitudes provenientes de otras áreas antes de ejecutar el agente Rovo.
+
+Asimismo, las pruebas de regresión permitieron comprobar que las modificaciones realizadas no afectaron la generación de notas internas con documentación GU1 ni la generación de respuestas públicas GU2.
+
+Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
+
+La implementación en el ambiente productivo de Chattigo permanece pendiente debido a restricciones de permisos, aprobaciones y cambios de prioridades organizacionales.
+
+Por consiguiente, todavía no es posible determinar el impacto real de la solución sobre el tiempo promedio de primera respuesta funcional en el ambiente corporativo.
 
 ## 10. Trazabilidad
 
 Los resultados fueron documentados retrospectivamente en el repositorio Git, utilizando las pruebas ejecutadas y los registros de auditoría disponibles durante la implementación DEMO.
 
-El control de versiones permitirá registrar nuevas pruebas, correcciones y modificaciones de manera progresiva durante las siguientes etapas del proyecto.
+Las configuraciones de ambas automatizaciones se encuentran respaldadas mediante archivos JSON exportados desde Jira Automation.
+
+El control de versiones permite registrar progresivamente las nuevas funcionalidades, pruebas, correcciones y modificaciones realizadas durante las diferentes etapas del proyecto.

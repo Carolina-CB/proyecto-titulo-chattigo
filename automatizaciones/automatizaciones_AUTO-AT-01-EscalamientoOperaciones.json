@@ -1,0 +1,220 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": 514768308867314,
+      "clientKey": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "name": "AUTO-AT-01-EscalamientoOperaciones",
+      "state": "ENABLED",
+      "description": "",
+      "authorAccountId": "712020:a42682dc-9993-467a-9e41-d67176e98c16",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+      },
+      "created": 1797910633891,
+      "updated": 1797910633891,
+      "trigger": {
+        "id": "5853066c-9490-44a7-9134-7f705b681125",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.manual.trigger.issue",
+        "value": {
+          "inputFromUsers": false,
+          "inputPrompts": [],
+          "groups": [
+            "1307b549-5208-4a21-8234-9a47577e93ef"
+          ],
+          "issueFilter": null,
+          "jQLFilter": null
+        },
+        "conditions": [],
+        "children": [],
+        "schemaVersion": 3,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "46e5351f-1e99-433a-9445-e3205428153b",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.create",
+          "value": {
+            "operations": [
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "summary"
+                },
+                "fieldType": "summary",
+                "type": "SET",
+                "value": "{{issue.summary}}"
+              },
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "description"
+                },
+                "fieldType": "description",
+                "type": "SET",
+                "value": "Solicitud escalada desde la Mesa de Atención al Cliente.\n\nTicket de origen: {{issue.key}}\nEnlace al ticket original: {{issue.url}}\n\nDescripción de la solicitud:\n{{issue.description}}"
+              },
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "project"
+                },
+                "fieldType": "project",
+                "type": "SET",
+                "value": {
+                  "type": "ID",
+                  "value": "10000"
+                }
+              },
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "issuetype"
+                },
+                "fieldType": "issuetype",
+                "type": "SET",
+                "value": {
+                  "type": "ID",
+                  "value": "10001"
+                }
+              },
+              {
+                "field": {
+                  "type": "NAME",
+                  "value": "Origen de la solicitud"
+                },
+                "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                "type": "SET",
+                "value": {
+                  "type": "NAME",
+                  "value": "Escalada"
+                }
+              },
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "priority"
+                },
+                "fieldType": "priority",
+                "type": "COPY",
+                "value": {
+                  "copyOptions": [],
+                  "sourceIssue": "current",
+                  "sourceField": {
+                    "type": "ID",
+                    "value": "priority",
+                    "fieldType": "priority"
+                  }
+                }
+              }
+            ],
+            "advancedFields": "{\n    \"fields\": {\n        \"customfield_10010\": \"op/email\"\n    }\n}",
+            "sendNotifications": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 12,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "653ef4d3-d6c6-41a6-9add-7c6b52be8e81",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.link",
+          "value": {
+            "linkType": "inward:10003",
+            "issue": {
+              "type": "COPY",
+              "value": "created"
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 2,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "19cd7720-5785-4eca-b3f6-1e8dc14ff660",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.comment",
+          "value": {
+            "comment": "Solicitud escalada a la Mesa de Operaciones y Configuraciones.\n\nTicket generado: {{createdIssue.key}}\nEnlace: {{createdIssue.url}}\n\nLa solicitud queda pendiente de atención por parte del equipo de Operaciones.",
+            "publicComment": false,
+            "commentVisibility": null,
+            "sendNotifications": true,
+            "addCommentOnce": true
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 2,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": 514809446667028,
+          "ruleIdUuid": "01a29bad-b654-7baf-82dd-692e98658fb4",
+          "tagType": "IS_RULE_AN_ORCHESTRATION",
+          "tagValue": "true"
+        },
+        {
+          "id": 514809446667027,
+          "ruleIdUuid": "01a29bad-b654-7baf-82dd-692e98658fb4",
+          "tagType": "ORCHESTRATION_VERSION",
+          "tagValue": "1"
+        },
+        {
+          "id": 514809446237068,
+          "ruleIdUuid": "01a29bad-b654-7baf-82dd-692e98658fb4",
+          "tagType": "ORCHESTRATION_CONFIG_ID",
+          "tagValue": "faa6c81b-fdb8-11f1-92b8-4df56b1d4c29"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10033"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10033"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-servicedesk::site/55b2ef54-723b-40da-8204-70e55a0b04a8"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "01a29bad-b654-7baf-82dd-692e98658fb4",
+      "partitionId": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "checksum": {
+        "version": 3,
+        "value": "160855d69e59713be97106ccc564d90ab208f46d0132cef6d6352647e09eabfa"
+      },
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}

@@ -1,10 +1,16 @@
+
 # Smart Values y expresiones de validación
 
 ## Objetivo
 
-Centralizar la documentación de las variables y expresiones utilizadas en el flujo AUTO-OPS-01-PrimeraRespuesta.
+Centralizar la documentación de las variables, valores inteligentes y expresiones de validación utilizadas en los flujos de automatización del ambiente DEMO:
 
-## Variables de entrada
+- AUTO-OPS-01-PrimeraRespuesta.
+- AUTO-AT-01-EscalamientoOperaciones.
+
+## 1. Flujo AUTO-OPS-01-PrimeraRespuesta
+
+### Variables de entrada
 
 | Smart Value               | Descripción                           |
 |---------------------------|---------------------------------------|
@@ -13,7 +19,7 @@ Centralizar la documentación de las variables y expresiones utilizadas en el fl
 | `{{issue.description}}`   | Descripción de la solicitud.          |
 | `{{agentResponse}}`       | Respuesta completa generada por Rovo. |
 
-## Variables de procesamiento
+### Variables de procesamiento
 
 | Variable                  | Smart Value                                           |
 |---------------------------|-------------------------------------------------------|
@@ -23,7 +29,19 @@ Centralizar la documentación de las variables y expresiones utilizadas en el fl
 | documentoReferencia       | `{{agentResponse.asObject.documento}}`                |
 | urlDocumento              | `{{agentResponse.asObject.url_documento}}`            |
 
-## Expresiones de validación
+La propiedad `asObject` permite acceder individualmente a los atributos del objeto JSON generado por Rovo.
+
+### Validación del origen de la solicitud
+
+Antes de ejecutar el agente Rovo, se evalúa el campo personalizado Origen de la solicitud mediante una condición nativa de Jira Automation.
+
+| Campo                  | Operador     | Valor     |
+|------------------------|--------------|-----------|
+| Origen de la solicitud | Es igual a   | Directa   |
+
+Las solicitudes escaladas o que no tengan definido el origen no cumplen esta condición y quedan excluidas del procesamiento mediante Rovo.
+
+### Expresiones de validación
 
 Validación de clasificación documental para notas internas:
 
@@ -39,23 +57,135 @@ Validación de contenido no vacío:
 
 El resultado debe ser mayor que cero.
 
-## Convenciones de nomenclatura
+### Valores de clasificación
+
+| Atributo                  | Valor             | Descripción                               |
+|---------------------------|-------------------|-------------------------------------------|
+| tipo_respuesta            | PUBLICA           | Respuesta visible para el cliente.        |
+| tipo_respuesta            | INTERNA           | Nota interna para el analista.            |
+| clasificacion_documental  | GU1               | Procedimiento de configuración interna.   |
+| clasificacion_documental  | GU2               | Procedimiento funcional para el cliente.  |
+| clasificacion_documental  | SIN_DOCUMENTACION | Ausencia de documentación pertinente.     |
+
+### Publicación de respuestas públicas
+
+Se utiliza el siguiente Smart Value para recuperar el contenido de la respuesta funcional generada por Rovo:
+
+`{{agentResponse.asObject.respuesta}}`
+
+El comentario se publica con visibilidad para el cliente únicamente cuando se cumplen las condiciones establecidas en el bloque IF.
+
+### Publicación de notas internas
+
+Se utilizan los siguientes Smart Values para construir el comentario de uso interno:
+
+- `{{agentResponse.asObject.clasificacion_documental}}`
+- `{{agentResponse.asObject.respuesta}}`
+- `{{agentResponse.asObject.documento}}`
+- `{{agentResponse.asObject.url_documento}}`
+
+La información permite entregar al analista una clasificación preliminar, una orientación funcional y una referencia documental cuando se encuentra disponible.
+
+## 2. Flujo AUTO-AT-01-EscalamientoOperaciones
+
+### Smart Values del ticket de origen
+
+| Smart Value               | Descripción                                   |
+|---------------------------|-----------------------------------------------|
+| `{{issue.key}}`           | Identificador del ticket original en ATDEMO.  |
+| `{{issue.summary}}`       | Resumen del ticket original.                  |
+| `{{issue.description}}`   | Descripción del ticket original.              |
+| `{{issue.url}}`           | Enlace al ticket original.                    |
+
+Estos valores permiten recuperar la información de la solicitud y conservar su trazabilidad durante la creación del ticket en OPDEMO.
+
+### Smart Values del ticket generado
+
+| Smart Value            | Descripción                                  |
+|------------------------|----------------------------------------------|
+| `{{createdIssue.key}}` | Identificador del ticket generado en OPDEMO. |
+| `{{createdIssue.url}}` | Enlace al ticket generado en OPDEMO.         |
+
+Estos valores se utilizan en la configuración del comentario interno incorporado al ticket original después de crear la solicitud escalada.
+
+### Construcción de la descripción del ticket escalado
+
+Solicitud escalada desde la Mesa de Atención al Cliente.
+
+Ticket de origen: {{issue.key}}
+
+Enlace al ticket original: {{issue.url}}
+
+Descripción de la solicitud:
+
+{{issue.description}}
+
+### Construcción del comentario interno
+
+Solicitud escalada a la Mesa de Operaciones y Configuraciones.
+
+Ticket generado: {{createdIssue.key}}
+
+Enlace: {{createdIssue.url}}
+
+La solicitud queda pendiente de atención por parte del equipo de Operaciones.
+
+### Valores de configuración complementarios
+
+| Campo                         | Valor         |
+|-------------------------------|---------------|
+| Proyecto de origen            | ATDEMO        |
+| Proyecto de destino           | OPDEMO        |
+| Origen de la solicitud        | Escalada      |
+| Tipo de vínculo               | relates to    |
+| Visibilidad del comentario    | Interna       |
+
+El campo Origen de la solicitud se establece durante la creación del ticket, permitiendo que el flujo de primeras respuestas funcionales identifique y excluya las solicitudes escaladas.
+
+## 3. Convenciones de nomenclatura
 
 - Variables de Jira Automation: camelCase.
 - Atributos JSON: snake_case.
 - Identificadores documentales: códigos estandarizados en mayúsculas.
-- Identificadores de automatización: prefijo AUTO-OPS.
+- Automatizaciones de Operaciones: prefijo AUTO-OPS.
+- Automatizaciones de Atención al Cliente: prefijo AUTO-AT.
+- Identificadores de proyectos DEMO: OPDEMO y ATDEMO.
 
-## Correcciones técnicas
+## 4. Correcciones técnicas
 
-Durante las pruebas iniciales se identificaron dos incidencias:
+Durante las pruebas iniciales se identificaron las siguientes incidencias:
 
 1. La función jsonStringToObject() no recuperaba correctamente los atributos de la respuesta de Rovo. Se reemplazó por la propiedad agentResponse.asObject.
 
 2. La expresión regular de clasificación documental contenía caracteres de escape incorrectos. Se corrigió utilizando el operador de alternancia sin barras invertidas.
 
-Ambas correcciones fueron validadas mediante pruebas funcionales en el ambiente DEMO.
+3. El flujo de primeras respuestas funcionales no se desencadenaba cuando la solicitud era creada mediante otra automatización. Se modificó su configuración para permitir que otras automatizaciones y acciones de usuario desencadenen el flujo.
 
-## Reutilización y mantenibilidad
+Las correcciones fueron verificadas mediante pruebas funcionales en el ambiente DEMO.
 
-La extracción de los atributos de la respuesta se realiza mediante variables centralizadas, evitando repetir las expresiones de procesamiento en las condiciones y acciones posteriores.
+## 5. Reutilización y mantenibilidad
+
+La extracción de los atributos de la respuesta de Rovo se realiza mediante variables de procesamiento y expresiones Smart Values.
+
+La utilización de una estructura JSON estandarizada facilita la identificación, validación y recuperación de los atributos requeridos por Jira Automation.
+
+Los Smart Values utilizados en el flujo de escalamiento permiten reutilizar dinámicamente la información del ticket original y del ticket generado, evitando incorporar identificadores y enlaces estáticos en la configuración.
+
+La separación de responsabilidades entre ambos flujos facilita su mantenimiento, modificación y control de versiones.
+
+## 6. Trazabilidad y validación
+
+La ejecución de los flujos y la evaluación de sus condiciones pueden verificarse mediante los registros de auditoría de Jira Automation.
+
+Las pruebas realizadas el 22 de diciembre de 2026 permitieron verificar:
+
+- Recuperación de información del ticket original.
+- Creación de solicitudes escaladas.
+- Vinculación entre tickets de ATDEMO y OPDEMO.
+- Exclusión de solicitudes escaladas antes de ejecutar Rovo.
+- Procesamiento de solicitudes directas.
+- Recuperación de atributos de la respuesta JSON de Rovo.
+- Generación de notas internas con documentación.
+- Generación de respuestas públicas al cliente.
+
+Queda pendiente verificar directamente en el comentario del ticket original la resolución de los Smart Values createdIssue.key y createdIssue.url.

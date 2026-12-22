@@ -1,11 +1,15 @@
+
 # Registro de incidencias técnicas
 
-Ambiente: DEMO  
-Fecha de identificación y corrección: 29/11/2026.
+Ambiente: DEMO.
+Fecha de identificación inicial: 29/11/2026.
+Fecha de última actualización: 22/12/2026.
 
 ## INC-OPS-001 – Interpretación de la respuesta JSON
 
 **Componente:** Jira Automation – Rovo.
+
+**Fecha de identificación y corrección:** 29/11/2026.
 
 **Problema detectado:** las variables creadas en Jira Automation no recuperaban los atributos del JSON generado por Rovo, a pesar de que la ejecución del agente finalizaba exitosamente.
 
@@ -15,11 +19,15 @@ Fecha de identificación y corrección: 29/11/2026.
 
 **Resultado:** recuperación correcta de los valores correspondientes al tipo de respuesta, clasificación documental, documento, URL y contenido de la respuesta.
 
+**Casos de prueba asociados:** CP-OPS-05.
+
 **Estado:** corregido y validado en ambiente DEMO.
 
 ## INC-OPS-002 – Validación de clasificación documental
 
 **Componente:** Jira Automation.
+
+**Fecha de identificación y corrección:** 29/11/2026.
 
 **Problema detectado:** las solicitudes clasificadas como GU1 ejecutaban el bloque de contingencia en lugar del bloque correspondiente a la generación de notas internas.
 
@@ -33,8 +41,109 @@ Fecha de identificación y corrección: 29/11/2026.
 
 **Resultado:** ejecución correcta de los escenarios de respuesta pública, nota interna con documentación y nota interna sin documentación.
 
+**Casos de prueba asociados:** CP-OPS-06.
+
 **Estado:** corregido y validado en ambiente DEMO.
+
+## INC-OPS-003 – Desencadenamiento entre automatizaciones
+
+**Componente:** Jira Automation.
+
+**Fecha de identificación y corrección:** 22/12/2026.
+
+**Automatizaciones involucradas:**
+
+- AUTO-AT-01-EscalamientoOperaciones.
+- AUTO-OPS-01-PrimeraRespuesta.
+
+**Problema detectado:** durante la primera prueba de escalamiento desde la Mesa de Atención al Cliente, la automatización AUTO-AT-01-EscalamientoOperaciones creó correctamente una solicitud en OPDEMO. Sin embargo, la creación del ticket no desencadenó la automatización principal.
+
+**Tickets asociados a la detección:**
+
+- Ticket original: ATDEMO-1.
+- Ticket generado: OPDEMO-11.
+
+**Causa raíz:** la configuración de la automatización principal permitía su ejecución mediante acciones de usuario, pero no mediante eventos generados por otras automatizaciones.
+
+**Impacto:** imposibilidad de verificar la evaluación del criterio de exclusión de solicitudes escaladas mediante el registro de auditoría de la automatización principal.
+
+Aunque el ticket escalado no fue procesado por Rovo, no era posible acreditar que su exclusión se produjera como resultado de la condición de origen implementada.
+
+**Acción correctiva:** modificación de la configuración de AUTO-OPS-01-PrimeraRespuesta, habilitando la opción Permitir que otras automatizaciones y acciones de usuario desencadenen este flujo.
+
+Adicionalmente, se estableció una condición de inclusión previa a la ejecución del agente Rovo:
+
+- Campo: Origen de la solicitud.
+- Operador: Es igual a.
+- Valor: Directa.
+
+**Validación de la corrección:**
+
+Se ejecutó una segunda prueba de escalamiento utilizando los siguientes tickets:
+
+- Ticket original: ATDEMO-2.
+- Ticket generado: OPDEMO-12.
+- Origen de la solicitud: Escalada.
+
+**Resultado obtenido:**
+
+- Creación exitosa del ticket escalado.
+- Desencadenamiento de la automatización principal.
+- Evaluación de la condición de inclusión.
+- Exclusión del ticket por presentar el origen Escalada.
+- Finalización del flujo antes de ejecutar el agente Rovo.
+- Ausencia de respuestas públicas y notas internas generadas por Rovo.
+
+**Pruebas de regresión:**
+
+Posteriormente, se ejecutaron pruebas adicionales para verificar que la corrección no afectara el procesamiento de solicitudes directas.
+
+| Ticket    | Origen  | Escenario             | Resultado |
+|-----------|---------|-----------------------|-----------|
+| OPDEMO-13 | Directa | Nota interna GU1      | Exitoso   |
+| OPDEMO-14 | Directa | Respuesta pública GU2 | Exitoso   |
+
+**Casos de prueba asociados:**
+
+- CP-OPS-02: Identificación de tickets automatizables.
+- CP-OPS-03: Exclusión de tickets fuera del alcance.
+- CP-OPS-17: Interacción entre automatizaciones.
+- CP-OPS-18: Regresión del procesamiento de solicitudes directas GU1.
+- CP-OPS-19: Regresión del procesamiento de solicitudes directas GU2.
+
+**Estado:** corregido y validado en ambiente DEMO para los escenarios evaluados.
+
+## Resumen de incidencias
+
+| Identificador | Componente             | Fecha      | Estado    |
+|---------------|------------------------|------------|-----------|
+| INC-OPS-001   | Jira Automation – Rovo | 29/11/2026 | Corregido |
+| INC-OPS-002   | Jira Automation        | 29/11/2026 | Corregido |
+| INC-OPS-003   | Jira Automation        | 22/12/2026 | Corregido |
+
+### Indicadores
+
+- Total de incidencias identificadas: 3.
+- Incidencias corregidas: 3.
+- Incidencias abiertas registradas: 0.
+- Porcentaje de corrección de incidencias registradas: 100 %.
+
+Estos indicadores corresponden exclusivamente a las incidencias técnicas registradas y no representan el cumplimiento total del plan de pruebas.
 
 ## Consideración de trazabilidad
 
-Las incidencias fueron identificadas y corregidas antes de iniciar el versionamiento mediante Git. Su registro se realiza retrospectivamente, utilizando las evidencias de auditoría obtenidas durante la implementación.
+Las incidencias INC-OPS-001 e INC-OPS-002 fueron identificadas y corregidas antes de iniciar el versionamiento mediante Git. Su registro se realiza retrospectivamente, utilizando las evidencias de auditoría obtenidas durante la implementación.
+
+La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas complementarias del 22/12/2026, después de iniciar el control de versiones del proyecto.
+
+La configuración corregida se encuentra respaldada mediante los archivos JSON exportados desde Jira Automation:
+
+- automatizaciones/automatizaciones_AUTO-OP-01-PrimeraRespuesta.json
+- automatizaciones/automatizaciones_AUTO-AT-01-EscalamientoOperaciones.json
+
+Los resultados de las pruebas asociadas se encuentran documentados en:
+
+- pruebas/casos-prueba.md
+- pruebas/resultados-demo.md
+
+El registro de incidencias permite mantener la trazabilidad de los problemas identificados, las acciones correctivas implementadas y las validaciones realizadas durante el desarrollo de la solución.
