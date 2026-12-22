@@ -39,11 +39,11 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-13 | Medición de tiempos de respuesta                          | PENDIENTE          |
 | CP-OPS-14 | Calidad de las respuestas automatizadas                   | PENDIENTE          |
 | CP-OPS-15 | Exclusión de solicitudes creadas en otros proyectos       | APROBADO           |
-| CP-OPS-16 | Escalamiento de solicitudes entre proyectos               | VALIDACIÓN PARCIAL |
+| CP-OPS-16 | Escalamiento de solicitudes entre proyectos               | APROBADO           |
 | CP-OPS-17 | Interacción entre automatizaciones                        | APROBADO           |
 | CP-OPS-18 | Regresión del procesamiento de solicitudes directas GU1   | APROBADO           |
 | CP-OPS-19 | Regresión del procesamiento de solicitudes directas GU2   | APROBADO           |
-| CP-OPS-20 | Exclusión de solicitudes sin origen identificado          | PENDIENTE          |
+| CP-OPS-20 | Exclusión de solicitudes sin origen identificado          | APROBADO           |
 | CP-OPS-21 | Validación controlada PUBLICA + GU2                        | APROBADO           |
 | CP-OPS-22 | Validación controlada INTERNA + GU1                        | APROBADO           |
 | CP-OPS-23 | Validación controlada PUBLICA + GU1                        | APROBADO           |
@@ -230,9 +230,9 @@ Resultados obtenidos:
 - Vinculación entre los tickets.
 - Ejecución de la acción de incorporación de un comentario interno en el ticket original.
 
-Queda pendiente verificar directamente en el comentario del ticket original la resolución de los Smart Values createdIssue.key y createdIssue.url.
+Validación complementaria (22/12/2026): mediante revisión manual del comentario interno de ATDEMO-2, se confirmó que `{{createdIssue.key}}` recupera OPDEMO-12 y que `{{createdIssue.url}}` contiene un enlace funcional al ticket generado. La comprobación fue informada por la responsable de la prueba.
 
-Estado: VALIDACIÓN PARCIAL.
+Estado: APROBADO.
 
 ### CP-OPS-17: Interacción entre automatizaciones
 
@@ -308,9 +308,24 @@ Estado: APROBADO.
 
 Se incorporó este caso como prueba preventiva para verificar el comportamiento de la solución ante solicitudes que no tengan asignado un origen.
 
-Queda pendiente comprobar si la configuración del campo permite generar este escenario y ejecutar la prueba de manera controlada.
+Fecha: 22/12/2026. Automatización: AUTO-OPS-01-PrimeraRespuesta.
 
-Estado: PENDIENTE.
+El portal del cliente no permite modificar el origen; la creación directa en Jira permite dejarlo vacío. Se utilizaron dos tickets como comparación, sin modificar la configuración.
+
+| Criterio | OPDEMO-17 (control positivo) | OPDEMO-18 (exclusión) |
+|---|---|---|
+| Origen | Directa | Ninguno |
+| Inicio | 14:16:39 | 14:17:53 |
+| ID de auditoría | `f5567dda-b046-43c1-9b37-d8638e8289b1` | `cc9bf83c-b855-4a92-b8e9-8cb139f5c061` |
+| Tiempo total mostrado por Jira | 0,91 segundos | 0,58 segundos |
+| Condición de origen | Cumplida | No cumplida |
+| Ejecución de Rovo | Sí | No |
+| Resultado | Nota interna GU1 a las 14:16:53, documento CHG-OPE-GU1-0003 | Sin comentarios automatizados; finalización tras la condición |
+| Estado de auditoría | Finalizado con éxito | Finalizado con éxito |
+
+Ambos tickets permanecieron esperando por ayuda. La exclusión de OPDEMO-18 es el comportamiento esperado y no un error. Los tiempos de auditoría no corresponden al KPI de primera respuesta funcional. No se identificaron nuevas incidencias.
+
+Estado: APROBADO.
 
 ### CP-OPS-21: Validación controlada de respuesta PUBLICA + GU2
 
@@ -368,7 +383,7 @@ La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas compl
 - Comentario de la rama IF sin contenido dinámico: se corrigió utilizando `{{contenidoRespuesta}}` en lugar de `{{respuestaPrueba.asObject.respuesta}}`.
 - Supresión de comentarios repetidos durante las iteraciones: la auditoría registró que no se añadió un comentario nuevo. Las ejecuciones finales permitieron comprobar la publicación de las notas esperadas.
 
-Estas observaciones corresponden a la copia de prueba y no sustituyen las incidencias históricas de la automatización principal. Su numeración definitiva se conciliará con documentacion/registro-incidencias.md.
+Estas observaciones corresponden a la copia de prueba y no sustituyen las incidencias históricas de la automatización principal. Corresponden, respectivamente, a INC-OPS-004, INC-OPS-005 e INC-OPS-006, registradas como corregidas en documentacion/registro-incidencias.md. Las validaciones posteriores no generaron nuevas incidencias.
 
 ## 6. Indicadores de ejecución
 
@@ -425,6 +440,22 @@ CP-OPS-10 y CP-OPS-23 comparten evidencia; no representan dos ejecuciones indepe
 
 Este indicador representa exclusivamente la proporción de casos de prueba aprobados. No constituye un porcentaje de avance de la implementación corporativa ni del cumplimiento total de los requerimientos.
 
+### Resultados tras las validaciones funcionales complementarias
+
+- Fecha: 22/12/2026.
+- CP-OPS-16 y CP-OPS-20: aprobados.
+- Incidencias registradas y corregidas: 6 de 6.
+
+| Estado | Cantidad | Porcentaje |
+|---|---:|---:|
+| Aprobado | 19 | 82,61 % |
+| Validación parcial | 0 | 0 % |
+| Pendiente | 4 | 17,39 % |
+| Fallido | 0 | 0 % |
+| Total | 23 | 100 % |
+
+Los cuatro casos pendientes del plan son CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OPS-14. Las variantes adicionales de contingencia permanecen fuera de la validación controlada aprobada.
+
 ## 7. Registro de evidencias
 
 ### Evidencias iniciales
@@ -473,6 +504,15 @@ Este indicador representa exclusivamente la proporción de casos de prueba aprob
 | Auditoría y nota interna de las 10:17:13 | CP-OPS-10 y CP-OPS-23 |
 | Exportación JSON de TEST-OPS-01-Contingencia en estado DISABLED | CP-OPS-21 a CP-OPS-23 |
 
+### Evidencias de validación complementaria del origen y escalamiento
+
+| Evidencia | Caso relacionado |
+|---|---|
+| Comprobación manual del comentario interno y enlace de ATDEMO-2 a OPDEMO-12 (informada por la responsable; captura no aportada en esta validación) | CP-OPS-16 |
+| Captura del ticket OPDEMO-17 y su nota interna GU1 | CP-OPS-20 (control positivo) |
+| Captura del ticket OPDEMO-18 con origen Ninguno y sin comentarios visibles | CP-OPS-20 |
+| Registros de auditoría de OPDEMO-17 y OPDEMO-18 | CP-OPS-20 |
+
 Las referencias deberán asociarse a las capturas efectivamente disponibles.
 
 ## 8. Validaciones pendientes
@@ -483,8 +523,6 @@ Las referencias deberán asociarse a las capturas efectivamente disponibles.
 - Evaluación cuantitativa de la calidad de las respuestas.
 - Configuración del mecanismo de medición de tiempos.
 - Validación del cálculo del tiempo promedio de primera respuesta funcional.
-- Verificación de los valores dinámicos del comentario de escalamiento.
-- Validación del comportamiento de solicitudes sin origen identificado.
 - Conservar la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16 junto con la nota interna real ya observada.
 - Ejecución de pruebas en el ambiente corporativo.
 
@@ -492,13 +530,15 @@ Las referencias deberán asociarse a las capturas efectivamente disponibles.
 
 Las pruebas realizadas en el ambiente DEMO permitieron validar la viabilidad funcional de la arquitectura propuesta y la integración entre Jira, Confluence y Rovo.
 
-Durante la implementación se identificaron tres incidencias técnicas relacionadas con el procesamiento de respuestas estructuradas, la evaluación de condiciones y la interacción entre automatizaciones. Las tres incidencias fueron corregidas.
+Durante la implementación se identificaron tres incidencias técnicas relacionadas con el procesamiento de respuestas estructuradas, la evaluación de condiciones y la interacción entre automatizaciones. Las tres incidencias fueron corregidas. Posteriormente se registraron y corrigieron otras tres incidencias de la copia de contingencia (seis en total).
 
 Las pruebas complementarias permitieron verificar el mecanismo de escalamiento entre proyectos, la diferenciación entre solicitudes directas y escaladas, y la exclusión de solicitudes provenientes de otras áreas antes de ejecutar el agente Rovo.
 
 Asimismo, las pruebas de regresión permitieron comprobar que las modificaciones realizadas no afectaron la generación de notas internas con documentación GU1 ni la generación de respuestas públicas GU2.
 
 Las pruebas controladas posteriores confirmaron la selección de las tres ramas de la copia de contingencia, incluida la derivación a revisión manual ante una clasificación inconsistente. No acreditan por sí solas la disponibilidad de Rovo ni la seguridad exhaustiva del flujo principal.
+
+Las validaciones complementarias confirmaron además la resolución de los valores dinámicos del comentario de escalamiento y la exclusión de solicitudes sin origen identificado antes de ejecutar Rovo. El plan registra 19 de 23 casos aprobados (82,61 %).
 
 Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
 

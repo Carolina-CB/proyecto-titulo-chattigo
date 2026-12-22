@@ -42,6 +42,16 @@ Antes de ejecutar el agente Rovo, se evalúa el campo personalizado Origen de la
 
 Las solicitudes escaladas o que no tengan definido el origen no cumplen esta condición y quedan excluidas del procesamiento mediante Rovo.
 
+La condición fue validada el 22 de diciembre de 2026 en el ambiente DEMO:
+
+| Origen | Ticket | Resultado |
+|---|---|---|
+| Directa | OPDEMO-17 | Ejecución de Rovo y nota interna GU1. |
+| Escalada | OPDEMO-12 | Exclusión antes de ejecutar Rovo. |
+| Sin valor (Ninguno) | OPDEMO-18 | Exclusión antes de ejecutar Rovo, sin comentarios automatizados. |
+
+El escenario sin origen se creó directamente en Jira, donde fue posible dejar el campo vacío. En el portal del cliente, el usuario no puede modificar dicho campo.
+
 ### Expresiones de validación
 
 Validación de clasificación documental para notas internas:
@@ -108,6 +118,8 @@ Estos valores permiten recuperar la información de la solicitud y conservar su 
 | `{{createdIssue.url}}` | Enlace al ticket generado en OPDEMO.         |
 
 Estos valores se utilizan en la configuración del comentario interno incorporado al ticket original después de crear la solicitud escalada.
+
+El 22 de diciembre de 2026 se verificó manualmente el comentario interno de ATDEMO-2: `createdIssue.key` recuperó OPDEMO-12 y `createdIssue.url` recuperó un enlace funcional hacia ese ticket (CP-OPS-16).
 
 ### Construcción de la descripción del ticket escalado
 
@@ -289,4 +301,19 @@ Las pruebas controladas en OPDEMO-16 del 22 de diciembre de 2026 verificaron adi
 
 Estas pruebas validan la extracción de atributos y la selección de ramas con entradas simuladas. No acreditan una recuperación ante una caída real de Rovo ni la existencia de los documentos ficticios.
 
-Queda pendiente verificar directamente en el comentario del ticket original la resolución de los Smart Values createdIssue.key y createdIssue.url.
+### Validaciones complementarias del 22 de diciembre de 2026
+
+| Caso | Ticket | Resultado |
+|---|---|---|
+| CP-OPS-16 | ATDEMO-2 / OPDEMO-12 | APROBADO: comprobación manual del comentario interno, identificador y enlace funcional. |
+| CP-OPS-20 (control positivo) | OPDEMO-17 | Origen Directa, ejecución de Rovo y nota interna GU1. |
+| CP-OPS-20 (exclusión) | OPDEMO-18 | APROBADO: origen vacío, condición no cumplida y finalización antes de ejecutar Rovo. |
+
+| Ticket | Inicio de ejecución | ID de auditoría | Estado |
+|---|---|---|---|
+| OPDEMO-17 | 14:16:39 | `f5567dda-b046-43c1-9b37-d8638e8289b1` | Finalizado con éxito |
+| OPDEMO-18 | 14:17:53 | `cc9bf83c-b855-4a92-b8e9-8cb139f5c061` | Finalizado con éxito |
+
+En OPDEMO-17 se registró la acción de comentario a las 14:16:53. En OPDEMO-18 se registraron únicamente el desencadenador y la evaluación de la condición de origen. La finalización exitosa corresponde a la exclusión prevista, no a la ejecución del agente.
+
+Los tiempos de auditoría y las notas internas no constituyen mediciones de primera respuesta funcional pública. Estas validaciones no requirieron cambios de configuración ni generaron nuevas incidencias técnicas.

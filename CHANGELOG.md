@@ -7,8 +7,6 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 
 ### Pendiente
 
-- Consolidación de la evidencia de los valores dinámicos del comentario de escalamiento (comprobación funcional informada como exitosa).
-- Consolidación de la evidencia de exclusión de solicitudes sin origen identificado (prueba informada como exitosa).
 - Consolidación de la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16.
 - Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
 - Validación de actualización de la base de conocimiento.
@@ -19,6 +17,44 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 - Pruebas finales de integración.
 - Consolidación de la versión 1.0.0-demo.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [0.3.1-demo] – 2026-12-22
+
+### Validaciones complementarias
+
+- CP-OPS-16: comprobación manual informada por la responsable de las pruebas del comentario interno de ATDEMO-2, con resolución correcta de `createdIssue.key` y `createdIssue.url`. El identificador OPDEMO-12 y su enlace fueron verificados; el enlace dirige al ticket generado.
+- CP-OPS-20: validación comparativa de solicitudes creadas directamente en Jira con origen Directa y sin origen asignado. Se comprobó que el portal del cliente no permite modificar el origen, mientras que la creación directa en Jira permite dejarlo vacío.
+
+| Caso | Ticket | Escenario | Resultado |
+|------|--------|-----------|-----------|
+| CP-OPS-16 | ATDEMO-2 / OPDEMO-12 | Comentario interno de escalamiento y enlace dinámico | Aprobado |
+| CP-OPS-20 | OPDEMO-17 | Control positivo: origen Directa, ejecución de Rovo y nota interna GU1 | Aprobado |
+| CP-OPS-20 | OPDEMO-18 | Origen vacío: exclusión antes de ejecutar Rovo, sin comentarios automatizados | Aprobado |
+
+### Evidencias de auditoría
+
+- OPDEMO-17: 14:16:39; ID `f5567dda-b046-43c1-9b37-d8638e8289b1`. Condición de origen cumplida, ejecución del agente y nota interna a las 14:16:53.
+- OPDEMO-18: 14:17:53; ID `cc9bf83c-b855-4a92-b8e9-8cb139f5c061`. Condición de origen no cumplida; finalización exitosa del flujo tras dos pasos, sin ejecución del agente.
+- La validación de ATDEMO-2 corresponde a una comprobación manual informada; las de OPDEMO-17 y OPDEMO-18 cuentan con capturas de tickets y auditorías.
+
+### Indicadores de validación
+
+- Casos definidos: 23.
+- Casos aprobados: 19 (82,61 %).
+- Casos con validación parcial: 0.
+- Casos pendientes: 4 (17,39 %): CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OPS-14.
+- Casos con estado final fallido: 0.
+- Incidencias técnicas registradas y corregidas: 6 de 6; sin nuevas incidencias identificadas.
+
+### Artefactos técnicos actualizados
+
+- automatizaciones/smart-values.md
+- pruebas/resultados-demo.md
+- CHANGELOG.md
+
+### Consideraciones de alcance
+
+No se modificaron las automatizaciones ni sus archivos JSON. Se valida el criterio de origen para solicitudes directas, escaladas y sin valor asignado en los escenarios evaluados. Los resultados corresponden al ambiente DEMO; no acreditan el cumplimiento del KPI de primera respuesta funcional ni la implementación corporativa. Las variantes adicionales de contingencia y la consolidación de la evidencia de auditoría de OPDEMO-16 permanecen pendientes.
 
 ## [0.3.0-demo] – 2026-12-22
 
