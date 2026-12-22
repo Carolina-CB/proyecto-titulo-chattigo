@@ -9,7 +9,6 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 
 - Consolidación de la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16.
 - Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
-- Validación de actualización de la base de conocimiento.
 - Pruebas de seguridad y permisos.
 - Evaluación cuantitativa de la calidad de las respuestas automatizadas.
 - Implementación de indicadores de tiempos de primera respuesta funcional.
@@ -17,6 +16,54 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 - Pruebas finales de integración.
 - Consolidación de la versión 1.0.0-demo.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [0.3.2-demo] – 2026-12-22
+
+### Modificado
+
+- Migración de documentación de la base de conocimiento desde archivos PDF a contenido editable directamente en páginas de Confluence.
+- Actualización controlada del paso 5 del documento CHG-OPE-GU2-0001_reconectar_canales_rrss mediante la incorporación del texto de prueba `VALIDACION-RRSS-2026`.
+- Restauración del contenido original mediante el historial de versiones de Confluence (V4, restaurada desde V1).
+
+### Validación
+
+- CP-OPS-11: actualización de la base de conocimiento, APROBADO.
+- OPDEMO-19: control inicial con respuesta pública GU2 basada en el contenido anterior a la modificación.
+- OPDEMO-20: respuesta pública GU2 que incorpora el texto de prueba `VALIDACION-RRSS-2026` y las instrucciones actualizadas.
+- Verificación del historial de versiones de Confluence y de la restauración del contenido original.
+- No fue necesario modificar las instrucciones del agente Rovo ni la configuración de Jira Automation para recuperar el contenido actualizado.
+- RF-08 y RNF-05: validados en el escenario documental evaluado.
+
+### Evidencias de auditoría
+
+| Ticket | Inicio | Acción de comentario | Tiempo transcurrido | Tiempo total mostrado por Jira |
+|---|---|---|---|---|
+| OPDEMO-19 | 18:15:08 | 18:15:24 | 16 segundos | 0,69 segundos |
+| OPDEMO-20 | 18:31:12 | 18:31:26 | 14 segundos | 0,54 segundos |
+
+- OPDEMO-19: auditoría `849d5d96-51d5-430b-8290-1ef9499e4fb6`.
+- OPDEMO-20: auditoría `f91fd1d2-bbdf-4cb2-97cc-b12edf073573`.
+- Historial de Confluence: modificación a las 18:26 y restauración a las 18:35.
+
+### Indicadores de validación
+
+- Casos definidos: 23.
+- Casos aprobados: 20 (86,96 %).
+- Casos con validación parcial: 0.
+- Casos pendientes: 3 (13,04 %): CP-OPS-12, CP-OPS-13 y CP-OPS-14.
+- Casos con estado final fallido: 0.
+- Incidencias técnicas registradas y corregidas previamente: 6 de 6.
+
+### Artefactos técnicos actualizados
+
+- confluence/estructura-base-conocimiento.md
+- pruebas/casos-prueba.md
+- pruebas/resultados-demo.md
+- CHANGELOG.md
+
+### Consideraciones de alcance
+
+La prueba acredita la recuperación de una modificación documental en el escenario DEMO evaluado, sin cambios en el agente ni en las automatizaciones. No determina un tiempo general de indexación. La restauración se verificó en Confluence, sin una tercera ejecución de Rovo posterior a dicha restauración. Los tiempos individuales registrados no acreditan el cumplimiento del KPI promedio de primera respuesta funcional. La implementación corporativa y las demás validaciones pendientes permanecen fuera de esta aprobación.
 
 ## [0.3.1-demo] – 2026-12-22
 

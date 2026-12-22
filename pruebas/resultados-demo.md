@@ -34,7 +34,7 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-08 | Generación de respuesta pública                           | APROBADO           |
 | CP-OPS-09 | Ausencia de documentación                                 | APROBADO           |
 | CP-OPS-10 | Ejecución del bloque de contingencia                      | APROBADO           |
-| CP-OPS-11 | Actualización de la base de conocimiento                  | PENDIENTE          |
+| CP-OPS-11 | Actualización de la base de conocimiento                  | APROBADO           |
 | CP-OPS-12 | Seguridad y permisos                                      | PENDIENTE          |
 | CP-OPS-13 | Medición de tiempos de respuesta                          | PENDIENTE          |
 | CP-OPS-14 | Calidad de las respuestas automatizadas                   | PENDIENTE          |
@@ -157,11 +157,29 @@ Estado: APROBADO para el escenario controlado definido. Las variantes con JSON m
 
 ### CP-OPS-11: Actualización de la base de conocimiento
 
-La base de conocimiento se encuentra disponible y organizada en Confluence.
+- Fecha: 22/12/2026.
+- Documento: CHG-OPE-GU2-0001_reconectar_canales_rrss.
+- Automatización: AUTO-OPS-01-PrimeraRespuesta.
+- Tipo de prueba: actualización documental y regresión funcional.
 
-Queda pendiente realizar una prueba controlada que permita verificar que una modificación documental sea utilizada posteriormente por Rovo.
+Se utilizaron páginas editables de Confluence. La ejecución inicial sobre OPDEMO-19 recuperó el procedimiento original. Posteriormente se modificó el paso 5, incorporando el texto de control `VALIDACION-RRSS-2026`. El historial muestra la versión V3 publicada a las 18:26. Una nueva solicitud, OPDEMO-20, generó una respuesta pública GU2 que incorporó el texto de control y las verificaciones actualizadas, sin requerir cambios en el agente ni en la automatización.
 
-Estado: PENDIENTE.
+| Criterio | OPDEMO-19 (control inicial) | OPDEMO-20 (actualización) |
+|---|---|---|
+| ID de auditoría | `849d5d96-51d5-430b-8290-1ef9499e4fb6` | `f91fd1d2-bbdf-4cb2-97cc-b12edf073573` |
+| Actividad creada | 18:15:08 | 18:31:12 |
+| Acción de comentario | 18:15:24 | 18:31:26 |
+| Intervalo entre marcas de auditoría | 16 segundos | 14 segundos |
+| Tiempo total mostrado por Jira | 0,69 segundos | 0,54 segundos |
+| Clasificación | PUBLICA / GU2 | PUBLICA / GU2 |
+| Texto de control | Ausente | Presente |
+| Estado de auditoría | Finalizado con éxito | Finalizado con éxito |
+
+A las 18:35 se restauró el contenido de la versión V1, generándose la versión V4 actual. El historial de Confluence evidencia la eliminación del texto de control y la recuperación del procedimiento original. No se realizó una tercera ejecución de Rovo para verificar la recuperación posterior a la restauración.
+
+Los intervalos registrados son evidencia individual de las acciones de auditoría y no sustituyen la medición integral del KPI de CP-OPS-13. Se observaron detalles de formato en los comentarios públicos (marcas de énfasis y numeración), que no impidieron identificar el contenido actualizado.
+
+Estado: APROBADO para la actualización documental sin desarrollo adicional (RF-08 y RNF-05), en ambiente DEMO.
 
 ### CP-OPS-12: Seguridad y permisos
 
@@ -456,6 +474,22 @@ Este indicador representa exclusivamente la proporción de casos de prueba aprob
 
 Los cuatro casos pendientes del plan son CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OPS-14. Las variantes adicionales de contingencia permanecen fuera de la validación controlada aprobada.
 
+### Resultados tras la validación de actualización documental
+
+- Fecha: 22/12/2026.
+- CP-OPS-11: aprobado.
+- Incidencias registradas y corregidas: 6 de 6.
+
+| Estado | Cantidad | Porcentaje |
+|---|---:|---:|
+| Aprobado | 20 | 86,96 % |
+| Validación parcial | 0 | 0 % |
+| Pendiente | 3 | 13,04 % |
+| Fallido | 0 | 0 % |
+| Total | 23 | 100 % |
+
+Los casos pendientes del plan son CP-OPS-12, CP-OPS-13 y CP-OPS-14. La aprobación de CP-OPS-11 no implica la validación de las variantes adicionales de contingencia ni de la implementación corporativa.
+
 ## 7. Registro de evidencias
 
 ### Evidencias iniciales
@@ -513,12 +547,22 @@ Los cuatro casos pendientes del plan son CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OP
 | Captura del ticket OPDEMO-18 con origen Ninguno y sin comentarios visibles | CP-OPS-20 |
 | Registros de auditoría de OPDEMO-17 y OPDEMO-18 | CP-OPS-20 |
 
+### Evidencias de actualización documental
+
+| Evidencia | Caso relacionado |
+|---|---|
+| Página editable CHG-OPE-GU2-0001 en Confluence | CP-OPS-11 |
+| Respuesta pública y auditoría de OPDEMO-19 | CP-OPS-11 |
+| Edición del paso 5 con el texto VALIDACION-RRSS-2026 | CP-OPS-11 |
+| Historial de versiones V1 a V3 y comparación del cambio | CP-OPS-11 |
+| Respuesta pública y auditoría de OPDEMO-20 con el texto de control | CP-OPS-11 |
+| Historial de restauración de V1 como V4 actual | CP-OPS-11 |
+
 Las referencias deberán asociarse a las capturas efectivamente disponibles.
 
 ## 8. Validaciones pendientes
 
 - Variantes adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente (no cubiertas por la simulación aprobada).
-- Validación de actualización de la base de conocimiento.
 - Validación exhaustiva de seguridad y permisos.
 - Evaluación cuantitativa de la calidad de las respuestas.
 - Configuración del mecanismo de medición de tiempos.
@@ -538,7 +582,9 @@ Asimismo, las pruebas de regresión permitieron comprobar que las modificaciones
 
 Las pruebas controladas posteriores confirmaron la selección de las tres ramas de la copia de contingencia, incluida la derivación a revisión manual ante una clasificación inconsistente. No acreditan por sí solas la disponibilidad de Rovo ni la seguridad exhaustiva del flujo principal.
 
-Las validaciones complementarias confirmaron además la resolución de los valores dinámicos del comentario de escalamiento y la exclusión de solicitudes sin origen identificado antes de ejecutar Rovo. El plan registra 19 de 23 casos aprobados (82,61 %).
+Las validaciones complementarias confirmaron además la resolución de los valores dinámicos del comentario de escalamiento y la exclusión de solicitudes sin origen identificado antes de ejecutar Rovo. El plan registraba 19 de 23 casos aprobados (82,61 %) tras esas validaciones.
+
+La prueba de actualización documental confirmó que Rovo recuperó el contenido modificado en Confluence sin cambios en el agente ni en la automatización. La restauración se verificó mediante el historial de versiones. El plan registra actualmente 20 de 23 casos aprobados (86,96 %).
 
 Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
 

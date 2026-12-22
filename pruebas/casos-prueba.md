@@ -159,9 +159,22 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 ### CP-OPS-11: Actualización de la base de conocimiento
 
 - Requerimientos asociados: RF-08 y RNF-05.
-- Objetivo: verificar la incorporación de modificaciones documentales sin desarrollo adicional de software.
-- Procedimiento: actualizar un procedimiento en Confluence y ejecutar una nueva consulta relacionada.
-- Resultado esperado: utilización de la documentación actualizada por parte del agente.
+- Tipo de prueba: funcional y de integración.
+- Objetivo: verificar la incorporación de modificaciones documentales sin desarrollo adicional de software ni cambios en la configuración del agente o de la automatización.
+- Documento: CHG-OPE-GU2-0001_reconectar_canales_rrss.
+- Entrada: solicitud directa de reconexión de canales de redes sociales.
+- Procedimiento:
+  1. Crear una solicitud directa en OPDEMO y verificar la respuesta pública basada en el documento original (OPDEMO-19).
+  2. Editar el Paso 5 del procedimiento directamente en Confluence, incorporando el texto de control `VALIDACION-RRSS-2026`.
+  3. Publicar los cambios y comprobar el historial de versiones de la página.
+  4. Crear una nueva solicitud equivalente en OPDEMO (OPDEMO-20), sin modificar Rovo ni Jira Automation.
+  5. Revisar la auditoría y comprobar la clasificación GU2, la referencia documental y la ejecución de la rama pública.
+  6. Verificar que la respuesta pública incorpora el texto de control y las instrucciones actualizadas.
+  7. Restaurar la versión original del documento y comprobar la restauración mediante el historial de Confluence.
+- Resultado esperado: utilización de la documentación actualizada por parte del agente, sin modificaciones de software o configuración, y disponibilidad de mecanismos de control y restauración de versiones documentales.
+- Estado: APROBADO en ambiente DEMO para el alcance de actualización documental.
+- Evidencia de ejecución: el 22/12/2026, OPDEMO-19 generó una respuesta pública con el contenido original y OPDEMO-20 incorporó el texto de control actualizado. El historial de Confluence registra la versión V4 como restauración de la versión original V1.
+- Limitación: la restauración se verificó en Confluence; no se ejecutó una tercera solicitud para comprobar la recuperación del contenido restaurado por Rovo.
 
 ### CP-OPS-12: Seguridad y permisos
 
@@ -380,6 +393,7 @@ Las pruebas deberán respaldarse mediante:
 - Capturas de los comentarios públicos e internos.
 - Referencias a la documentación consultada.
 - Registro de incidencias y acciones correctivas.
+- Capturas del contenido original y actualizado de Confluence, historial de versiones, restauración documental, respuestas públicas y auditorías de OPDEMO-19 y OPDEMO-20 para CP-OPS-11.
 - JSON de entrada simulados, registros de auditoría y notas internas de las pruebas de contingencia.
 
 ## 7. Consideraciones
