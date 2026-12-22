@@ -9,13 +9,68 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 
 - Consolidación de la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16.
 - Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
-- Pruebas de seguridad y permisos.
+- Completar CP-OPS-12: aislamiento entre organizaciones, restricciones documentales e intentos de extracción de información interna.
 - Evaluación cuantitativa de la calidad de las respuestas automatizadas.
 - Implementación de indicadores de tiempos de primera respuesta funcional.
 - Configuración del dashboard de seguimiento.
 - Pruebas finales de integración.
 - Consolidación de la versión 1.0.0-demo.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [0.3.3-demo] – 2026-12-22
+
+### Incorporado
+
+- Habilitación de la opción que permite a los clientes del portal recibir asistencia en Jira Service Management en el sitio DEMO.
+- Configuración de la organización Cliente Demo y de la cuenta de cliente Carolina Demo.
+- Uso de sesiones independientes (sesión habitual de administración y sesión de cliente en modo incógnito) para evitar la superposición de sesiones.
+- Incorporación de CP-OPS-24 y CP-OPS-25 al plan de pruebas.
+
+### Validación
+
+| Caso | Ticket | Clasificación | Resultado esperado y observado | Estado |
+|---|---|---|---|---|
+| CP-OPS-24 | OPDEMO-21 | INTERNA / GU1 | Nota interna visible en Jira y oculta en el portal del cliente | APROBADO |
+| CP-OPS-25 | OPDEMO-22 | PUBLICA / GU2 | Respuesta funcional visible en Jira y en el portal del cliente | APROBADO |
+
+- Ambas solicitudes fueron creadas desde el portal con la cuenta Carolina Demo, registraron origen Directa y permanecieron esperando por ayuda.
+- La automatización AUTO-OPS-01-PrimeraRespuesta finalizó con éxito en ambos escenarios.
+- CP-OPS-12 pasa a validación parcial: se comprobó la separación de comentarios internos y públicos mediante perfiles independientes en los escenarios evaluados.
+
+### Evidencias de auditoría
+
+| Ticket | Inicio | Acción de comentario | Intervalo entre marcas | Tiempo total mostrado por Jira |
+|---|---|---|---|---|
+| OPDEMO-21 | 20:12:00 | 20:12:12 | 12 segundos | 0,57 segundos |
+| OPDEMO-22 | 20:18:06 | 20:18:18 | 12 segundos | 0,48 segundos |
+
+- OPDEMO-21: auditoría `36676071-eda0-4e4f-a193-5fedbb8e9e27`; documento GU1 de creación de campaña.
+- OPDEMO-22: auditoría `43acffbd-f748-482a-9ee0-a90a539d11fa`; documento GU2 de reconexión de canales de redes sociales.
+- Evidencias: capturas de Jira, auditoría y portal del cliente para ambos tickets.
+
+### Indicadores de validación
+
+- Casos definidos: 25.
+- Casos aprobados: 22 (88 %).
+- Casos con validación parcial: 1 (4 %): CP-OPS-12.
+- Casos pendientes: 2 (8 %): CP-OPS-13 y CP-OPS-14.
+- Casos con estado final fallido: 0.
+- Incidencias técnicas registradas y corregidas previamente: 6 de 6.
+
+### Artefactos técnicos incorporados o actualizados
+
+- documentacion/configuracion-cliente-demo.md
+- pruebas/casos-prueba.md
+- pruebas/resultados-demo.md
+- CHANGELOG.md
+
+### Consideraciones de alcance
+
+La validación acredita la visibilidad diferenciada de comentarios para los perfiles y solicitudes evaluados en el ambiente DEMO. No acredita el aislamiento entre organizaciones, las restricciones de acceso directo a documentos ni la resistencia a intentos de extracción de información interna. No se requirieron cambios en el agente ni en la lógica de la automatización principal para estas pruebas.
+
+OPDEMO-22 aporta evidencia complementaria de recuperación del procedimiento tras la restauración documental, sin una comparación exhaustiva con la versión original. Los detalles de formato y numeración observados en la respuesta pública quedan sujetos a la evaluación de calidad.
+
+Los intervalos de auditoría no acreditan el cumplimiento del KPI promedio de primera respuesta funcional. La nota interna de OPDEMO-21 no constituye una primera respuesta pública. La implementación corporativa continúa pendiente.
 
 ## [0.3.2-demo] – 2026-12-22
 

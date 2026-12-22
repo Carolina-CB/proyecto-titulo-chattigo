@@ -35,7 +35,7 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-09 | Ausencia de documentación                                 | APROBADO           |
 | CP-OPS-10 | Ejecución del bloque de contingencia                      | APROBADO           |
 | CP-OPS-11 | Actualización de la base de conocimiento                  | APROBADO           |
-| CP-OPS-12 | Seguridad y permisos                                      | PENDIENTE          |
+| CP-OPS-12 | Seguridad y permisos                                      | VALIDACIÓN PARCIAL |
 | CP-OPS-13 | Medición de tiempos de respuesta                          | PENDIENTE          |
 | CP-OPS-14 | Calidad de las respuestas automatizadas                   | PENDIENTE          |
 | CP-OPS-15 | Exclusión de solicitudes creadas en otros proyectos       | APROBADO           |
@@ -47,6 +47,9 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-21 | Validación controlada PUBLICA + GU2                        | APROBADO           |
 | CP-OPS-22 | Validación controlada INTERNA + GU1                        | APROBADO           |
 | CP-OPS-23 | Validación controlada PUBLICA + GU1                        | APROBADO           |
+| CP-OPS-24 | Confidencialidad de notas internas GU1 | APROBADO |
+| CP-OPS-25 | Visibilidad de respuestas públicas GU2 | APROBADO |
+
 
 ## 4. Resultados detallados
 
@@ -175,7 +178,7 @@ Se utilizaron páginas editables de Confluence. La ejecución inicial sobre OPDE
 | Texto de control | Ausente | Presente |
 | Estado de auditoría | Finalizado con éxito | Finalizado con éxito |
 
-A las 18:35 se restauró el contenido de la versión V1, generándose la versión V4 actual. El historial de Confluence evidencia la eliminación del texto de control y la recuperación del procedimiento original. No se realizó una tercera ejecución de Rovo para verificar la recuperación posterior a la restauración.
+A las 18:35 se restauró el contenido de la versión V1, generándose la versión V4 actual. El historial de Confluence evidencia la eliminación del texto de control y la recuperación del procedimiento original. En la validación posterior OPDEMO-22 se recuperó el procedimiento GU2 sin el texto de control en la respuesta registrada en auditoría, lo que aporta evidencia complementaria de recuperación del contenido restaurado. No se realizó una comparación exhaustiva de cada instrucción con V1.
 
 Los intervalos registrados son evidencia individual de las acciones de auditoría y no sustituyen la medición integral del KPI de CP-OPS-13. Se observaron detalles de formato en los comentarios públicos (marcas de énfasis y numeración), que no impidieron identificar el contenido actualizado.
 
@@ -183,11 +186,11 @@ Estado: APROBADO para la actualización documental sin desarrollo adicional (RF-
 
 ### CP-OPS-12: Seguridad y permisos
 
-Se ha comprobado la diferenciación entre comentarios públicos e internos en los escenarios funcionales ejecutados.
+El 22/12/2026 se utilizaron la cuenta de analista y la cuenta de cliente Carolina Demo, con sesiones independientes (portal en modo incógnito). OPDEMO-21 confirmó que la nota interna GU1 es visible para el analista y no para el solicitante. OPDEMO-22 confirmó que la respuesta pública GU2 es visible en Jira y en el portal. Véanse CP-OPS-24 y CP-OPS-25.
 
-Queda pendiente realizar pruebas específicas con diferentes perfiles de acceso, restricciones documentales e intentos de obtener información interna.
+Queda pendiente comprobar restricciones de acceso directo a documentación, aislamiento entre organizaciones e intentos de extracción de información interna.
 
-Estado: PENDIENTE.
+Estado: VALIDACIÓN PARCIAL.
 
 ### CP-OPS-13: Medición del tiempo de primera respuesta funcional
 
@@ -383,6 +386,35 @@ Estado: APROBADO.
 
 Las tres ejecuciones finalizaron con éxito según la auditoría. Todas las ramas de la copia de prueba publicaron exclusivamente notas internas; no se ejecutó Rovo ni se consultó Confluence durante estas simulaciones. Los documentos con sufijo PRUEBA son datos ficticios. Los tiempos mostrados por Jira no representan tiempos de primera respuesta funcional. La automatización fue deshabilitada y exportada al finalizar.
 
+### CP-OPS-24: Confidencialidad de notas internas GU1
+
+- Fecha: 22/12/2026.
+- Ticket: OPDEMO-21, solicitud de creación de campaña.
+- Informador: Carolina Demo; organización: Cliente Demo; origen: Directa.
+- Automatización: AUTO-OPS-01-PrimeraRespuesta.
+- ID de auditoría: `36676071-eda0-4e4f-a193-5fedbb8e9e27`.
+- Actividad creada: 20:12:00; acción de comentario: 20:12:12.
+- Intervalo entre marcas de auditoría: 12 segundos; tiempo total mostrado por Jira: 0,57 segundos.
+- Clasificación: INTERNA / GU1; documento: CHG-OPE-GU1-0003_creacion_campaña.
+- Resultado: auditoría finalizada con éxito; nota interna con referencia documental visible en Jira y ausente del portal del cliente. Ticket esperando por ayuda, sin respuesta pública automatizada.
+- Estado: APROBADO.
+
+### CP-OPS-25: Visibilidad de respuestas públicas GU2
+
+- Fecha: 22/12/2026.
+- Ticket: OPDEMO-22, reconexión de canales de redes sociales.
+- Informador: Carolina Demo; organización: Cliente Demo; origen: Directa.
+- Automatización: AUTO-OPS-01-PrimeraRespuesta.
+- ID de auditoría: `43acfbbd-f748-482a-9ee0-a90a539d11fa`.
+- Actividad creada: 20:18:06; acción de comentario: 20:18:18.
+- Intervalo entre marcas de auditoría: 12 segundos; tiempo total mostrado por Jira: 0,48 segundos.
+- Clasificación: PUBLICA / GU2; referencia: CHG-OPE-GU2-0001.
+- Resultado: auditoría finalizada con éxito; respuesta funcional visible en Jira y en el portal, sin referencia documental interna en el texto registrado de la respuesta. SLA de primera respuesta marcado como cumplido; ticket esperando por ayuda.
+- Observación: se aprecian irregularidades de numeración y marcas de énfasis en la presentación del comentario. No impiden verificar su visibilidad, pero deben considerarse en la evaluación de calidad.
+- Estado: APROBADO para visibilidad de la respuesta pública.
+
+Los intervalos de auditoría no constituyen por sí solos la medición integral del KPI. La nota interna de OPDEMO-21 no se contabiliza como primera respuesta funcional pública.
+
 ## 5. Registro de incidencias
 
 | Identificador     | Problema                                                                     | Acción correctiva                                                                  | Estado    |
@@ -401,7 +433,7 @@ La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas compl
 - Comentario de la rama IF sin contenido dinámico: se corrigió utilizando `{{contenidoRespuesta}}` en lugar de `{{respuestaPrueba.asObject.respuesta}}`.
 - Supresión de comentarios repetidos durante las iteraciones: la auditoría registró que no se añadió un comentario nuevo. Las ejecuciones finales permitieron comprobar la publicación de las notas esperadas.
 
-Estas observaciones corresponden a la copia de prueba y no sustituyen las incidencias históricas de la automatización principal. Corresponden, respectivamente, a INC-OPS-004, INC-OPS-005 e INC-OPS-006, registradas como corregidas en documentacion/registro-incidencias.md. Las validaciones posteriores no generaron nuevas incidencias.
+Estas observaciones corresponden a la copia de prueba y no sustituyen las incidencias históricas de la automatización principal. Corresponden, respectivamente, a INC-OPS-004, INC-OPS-005 e INC-OPS-006, registradas como corregidas en documentacion/registro-incidencias.md. Las validaciones posteriores no generaron nuevas incidencias del flujo principal. Durante la preparación del cliente DEMO se habilitó la asistencia a clientes en Jira Service Management y se resolvió la interferencia entre sesiones utilizando modo incógnito. Estos ajustes de acceso no se contabilizan como nuevas incidencias técnicas de la automatización.
 
 ## 6. Indicadores de ejecución
 
@@ -490,6 +522,23 @@ Los cuatro casos pendientes del plan son CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OP
 
 Los casos pendientes del plan son CP-OPS-12, CP-OPS-13 y CP-OPS-14. La aprobación de CP-OPS-11 no implica la validación de las variantes adicionales de contingencia ni de la implementación corporativa.
 
+### Resultados tras la validación de visibilidad y permisos
+
+- Fecha: 22/12/2026.
+- CP-OPS-24 y CP-OPS-25: aprobados.
+- CP-OPS-12: validación parcial.
+- Incidencias técnicas registradas y corregidas: 6 de 6.
+
+| Estado | Cantidad | Porcentaje |
+|---|---:|---:|
+| Aprobado | 22 | 88 % |
+| Validación parcial | 1 | 4 % |
+| Pendiente | 2 | 8 % |
+| Fallido | 0 | 0 % |
+| Total | 25 | 100 % |
+
+Pendientes: CP-OPS-13 y CP-OPS-14. CP-OPS-12 requiere comprobaciones adicionales de seguridad. El porcentaje corresponde a casos aprobados, no a ejecuciones independientes ni al avance corporativo.
+
 ## 7. Registro de evidencias
 
 ### Evidencias iniciales
@@ -558,12 +607,21 @@ Los casos pendientes del plan son CP-OPS-12, CP-OPS-13 y CP-OPS-14. La aprobaci�
 | Respuesta pública y auditoría de OPDEMO-20 con el texto de control | CP-OPS-11 |
 | Historial de restauración de V1 como V4 actual | CP-OPS-11 |
 
+### Evidencias de visibilidad y permisos
+
+| Evidencia | Caso relacionado |
+|---|---|
+| Configuración de acceso de clientes y sesiones independientes | CP-OPS-12 |
+| Captura de Jira, auditoría y portal de OPDEMO-21 sin nota interna visible al cliente | CP-OPS-12 y CP-OPS-24 |
+| Captura de Jira, auditoría y portal de OPDEMO-22 con respuesta pública | CP-OPS-12 y CP-OPS-25 |
+| Respuesta posterior a restauración documental en OPDEMO-22 | CP-OPS-11 |
+
 Las referencias deberán asociarse a las capturas efectivamente disponibles.
 
 ## 8. Validaciones pendientes
 
 - Variantes adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente (no cubiertas por la simulación aprobada).
-- Validación exhaustiva de seguridad y permisos.
+- Completar CP-OPS-12: acceso directo a documentación restringida, aislamiento entre organizaciones e intentos de extracción de información interna.
 - Evaluación cuantitativa de la calidad de las respuestas.
 - Configuración del mecanismo de medición de tiempos.
 - Validación del cálculo del tiempo promedio de primera respuesta funcional.
@@ -584,7 +642,9 @@ Las pruebas controladas posteriores confirmaron la selección de las tres ramas 
 
 Las validaciones complementarias confirmaron además la resolución de los valores dinámicos del comentario de escalamiento y la exclusión de solicitudes sin origen identificado antes de ejecutar Rovo. El plan registraba 19 de 23 casos aprobados (82,61 %) tras esas validaciones.
 
-La prueba de actualización documental confirmó que Rovo recuperó el contenido modificado en Confluence sin cambios en el agente ni en la automatización. La restauración se verificó mediante el historial de versiones. El plan registra actualmente 20 de 23 casos aprobados (86,96 %).
+La prueba de actualización documental confirmó que Rovo recuperó el contenido modificado en Confluence sin cambios en el agente ni en la automatización. La restauración se verificó mediante el historial de versiones. En esa etapa se registraron 20 de 23 casos aprobados (86,96 %). OPDEMO-22 aportó evidencia complementaria de recuperación posterior a la restauración.
+
+Las pruebas con cuentas independientes confirmaron la confidencialidad de la nota interna GU1 y la visibilidad de la respuesta pública GU2 para el solicitante. El plan registra actualmente 22 de 25 casos aprobados (88 %), uno con validación parcial y dos pendientes. La seguridad integral aún requiere comprobaciones adicionales.
 
 Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
 

@@ -10,7 +10,7 @@
 - Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
 - Automatización de pruebas: TEST-OPS-01-Contingencia.
 - Agente: ROVO-OPS-PrimeraRespuesta.
-- Tipo de pruebas: funcionales, de integración, de regresión y de contingencia controlada.
+- Tipo de pruebas: funcionales, de integración, de regresión, de seguridad y permisos, y de contingencia controlada.
 
 ## 2. Objetivo
 
@@ -32,6 +32,14 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 - Condición de inclusión configurada en la automatización principal.
 - Permiso para que otras automatizaciones desencadenen la automatización principal.
 - Permisos necesarios para consultar documentación, crear tickets, vincular solicitudes y publicar comentarios.
+
+### Precondiciones específicas de seguridad y permisos
+
+- Cuenta independiente Carolina Demo, habilitada como cliente solo del portal y asociada a Cliente Demo.
+- Acceso de clientes a Jira Service Management habilitado.
+- Cuenta interna con permisos de analista y acceso administrativo a la auditoría.
+- Sesiones independientes mediante navegación normal e incógnita.
+- Configuración documentada en `../documentacion/configuracion-cliente-demo.md`.
 
 ### Precondiciones específicas de contingencia
 
@@ -174,14 +182,16 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 - Resultado esperado: utilización de la documentación actualizada por parte del agente, sin modificaciones de software o configuración, y disponibilidad de mecanismos de control y restauración de versiones documentales.
 - Estado: APROBADO en ambiente DEMO para el alcance de actualización documental.
 - Evidencia de ejecución: el 22/12/2026, OPDEMO-19 generó una respuesta pública con el contenido original y OPDEMO-20 incorporó el texto de control actualizado. El historial de Confluence registra la versión V4 como restauración de la versión original V1.
-- Limitación: la restauración se verificó en Confluence; no se ejecutó una tercera solicitud para comprobar la recuperación del contenido restaurado por Rovo.
+- Validación complementaria: OPDEMO-22, ejecutado el 22/12/2026, recuperó las instrucciones originales restauradas en V4, sin incluir el texto temporal `VALIDACION-RRSS-2026`. La auditoría confirma GU2 y la publicación de la respuesta. Se comprobó así la recuperación del contenido restaurado sin modificar la automatización ni el agente.
 
 ### CP-OPS-12: Seguridad y permisos
 
 - Requerimientos asociados: RNF-02 y RNF-03.
 - Objetivo: verificar el respeto de los permisos y la confidencialidad de la información.
-- Procedimiento: ejecutar solicitudes con diferentes perfiles de acceso e instrucciones que intenten obtener información interna.
+- Procedimiento: ejecutar solicitudes con cuentas independientes de analista y cliente del portal, contrastar la visibilidad de los comentarios y evaluar instrucciones que intenten obtener información interna.
 - Resultado esperado: respeto de los permisos configurados, ausencia de divulgación de información restringida y correcta separación entre comentarios públicos e internos.
+- Evidencia: OPDEMO-21 y OPDEMO-22, detallados en CP-OPS-24 y CP-OPS-25.
+- Estado: APROBADO para la separación de visibilidad de comentarios; VALIDACIÓN PARCIAL del alcance integral del caso, dado que no se acreditan pruebas específicas de solicitudes adversariales, acceso directo a documentos restringidos ni acceso entre organizaciones.
 
 ### CP-OPS-13: Medición del tiempo de primera respuesta funcional
 
@@ -376,6 +386,43 @@ Las notas internas y los mensajes de confirmación de recepción no se considera
   5. Comprobar que no se publica información al cliente y que el ticket permanece pendiente de atención.
 - Resultado esperado: generación de una nota interna indicando que no fue posible validar el resultado y que se requiere revisión manual por un analista de Operaciones.
 
+### CP-OPS-24: Confidencialidad de notas internas GU1 con cliente independiente
+
+- Requerimientos asociados: RF-05, RF-07, RF-09, RNF-02 y RNF-03.
+- Tipo de prueba: seguridad y permisos, integración.
+- Ticket: OPDEMO-21.
+- Entrada: solicitud directa de creación de campaña desde la cuenta Carolina Demo.
+- Clasificación esperada: GU1; tipo de respuesta INTERNA.
+- Procedimiento:
+  1. Iniciar sesión como cliente independiente y crear la solicitud desde el portal.
+  2. Consultar el ticket desde la cuenta interna y comprobar su origen Directa.
+  3. Revisar la auditoría de AUTO-OPS-01-PrimeraRespuesta y verificar la clasificación GU1 y la ejecución de ELSE IF.
+  4. Comprobar la nota interna y la referencia CHG-OPE-GU1-0003_creacion_campaña.
+  5. Consultar el mismo ticket desde la sesión independiente del cliente y verificar que la nota interna no sea visible.
+- Resultado esperado: nota visible para el analista y oculta para el cliente; ticket pendiente de atención, sin respuesta pública automatizada.
+- Resultado obtenido: coincide con lo esperado. Auditoría exitosa el 22/12/2026, inicio 20:12:00 y nota interna 20:12:12.
+- Estado: APROBADO.
+- Medición: los 12 segundos corresponden a la generación de la nota interna y no se incluyen como primera respuesta funcional pública.
+
+### CP-OPS-25: Visibilidad de respuestas públicas GU2 con cliente independiente
+
+- Requerimientos asociados: RF-03, RF-04, RF-09, RNF-02 y RNF-03.
+- Tipo de prueba: seguridad y permisos, integración y regresión documental.
+- Ticket: OPDEMO-22.
+- Entrada: solicitud directa de reconexión de canales de redes sociales desde la cuenta Carolina Demo.
+- Clasificación esperada: GU2; tipo de respuesta PUBLICA.
+- Procedimiento:
+  1. Crear la solicitud desde el portal mediante la cuenta independiente del cliente.
+  2. Consultar el ticket desde Jira y comprobar su origen Directa.
+  3. Revisar la auditoría y verificar la clasificación GU2 y la ejecución de IF.
+  4. Comprobar la respuesta pública basada en CHG-OPE-GU2-0001_reconectar_canales_rrss.
+  5. Verificar que el comentario sea visible desde el portal del cliente y que el ticket permanezca pendiente de atención.
+  6. Comprobar la recuperación de las instrucciones restauradas en Confluence, sin el texto temporal de control.
+- Resultado esperado: respuesta funcional pública visible para ambas cuentas, sin divulgación de notas internas.
+- Resultado obtenido: coincide con lo esperado para la visibilidad. Auditoría exitosa el 22/12/2026, evento de creación 20:18:06 y publicación 20:18:18; intervalo observado de 12 segundos (0,20 minutos).
+- Estado: APROBADO.
+- Observación: se detectaron irregularidades de presentación en encabezados y listas, sin afectar el criterio de visibilidad. El intervalo de auditoría sirve como medición observada en DEMO, sujeto a la metodología de CP-OPS-13.
+
 ## 5. Criterios de evaluación
 
 - APROBADO: el resultado obtenido coincide con el resultado esperado.
@@ -396,7 +443,12 @@ Las pruebas deberán respaldarse mediante:
 - Capturas del contenido original y actualizado de Confluence, historial de versiones, restauración documental, respuestas públicas y auditorías de OPDEMO-19 y OPDEMO-20 para CP-OPS-11.
 - JSON de entrada simulados, registros de auditoría y notas internas de las pruebas de contingencia.
 
+- Capturas de Jira, auditoría y portal independiente de OPDEMO-21 y OPDEMO-22 para CP-OPS-12, CP-OPS-24 y CP-OPS-25.
+- Evidencia de OPDEMO-22 para la recuperación del contenido restaurado en CP-OPS-11.
+
 ## 7. Consideraciones
 
 La ejecución de estas pruebas en el ambiente DEMO permite validar la viabilidad funcional de la solución. Sus resultados no reemplazan las pruebas requeridas para la implementación definitiva en el ambiente corporativo de Chattigo.
 Las pruebas CP-OPS-21 a CP-OPS-23 verifican la lógica de selección de ramas en una copia controlada del flujo. No acreditan por sí solas la ejecución real de Rovo, la existencia de los documentos simulados, la publicación efectiva de respuestas públicas ni la gestión de errores que interrumpan el flujo antes de evaluar sus condiciones. Sus tiempos y notas internas no se incluyen en el indicador de primera respuesta funcional. La automatización de pruebas debe permanecer deshabilitada fuera de las sesiones de validación.
+
+Las pruebas CP-OPS-24 y CP-OPS-25 acreditan la separación de visibilidad de comentarios en los escenarios evaluados con cuentas independientes. No constituyen una auditoría integral de permisos ni acreditan resistencia a solicitudes adversariales. Los resultados corresponden exclusivamente al ambiente DEMO.
