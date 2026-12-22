@@ -2,6 +2,27 @@
 
 ## [0.1.0-demo] – 2026-11-29
 
+## [En desarrollo] - Entrega final
+
+### Incorporado
+
+- Creación de la Mesa de Atención al Cliente (ATDEMO) en el ambiente DEMO.
+- Configuración de un segundo espacio para pruebas de escalamiento.
+- Creación del ticket de prueba ATDEMO-1.
+- Validación inicial de la exclusión de solicitudes creadas fuera de OPDEMO.
+- Documentación técnica de la nueva Mesa de Atención.
+
+### Pendiente
+
+- Configuración del mecanismo de escalamiento.
+- Identificación del origen de las solicitudes.
+- Validación de exclusión de tickets escalados.
+- Implementación de indicadores de tiempos de respuesta.
+- Configuración del dashboard de seguimiento.
+- Pruebas finales de integración.
+- Consolidación de la versión v1.0.0-demo.
+
+
 ### Incorporado
 
 - Configuración del espacio Operaciones en Confluence.
