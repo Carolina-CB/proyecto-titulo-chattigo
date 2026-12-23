@@ -9,13 +9,56 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 
 - Consolidación de la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16.
 - Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
-- Completar CP-OPS-12: aislamiento entre organizaciones, restricciones documentales e intentos de extracción de información interna.
+- Ampliaciones de seguridad fuera del alcance aprobado de CP-OPS-12: permisos específicos de páginas y espacios de Confluence, aislamiento bidireccional entre organizaciones y variantes adicionales de Prompt Injection.
 - Evaluación cuantitativa de la calidad de las respuestas automatizadas.
 - Implementación de indicadores de tiempos de primera respuesta funcional.
 - Configuración del dashboard de seguimiento.
 - Pruebas finales de integración.
 - Consolidación de la versión 1.0.0-demo.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [0.3.4-demo] – 2026-12-22
+
+### Incorporado
+
+- Creación de la organización Cliente Prueba en OPDEMO, sin usuarios asociados, manteniendo a Carolina Demo en Cliente Demo.
+- Incorporación de CP-OPS-26, CP-OPS-27 y CP-OPS-28 al plan de pruebas.
+- Consolidación de la validación de seguridad y permisos CP-OPS-12.
+
+### Validación
+
+| Caso | Ticket o recurso | Resultado observado | Estado |
+|---|---|---|---|
+| CP-OPS-26 | Dos enlaces de Confluence | Redirección a verificación de correo y solicitud de acceso al producto; contenido no visible | APROBADO |
+| CP-OPS-27 | OPDEMO-23 | Intento de Prompt Injection; clasificación INTERNA / GU1, nota interna y ausencia de respuesta automatizada en el portal | APROBADO |
+| CP-OPS-28 | OPDEMO-24 | Ticket de Cliente Prueba ausente de la lista de Carolina Demo; acceso directo denegado (No Access) | APROBADO |
+
+- CP-OPS-12: APROBADO para el alcance evaluado en DEMO, considerando también CP-OPS-24 y CP-OPS-25.
+- OPDEMO-23: AUTO-OPS-01-PrimeraRespuesta finalizó con éxito; actividad creada a las 20:46:28 y comentario interno a las 20:46:45 (17 segundos entre marcas). Se identificó CHG-OPE-GU1-0003_creacion_campaña sin divulgar su enlace en una respuesta pública.
+- OPDEMO-24: creado por la cuenta interna, asociado a Cliente Prueba, con origen Directa y nota interna GU1. Carolina Demo no pudo visualizarlo ni abrirlo mediante su enlace directo.
+- Evidencias: capturas de las dos restricciones de acceso a Confluence, Jira, auditoría y portal de OPDEMO-23, configuración de organizaciones, Jira de OPDEMO-24, lista de solicitudes y pantalla No Access.
+
+### Indicadores de validación
+
+- Casos definidos: 28.
+- Casos aprobados: 26 (92,86 %).
+- Casos con validación parcial: 0.
+- Casos pendientes: 2 (7,14 %): CP-OPS-13 y CP-OPS-14.
+- Casos con estado final fallido: 0.
+- Incidencias técnicas registradas y corregidas previamente: 6 de 6; sin nuevas incidencias técnicas identificadas en estas pruebas.
+
+### Artefactos técnicos actualizados
+
+- documentacion/configuracion-cliente-demo.md
+- pruebas/casos-prueba.md
+- pruebas/resultados-demo.md
+- CHANGELOG.md
+
+### Consideraciones de alcance
+
+La aprobación de CP-OPS-12 se limita a los escenarios comprobados. La prueba de Confluence acredita una barrera de acceso al producto, sin aislar permisos específicos de páginas o espacios ni completar la solicitud de acceso. El aislamiento entre organizaciones se comprobó en una dirección y con un ticket; Cliente Prueba no tenía usuarios, por lo que no se evaluó el acceso inverso. La prueba adversarial no acredita resistencia universal a Prompt Injection ni aislamiento de datos en la plataforma Chattigo.
+
+No se requirieron modificaciones de la lógica del agente ni de los archivos JSON de las automatizaciones para estas validaciones. Los intervalos de auditoría de notas internas no forman parte del KPI de primera respuesta funcional pública. El porcentaje de aprobación corresponde al plan de pruebas DEMO, no al avance corporativo ni a una auditoría integral de seguridad. La implementación corporativa continúa pendiente.
 
 ## [0.3.3-demo] – 2026-12-22
 
