@@ -3,7 +3,7 @@
 
 Ambiente: DEMO.
 Fecha de identificación inicial: 29/11/2026.
-Fecha de última actualización: 22/12/2026.
+Fecha de última actualización: 24/12/2026.
 
 ## INC-OPS-001 – Interpretación de la respuesta JSON
 
@@ -185,6 +185,20 @@ Las condiciones IF y ELSE IF se adaptaron para utilizar las variables extraídas
 
 La prevención de duplicados es una medida de configuración, no una falla intrínseca de Jira. El ajuste se realizó exclusivamente para facilitar la repetición de pruebas controladas.
 
+## INC-OPS-007 – Valor negativo del KPI funcional
+
+**Fecha:** 24/12/2026.
+
+**Componente:** Jira Automation – TEST-OPS-02-ValidacionKPI.
+
+**Problema:** valor negativo en OPDEMO-26.
+
+**Acción correctiva:** ajustar el cálculo temporal a `{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}` y corregir exclusivamente el campo numérico mediante la regla temporal. Condiciones acumulativas: KPI registrado = Sí; origen Directa; responsable Rovo; tiempo registrado inferior a cero; exactamente un comentario; diferencia calculada superior a cero.
+
+**Resultado:** Según los resultados y evidencias registrados previamente en la conversación, OPDEMO-26 presentó inicialmente −0,633 minutos. La diferencia correcta fue de 38 segundos (0,633 minutos redondeados). La prueba aislada de cálculo se registró a las 00:19:49 y la corrección a las 00:38:26 del 24/12/2026, con ocho pasos y resultado exitoso en esta última ejecución. El campo quedó en +0,633 minutos. Las capturas registradas son `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png`. Los antecedentes se recuperaron del historial; las imágenes originales no se reinspeccionaron en esta actualización.
+
+**Estado:** corregido en DEMO según evidencia previamente registrada. Regla deshabilitada. Antecedente complementario de CP-OPS-29.
+
 ## Resumen de incidencias
 
 | Identificador | Componente             | Fecha      | Estado    |
@@ -196,14 +210,66 @@ La prevención de duplicados es una medida de configuración, no una falla intr�
 | INC-OPS-005   | Jira Automation – Pruebas | 22/12/2026 | Corregido |
 | INC-OPS-006   | Jira Automation – Pruebas | 22/12/2026 | Corregido |
 
+| INC-OPS-007 | Jira Automation – KPI | 24/12/2026 | Corregido |
+
 ### Indicadores
 
-- Total de incidencias identificadas: 6.
-- Incidencias corregidas: 6.
+- Total de incidencias identificadas: 7.
+- Incidencias corregidas: 7.
 - Incidencias abiertas registradas: 0.
 - Porcentaje de corrección de incidencias registradas: 100 %.
 
 Estos indicadores corresponden exclusivamente a las incidencias técnicas registradas y no representan el cumplimiento total del plan de pruebas.
+
+## Consideraciones técnicas del KPI y acuse de recibo (24/12/2026)
+
+Estas observaciones no constituyen nuevas incidencias técnicas corregidas.
+
+### CT-OPS-01 – Diferencia entre SLA nativo y KPI funcional
+
+**Comportamiento observado:** el acuse público puede detener el SLA nativo de Jira sin constituir una respuesta funcional.
+
+**Tratamiento:** AUTO-OPS-03-AcuseRecibo no modifica el KPI. AUTO-OPS-01-PrimeraRespuesta y AUTO-OPS-02-RegistroKPIAnalista registran la primera respuesta funcional pública, excluyendo acuses y notas internas.
+
+**Evidencia:** OPDEMO-27 (analista, 7,3 minutos) y OPDEMO-28 (Rovo, 0,25 minutos). Promedio preliminar: 3,775 minutos sobre dos solicitudes directas. CP-OPS-35 a CP-OPS-37 aprobados para los escenarios observados. CP-OPS-13 mantiene validación parcial hasta consolidar el reporte y ampliar la muestra.
+
+### CT-OPS-02 – Concurrencia de comentarios
+
+**Riesgo potencial:** la regla de Rovo utiliza `{{issue.comments.last.created}}` después de recuperar los datos del ticket. Un comentario concurrente podría alterar la fecha utilizada. La condición de registro previo tampoco garantiza atomicidad entre reglas concurrentes.
+
+**Medida existente:** recuperación de datos y comprobación previa del indicador de registro.
+
+**Recomendación:** evaluar una referencia inequívoca al comentario funcional y ejecutar pruebas de concurrencia antes del despliegue productivo.
+
+**Estado:** riesgo potencial, sin fallo acreditado en las pruebas observadas.
+
+### CT-OPS-03 – Identificación de respuesta funcional del analista
+
+**Limitación:** la regla identifica comentarios públicos de usuarios autorizados, excluye Automation for Jira y comprueba el origen y el registro previo, pero no evalúa semánticamente el contenido.
+
+**Tratamiento:** establecer un procedimiento operativo para que el primer comentario público del analista sea funcional o evaluar un mecanismo explícito de identificación.
+
+**Evidencia:** OPDEMO-27 registró la respuesta pública del analista mediante `{{comment.created}}`. La limitación semántica permanece vigente.
+
+### CT-OPS-04 – Integridad del KPI y exclusiones
+
+**Controles:** origen Directa, indicador de registro previo, visibilidad pública y validación del autor en la regla del analista. El acuse no modifica los campos del KPI.
+
+**Evidencia:** OPDEMO-29, escalado desde ATDEMO-3, no recibió acuse ni procesamiento de Rovo y mantuvo el KPI sin registrar. CP-OPS-38 aprobado para el escenario observado.
+
+**Validaciones por consolidar:** CP-OPS-30 (nota interna del analista), CP-OPS-32 (sobrescritura), CP-OPS-33 (comentario del cliente) y CP-OPS-34 (comentario público del analista en una solicitud escalada). La ausencia de comentarios en OPDEMO-29 no acredita por sí sola esta última condición.
+
+### CT-OPS-05 – Presentación de respuestas públicas
+
+**Observación:** irregularidades de numeración y marcas de énfasis documentadas en pruebas anteriores y observadas nuevamente en OPDEMO-28.
+
+**Tratamiento recomendado:** evaluar claridad, formato, pertinencia, coherencia y correspondencia documental mediante CP-OPS-14.
+
+**Estado:** observación de calidad pendiente de evaluación cuantitativa; no se declara corregida.
+
+### Balance de la etapa
+
+Se registran siete incidencias corregidas, incluidas las seis históricas y la corrección del KPI. Las consideraciones CT-OPS-01 a CT-OPS-05 no modifican el indicador de corrección (7 de 7). Los resultados corresponden exclusivamente al ambiente DEMO y no acreditan la implementación productiva.
 
 ## Consideración de trazabilidad
 
@@ -218,6 +284,9 @@ La configuración corregida se encuentra respaldada mediante los archivos JSON e
 - automatizaciones/automatizaciones_AUTO-OP-01-PrimeraRespuesta.json
 - automatizaciones/automatizaciones_AUTO-AT-01-EscalamientoOperaciones.json
 - automatizaciones/automatizaciones_TEST-OPS-01-Contingencia.json
+- automatizaciones/automatizaciones_TEST-OPS-02-ValidacionKPI.json
+- automatizaciones/automatizaciones_AUTO-OPS-02-RegistroKPIAnalista.json
+- automatizaciones/automatizaciones_AUTO-OPS-03-AcuseRecibo.json
 
 Los resultados de las pruebas asociadas se encuentran documentados en:
 

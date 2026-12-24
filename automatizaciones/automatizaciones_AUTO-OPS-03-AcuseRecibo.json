@@ -1,0 +1,150 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": 517795556268780,
+      "clientKey": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "name": "AUTO-OPS-03-AcuseRecibo",
+      "state": "ENABLED",
+      "description": "Envía automáticamente un mensaje público de acuse de recibo al cliente cuando se crea una solicitud de origen directo en la Mesa de Operaciones y Configuraciones. Informa la recepción de la solicitud y los plazos de atención establecidos en el SLA. Excluye las solicitudes escaladas desde otras mesas, evita comentarios duplicados y registra la ejecución para garantizar su trazabilidad. No modifica los campos asociados al KPI de primera respuesta funcional, no ejecuta acciones de resolución ni modifica el estado de la solicitud.",
+      "authorAccountId": "712020:a42682dc-9993-467a-9e41-d67176e98c16",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+      },
+      "created": 1798089202142,
+      "updated": 1798089202142,
+      "trigger": {
+        "id": "43581a56-de92-4d28-a501-9b4c805640f7",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.issue.event.trigger:created",
+        "value": {
+          "eventKey": "jira:issue_created",
+          "issueEvent": "issue_created",
+          "eventFilters": [
+            "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+          ]
+        },
+        "conditions": [],
+        "children": [],
+        "schemaVersion": 1,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "1bd9c173-66f4-44e1-a08d-e8b45dcab15e",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Origen de la solicitud"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "Directa",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "67a4acbf-3933-43cc-b210-c9347217602d",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.comment",
+          "value": {
+            "comment": "Estimado/a cliente:\n\nHemos recibido correctamente su solicitud {{issue.key}}, la cual será revisada por nuestro equipo de Operaciones.\n\nLa atención se realizará de acuerdo con los tiempos de respuesta establecidos en nuestro acuerdo de nivel de servicio (SLA).\n\nEn caso de requerir antecedentes adicionales, nos comunicaremos con usted a través de esta solicitud.\n\nAgradecemos su paciencia.\n\nSaludos cordiales,\nEquipo de Operaciones.",
+            "publicComment": true,
+            "commentVisibility": null,
+            "sendNotifications": true,
+            "addCommentOnce": true
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 2,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "a95de747-6eaa-4af6-b0a8-ca7c8f9baad1",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "REGISTRO DE ACUSE DE RECIBO AUTOMATICO  Ticket: {{issue.key}} Fecha de creacion: {{issue.created}} Fecha de ejecucion: {{now}} Origen de la solicitud: Directa Tipo de comentario: Publico Tipo de respuesta: Acuse de recibo automatico Considerado para KPI funcional: No Responsable de la ejecucion: Automation for Jira",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": 517805320773306,
+          "ruleIdUuid": "01a2a66e-fba5-7d71-bfb3-9669d543e2f3",
+          "tagType": "ORCHESTRATION_VERSION",
+          "tagValue": "1"
+        },
+        {
+          "id": 517805320773307,
+          "ruleIdUuid": "01a2a66e-fba5-7d71-bfb3-9669d543e2f3",
+          "tagType": "IS_RULE_AN_ORCHESTRATION",
+          "tagValue": "true"
+        },
+        {
+          "id": 517805324894258,
+          "ruleIdUuid": "01a2a66e-fba5-7d71-bfb3-9669d543e2f3",
+          "tagType": "ORCHESTRATION_CONFIG_ID",
+          "tagValue": "bd7b8646-ff58-11f1-92b8-a9f8cca36965"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-servicedesk::site/55b2ef54-723b-40da-8204-70e55a0b04a8"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "01a2a66e-fba5-7d71-bfb3-9669d543e2f3",
+      "partitionId": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "checksum": {
+        "version": 3,
+        "value": "331e1e7bb12362fef28481d137c148e8921f24e3d9a06b68005e04c8c90f510c"
+      },
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}

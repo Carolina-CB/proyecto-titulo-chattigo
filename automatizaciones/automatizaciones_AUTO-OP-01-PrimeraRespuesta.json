@@ -13,7 +13,7 @@
         "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
       },
       "created": 1795979464392,
-      "updated": 1797911783128,
+      "updated": 1798081720073,
       "trigger": {
         "id": "9a885c18-7c78-42c1-873b-456514ba753a",
         "parentId": null,
@@ -97,7 +97,7 @@
           "conditions": [],
           "children": [],
           "schemaVersion": 1,
-          "connectionId": "6f1bb3ce-657b-47d4-8e07-d2a1b0d36b94",
+          "connectionId": "5075658b-31de-4cf8-8a8a-8fed26550474",
           "checksum": null
         },
         {
@@ -358,6 +358,108 @@
                   "schemaVersion": 2,
                   "connectionId": null,
                   "checksum": null
+                },
+                {
+                  "id": "2fb56c1b-e2d6-41b1-a331-f677a0b31730",
+                  "parentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "jira.issue.refresh.issue",
+                  "value": {
+                    "delayMs": null
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "9a3d1fe7-8c15-4971-9222-0772e865d1a7",
+                  "parentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "conditionParentId": null,
+                  "component": "CONDITION",
+                  "type": "jira.issue.condition",
+                  "value": {
+                    "selectedField": {
+                      "type": "NAME",
+                      "value": "Primera respuesta funcional registrada"
+                    },
+                    "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                    "comparison": "EQUALS",
+                    "compareValue": {
+                      "type": "NAME",
+                      "modifier": null,
+                      "value": "No",
+                      "multiValue": false,
+                      "source": null
+                    }
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 3,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "6b8eb493-6ee5-4543-9ba3-975e8a355d0d",
+                  "parentId": "b9f25d58-bb36-46c4-bcfc-9f4a9fcef4cd",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "jira.issue.edit",
+                  "value": {
+                    "operations": [
+                      {
+                        "field": {
+                          "type": "NAME",
+                          "value": "Primera respuesta funcional registrada"
+                        },
+                        "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                        "type": "SET",
+                        "value": {
+                          "type": "NAME",
+                          "value": "Sí"
+                        }
+                      },
+                      {
+                        "field": {
+                          "type": "NAME",
+                          "value": "Fecha de primera respuesta funcional"
+                        },
+                        "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:datetime",
+                        "type": "SET",
+                        "value": "{{issue.comments.last.created}}"
+                      },
+                      {
+                        "field": {
+                          "type": "NAME",
+                          "value": "Responsable de primera respuesta funcional"
+                        },
+                        "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                        "type": "SET",
+                        "value": {
+                          "type": "NAME",
+                          "value": "Rovo"
+                        }
+                      },
+                      {
+                        "field": {
+                          "type": "NAME",
+                          "value": "Tiempo de primera respuesta funcional (minutos)"
+                        },
+                        "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:float",
+                        "type": "SET",
+                        "value": "{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}"
+                      }
+                    ],
+                    "advancedFields": null,
+                    "sendNotifications": true
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 12,
+                  "connectionId": null,
+                  "checksum": null
                 }
               ],
               "schemaVersion": 1,
@@ -498,34 +600,34 @@
       "labels": [],
       "tags": [
         {
-          "id": 514828728016582,
-          "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
-          "tagType": "EXTERNAL_AGENT_ID",
-          "tagValue": "d257cdcc-478c-4188-b116-064007a6cdb6"
-        },
-        {
-          "id": 514828739806072,
-          "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
-          "tagType": "ORCHESTRATION_CONFIG_ID",
-          "tagValue": "a7b00b94-fdbb-11f1-879b-b1e7f0209bf2"
-        },
-        {
-          "id": 514828728016584,
-          "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
-          "tagType": "IS_RULE_UPDATED",
-          "tagValue": "true"
-        },
-        {
-          "id": 514828728016583,
+          "id": 517679793342577,
           "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
           "tagType": "IS_RULE_AN_ORCHESTRATION",
           "tagValue": "true"
         },
         {
-          "id": 514828728016581,
+          "id": 517679793342578,
+          "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
+          "tagType": "IS_RULE_UPDATED",
+          "tagValue": "true"
+        },
+        {
+          "id": 517679794061329,
+          "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
+          "tagType": "ORCHESTRATION_CONFIG_ID",
+          "tagValue": "51f704fa-ff47-11f1-92b8-71fd28e7267d"
+        },
+        {
+          "id": 517679793342576,
+          "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
+          "tagType": "EXTERNAL_AGENT_ID",
+          "tagValue": "d257cdcc-478c-4188-b116-064007a6cdb6"
+        },
+        {
+          "id": 517679793342575,
           "ruleIdUuid": "01a228b7-cec8-7d02-a433-3fdaf4a83cc9",
           "tagType": "ORCHESTRATION_VERSION",
-          "tagValue": "8"
+          "tagValue": "10"
         }
       ],
       "ruleScope": {
@@ -549,7 +651,7 @@
       "partitionId": "01a22855-8f31-7b60-b927-c20f69016d0b",
       "checksum": {
         "version": 3,
-        "value": "fd1fb6ab0bd86e00d718226757faee8013f800650ab63818a009c3a5e0e53f79"
+        "value": "129ecc2dee396cafbaa09cf7cb384628bdbb956c3f7aec6109666bab6b21c188"
       },
       "currentVersionId": null,
       "ruleArchetype": null,
@@ -559,7 +661,7 @@
   ],
   "connections": [
     {
-      "id": "6f1bb3ce-657b-47d4-8e07-d2a1b0d36b94",
+      "id": "5075658b-31de-4cf8-8a8a-8fed26550474",
       "connectionTargetKey": "com.atlassian.rovo",
       "targetConfigJson": "{\"product\":\"jira\",\"cloudId\":\"55b2ef54-723b-40da-8204-70e55a0b04a8\"}",
       "authType": "ASAP",

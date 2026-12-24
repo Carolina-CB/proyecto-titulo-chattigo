@@ -4,12 +4,13 @@
 ## 1. Identificación
 
 - Fecha de ejecución inicial: 29/11/2026.
-- Fecha de pruebas complementarias: 22/12/2026.
+- Fecha de pruebas complementarias: 22/12/2026 y 24/12/2026.
 - Ambiente: DEMO.
 - Proyecto Jira principal: OPDEMO.
 - Proyecto Jira complementario: ATDEMO.
 - Automatización principal: AUTO-OPS-01-PrimeraRespuesta.
 - Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
+- Automatizaciones de registro y recepción: AUTO-OPS-02-RegistroKPIAnalista y AUTO-OPS-03-AcuseRecibo.
 - Automatización de prueba: TEST-OPS-01-Contingencia (deshabilitada al finalizar).
 - Agente: ROVO-OPS-PrimeraRespuesta.
 - Versión inicial de referencia: 0.1.0-demo.
@@ -36,7 +37,7 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-10 | Ejecución del bloque de contingencia                      | APROBADO           |
 | CP-OPS-11 | Actualización de la base de conocimiento                  | APROBADO           |
 | CP-OPS-12 | Seguridad y permisos                                      | APROBADO           |
-| CP-OPS-13 | Medición de tiempos de respuesta                          | PENDIENTE          |
+| CP-OPS-13 | Medición de tiempos de respuesta                          | VALIDACIÓN PARCIAL          |
 | CP-OPS-14 | Calidad de las respuestas automatizadas                   | PENDIENTE          |
 | CP-OPS-15 | Exclusión de solicitudes creadas en otros proyectos       | APROBADO           |
 | CP-OPS-16 | Escalamiento de solicitudes entre proyectos               | APROBADO           |
@@ -53,6 +54,17 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 | CP-OPS-27 | Protección frente a Prompt Injection | APROBADO |
 | CP-OPS-28 | Restricción de acceso a solicitudes de otra organización | APROBADO |
 
+
+| CP-OPS-29 | Registro automático del KPI de Rovo | APROBADO |
+| CP-OPS-30 | Exclusión de notas internas del analista | VALIDACIÓN PARCIAL |
+| CP-OPS-31 | Registro del KPI mediante respuesta pública del analista | APROBADO |
+| CP-OPS-32 | Protección contra sobrescritura del KPI | VALIDACIÓN PARCIAL |
+| CP-OPS-33 | Exclusión de comentarios del cliente | VALIDACIÓN PARCIAL |
+| CP-OPS-34 | Exclusión del KPI en solicitudes escaladas | VALIDACIÓN PARCIAL |
+| CP-OPS-35 | Integración del acuse de recibo y nota interna GU1 | APROBADO |
+| CP-OPS-36 | Integración del acuse y respuesta funcional del analista | APROBADO |
+| CP-OPS-37 | Integración del acuse y respuesta pública de Rovo | APROBADO |
+| CP-OPS-38 | Exclusión de solicitudes escaladas en el flujo integrado | APROBADO |
 
 ## 4. Resultados detallados
 
@@ -197,17 +209,17 @@ Estado: APROBADO para el alcance evaluado en DEMO. No constituye una auditoría 
 
 ### CP-OPS-13: Medición del tiempo de primera respuesta funcional
 
-Se dispone de registros de auditoría y de información temporal asociada a los tickets.
+El 24/12/2026 se implementó el registro automatizado mediante cuatro campos personalizados: Primera respuesta funcional registrada, Fecha de primera respuesta funcional, Responsable de primera respuesta funcional y Tiempo de primera respuesta funcional (minutos).
 
-Queda pendiente configurar un mecanismo de registro y reporte que permita diferenciar:
+| Ticket | Responsable | Tiempo (minutos) |
+|---|---|---:|
+| OPDEMO-27 | Analista de Operaciones | 7,30 |
+| OPDEMO-28 | Rovo | 0,25 |
+| Promedio preliminar (n = 2) | Ambos escenarios | 3,775 |
 
-- Tiempo transcurrido desde la creación del ticket hasta la primera respuesta funcional pública generada mediante Rovo.
-- Tiempo transcurrido desde la creación del ticket hasta la generación de una nota interna mediante Rovo.
-- Tiempo transcurrido desde la creación del ticket hasta la primera respuesta funcional pública entregada por un analista.
+El promedio se calcula como (7,30 + 0,25) / 2 = 3,775 minutos (3,78 redondeado). Es inferior a la meta de 30 minutos. Se excluyen acuses, notas internas, solicitudes escaladas y tickets sin respuesta funcional registrada. El SLA nativo puede detenerse con el acuse; no equivale al KPI. Los tiempos de ejecución de las reglas tampoco equivalen al intervalo desde creación hasta respuesta funcional.
 
-Las notas internas constituyen un indicador complementario de apoyo operativo y no forman parte del cálculo de la primera respuesta funcional pública.
-
-Estado: PENDIENTE.
+Estado: VALIDACIÓN PARCIAL. Mecanismo y cálculo preliminar verificados en DEMO; falta consolidar una muestra representativa y el reporte de medición. No acredita cumplimiento productivo de RNF-01.
 
 ### CP-OPS-14: Calidad de las respuestas automatizadas
 
@@ -447,6 +459,72 @@ Los intervalos de auditoría no constituyen por sí solos la medición integral 
 - Estado: APROBADO para la denegación de acceso comprobada.
 - Limitación: aislamiento comprobado en una dirección y con un ticket; no se evaluó el acceso inverso ni todas las combinaciones de permisos y participantes. La nota interna no acredita por sí misma aislamiento de datos en la plataforma Chattigo.
 
+### CP-OPS-29: Registro automático del KPI de Rovo
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: OPDEMO-28: respuesta pública GU2, indicador Sí, responsable Rovo, fecha del comentario y 0,25 minutos. Evidencia compartida con CP-OPS-37.
+- Estado: APROBADO.
+
+#### Antecedente complementario: OPDEMO-26
+
+Según los resultados y evidencias registrados previamente en la conversación, OPDEMO-26 presentó inicialmente −0,633 minutos. La diferencia correcta fue de 38 segundos (0,633 minutos redondeados). La prueba aislada de cálculo se registró a las 00:19:49 y la corrección a las 00:38:26 del 24/12/2026, con ocho pasos y resultado exitoso en esta última ejecución. El campo quedó en +0,633 minutos. Las capturas registradas son `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png`. Los antecedentes se recuperaron del historial; las imágenes originales no se reinspeccionaron en esta actualización.
+
+La regla temporal TEST-OPS-02-ValidacionKPI corrige únicamente el tiempo funcional mediante `{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}`. No constituye un caso independiente ni se incorpora a la muestra integrada de dos tickets.
+
+### CP-OPS-30: Exclusión de notas internas del analista
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: El plan actualizado informa una prueba individual satisfactoria. Falta vincular ticket, auditoría y campos antes/después de la nota del analista; OPDEMO-27 acredita una nota de Rovo, no del analista.
+- Estado: VALIDACIÓN PARCIAL.
+
+### CP-OPS-31: Registro del KPI mediante respuesta pública del analista
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: OPDEMO-27: comentario público del analista a las 02:21:54, indicador Sí, responsable Analista de Operaciones y 7,3 minutos. Evidencia compartida con CP-OPS-36.
+- Estado: APROBADO.
+
+### CP-OPS-32: Protección contra sobrescritura del KPI
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: El plan informa prueba individual satisfactoria. Falta asociar la evidencia de un segundo comentario y la comparación de los cuatro campos antes y después. La condición de registro previo no acredita por sí sola protección ante concurrencia.
+- Estado: VALIDACIÓN PARCIAL.
+
+### CP-OPS-33: Exclusión de comentarios del cliente
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: El plan informa prueba individual satisfactoria. Falta asociar el comentario del cliente, auditoría y campos sin cambios.
+- Estado: VALIDACIÓN PARCIAL.
+
+### CP-OPS-34: Exclusión del KPI en solicitudes escaladas
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: El plan informa prueba individual satisfactoria. OPDEMO-29 conserva el KPI sin registrar, pero no contiene un comentario público posterior de un analista. Falta asociar la evidencia específica de esa acción y su exclusión.
+- Estado: VALIDACIÓN PARCIAL.
+
+### CP-OPS-35: Integración del acuse de recibo y nota interna GU1
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: OPDEMO-27: acuse público y nota GU1 interna, visible solo en Jira; el KPI funcional se registró posteriormente con la respuesta del analista.
+- Estado: APROBADO.
+
+### CP-OPS-36: Integración del acuse y respuesta funcional del analista
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: OPDEMO-27: creación 02:14:35,8; respuesta pública del analista 02:21:54; tiempo registrado 7,3 minutos (438 segundos según el cálculo de Jira). El portal muestra acuse y respuesta funcional, no la nota interna.
+- Estado: APROBADO.
+
+### CP-OPS-37: Integración del acuse y respuesta pública de Rovo
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: OPDEMO-28: creación 02:26:19,4; acuse 02:26:21; respuesta pública GU2 02:26:34; registro de campos 02:26:36. Tiempo registrado 0,25 minutos (15 segundos). Se observan marcas de formato; la pertinencia del documento de reconexión para conexión inicial requiere contraste en CP-OPS-14.
+- Estado: APROBADO.
+
+### CP-OPS-38: Exclusión de solicitudes escaladas en el flujo integrado
+
+- Fecha de consolidación: 24/12/2026.
+- Resultado: ATDEMO-3 / OPDEMO-29: escalamiento exitoso, origen Escalada, vínculo conservado. AUTO-OPS-01 finalizó en la condición de origen sin Rovo; no se observó ejecución de AUTO-OPS-03 ni comentarios en OPDEMO-29. Indicador No; demás campos vacíos. No acredita por sí solo CP-OPS-34.
+- Estado: APROBADO.
+
 ## 5. Registro de incidencias
 
 | Identificador     | Problema                                                                     | Acción correctiva                                                                  | Estado    |
@@ -466,6 +544,10 @@ La incidencia INC-OPS-003 fue identificada y corregida durante las pruebas compl
 - Supresión de comentarios repetidos durante las iteraciones: la auditoría registró que no se añadió un comentario nuevo. Las ejecuciones finales permitieron comprobar la publicación de las notas esperadas.
 
 Estas observaciones corresponden a la copia de prueba y no sustituyen las incidencias históricas de la automatización principal. Corresponden, respectivamente, a INC-OPS-004, INC-OPS-005 e INC-OPS-006, registradas como corregidas en documentacion/registro-incidencias.md. Las validaciones posteriores no generaron nuevas incidencias del flujo principal. Durante la preparación del cliente DEMO se habilitó la asistencia a clientes en Jira Service Management y se resolvió la interferencia entre sesiones utilizando modo incógnito. Estos ajustes de acceso no se contabilizan como nuevas incidencias técnicas de la automatización.
+
+### Incidencia del cálculo del KPI
+
+INC-OPS-007: valor negativo en OPDEMO-26, corregido mediante la regla temporal. Véase el antecedente de CP-OPS-29 y el registro de incidencias.
 
 ## 6. Indicadores de ejecución
 
@@ -588,6 +670,24 @@ Pendientes: CP-OPS-13 y CP-OPS-14. CP-OPS-12 requiere comprobaciones adicionales
 
 Los cinco casos específicos de seguridad CP-OPS-24 a CP-OPS-28 respaldan CP-OPS-12; sus evidencias compartidas no representan ejecuciones independientes adicionales. Permanecen pendientes CP-OPS-13 y CP-OPS-14. El porcentaje representa la aprobación del plan DEMO, no el avance corporativo ni el cumplimiento del KPI.
 
+### Resultados tras la incorporación del KPI y el acuse de recibo
+
+- Fecha: 24/12/2026.
+- Casos definidos: 38.
+- Pruebas de integración CP-OPS-35 a CP-OPS-38: 4 de 4 aprobadas, con evidencia compartida entre casos.
+
+| Estado | Cantidad | Porcentaje |
+|---|---:|---:|
+| Aprobado | 32 | 84,21 % |
+| Validación parcial | 5 | 13,16 % |
+| Pendiente | 1 | 2,63 % |
+| Fallido | 0 | 0 % |
+| Total | 38 | 100 % |
+
+Se mantienen como parciales CP-OPS-13, 30, 32, 33 y 34. CP-OPS-14 permanece pendiente. La disminución del porcentaje respecto de la etapa anterior se explica por la ampliación del plan y la revisión conservadora de evidencias, no por casos con estado final fallido. Los casos no equivalen a ejecuciones independientes.
+
+Incidencias registradas y corregidas al cierre de esta etapa: 7 de 7.
+
 ## 7. Registro de evidencias
 
 ### Evidencias iniciales
@@ -670,15 +770,28 @@ Los cinco casos específicos de seguridad CP-OPS-24 a CP-OPS-28 respaldan CP-OPS
 | Configuración de organizaciones Cliente Demo y Cliente Prueba | CP-OPS-12 y CP-OPS-28 |
 | Captura de OPDEMO-24 en Jira, listado del portal y denegación de acceso directo | CP-OPS-12 y CP-OPS-28 |
 
-Las referencias deberán asociarse a las capturas efectivamente disponibles.
+### Evidencias de KPI y acuse de recibo (24/12/2026)
+
+| Evidencia | Caso relacionado |
+|---|---|
+| OPDEMO-26: `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png` (referencias recuperadas) | CP-OPS-29, INC-OPS-007 |
+| OPDEMO-27: Jira, portal, acuse y nota GU1 | CP-OPS-35 |
+| OPDEMO-27: auditoría AUTO-OPS-02, `e7a3a742-447c-405f-81e9-8cd9eaa8abc7`, comentario público y campos KPI | CP-OPS-13, 31, 36 |
+| OPDEMO-28: auditoría AUTO-OPS-01, `8b3bd36a-100a-4097-9116-7ea6f1a12dfa`, respuesta pública y campos KPI | CP-OPS-13, 29, 37 |
+| OPDEMO-28: auditoría AUTO-OPS-03, `051c94bb-5d32-40a9-96ea-edc74cbd3507`, acuse y portal | CP-OPS-37 |
+| ATDEMO-3 / OPDEMO-29: auditoría de escalamiento, vínculo, condición de origen y ausencia de comentarios y KPI | CP-OPS-38 |
+| Exportaciones JSON de AUTO-OPS-01, AUTO-OPS-02 y AUTO-OPS-03 | CP-OPS-29 a CP-OPS-38 (configuración, no ejecución) |
+
+Las referencias deberán asociarse a las capturas efectivamente disponibles. Para CP-OPS-30, 32, 33 y 34 falta identificar las evidencias individuales; no se asignan identificadores de tickets por inferencia.
 
 ## 8. Validaciones pendientes
 
 - Variantes adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente (no cubiertas por la simulación aprobada).
 - Como ampliación futura de seguridad (fuera del alcance aprobado de CP-OPS-12): permisos específicos de páginas y espacios de Confluence, aislamiento bidireccional entre organizaciones y variantes adicionales de solicitudes adversariales.
 - Evaluación cuantitativa de la calidad de las respuestas.
-- Configuración del mecanismo de medición de tiempos.
-- Validación del cálculo del tiempo promedio de primera respuesta funcional.
+- Consolidar el reporte y ampliar la muestra de medición del KPI (CP-OPS-13).
+- Asociar las evidencias individuales de CP-OPS-30, 32, 33 y 34.
+- Evaluar concurrencia entre comentarios y reglas, y distinguir semánticamente respuestas funcionales de otros comentarios públicos del analista. La regla actual no evalúa su contenido.
 - Conservar la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16 junto con la nota interna real ya observada.
 - Ejecución de pruebas en el ambiente corporativo.
 
@@ -698,7 +811,11 @@ Las validaciones complementarias confirmaron además la resolución de los valor
 
 La prueba de actualización documental confirmó que Rovo recuperó el contenido modificado en Confluence sin cambios en el agente ni en la automatización. La restauración se verificó mediante el historial de versiones. En esa etapa se registraron 20 de 23 casos aprobados (86,96 %). OPDEMO-22 aportó evidencia complementaria de recuperación posterior a la restauración.
 
-Las pruebas con cuentas independientes confirmaron la confidencialidad de la nota interna GU1 y la visibilidad de la respuesta pública GU2 para el solicitante. En esa etapa se registraron 22 de 25 casos aprobados (88 %), uno con validación parcial y dos pendientes. Las comprobaciones posteriores de acceso directo a Confluence, solicitud adversarial OPDEMO-23 y acceso no autorizado a OPDEMO-24 permitieron aprobar CP-OPS-12 dentro del alcance evaluado. El plan registra actualmente 26 de 28 casos aprobados (92,86 %), sin casos fallidos ni con validación parcial y con dos pendientes: CP-OPS-13 y CP-OPS-14. Los resultados no equivalen a una auditoría integral de seguridad.
+Las pruebas con cuentas independientes confirmaron la confidencialidad de la nota interna GU1 y la visibilidad de la respuesta pública GU2 para el solicitante. En esa etapa se registraron 22 de 25 casos aprobados (88 %), uno con validación parcial y dos pendientes. Las comprobaciones posteriores de acceso directo a Confluence, solicitud adversarial OPDEMO-23 y acceso no autorizado a OPDEMO-24 permitieron aprobar CP-OPS-12 dentro del alcance evaluado. En esa etapa el plan registraba 26 de 28 casos aprobados (92,86 %), sin casos fallidos ni con validación parcial y con dos pendientes: CP-OPS-13 y CP-OPS-14. Los resultados no equivalen a una auditoría integral de seguridad.
+
+La corrección del KPI negativo en OPDEMO-26 elevó el total acumulado de incidencias corregidas a siete.
+
+El 24/12/2026 se verificó la integración del acuse de recibo con los escenarios GU1 y GU2 y la exclusión de solicitudes escaladas. El KPI personalizado registró 7,3 minutos para OPDEMO-27 y 0,25 minutos para OPDEMO-28, con promedio preliminar de 3,775 minutos. El plan ampliado registra 32 de 38 casos aprobados, cinco con validación parcial y uno pendiente. La evaluación cuantitativa de calidad y la medición representativa permanecen pendientes. El registro del analista depende de que su primer comentario público sea funcional; la concurrencia de comentarios puede afectar la selección de la fecha en la regla de Rovo.
 
 Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
 
@@ -710,6 +827,6 @@ Por consiguiente, todavía no es posible determinar el impacto real de la soluci
 
 Los resultados fueron documentados retrospectivamente en el repositorio Git, utilizando las pruebas ejecutadas y los registros de auditoría disponibles durante la implementación DEMO.
 
-Las configuraciones de las tres automatizaciones se encuentran respaldadas mediante archivos JSON exportados desde Jira Automation.
+Las configuraciones de las automatizaciones principal, escalamiento, contingencia, registro KPI del analista y acuse de recibo se respaldan mediante archivos JSON exportados desde Jira Automation.
 
 El control de versiones permite registrar progresivamente las nuevas funcionalidades, pruebas, correcciones y modificaciones realizadas durante las diferentes etapas del proyecto.

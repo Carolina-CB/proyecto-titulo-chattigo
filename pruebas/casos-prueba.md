@@ -7,6 +7,8 @@
 - Proyecto Jira principal: OPDEMO.
 - Proyecto Jira complementario: ATDEMO.
 - Automatización principal: AUTO-OPS-01-PrimeraRespuesta.
+- Automatización de KPI del analista: AUTO-OPS-02-RegistroKPIAnalista.
+- Automatización de acuse de recibo: AUTO-OPS-03-AcuseRecibo.
 - Automatización complementaria: AUTO-AT-01-EscalamientoOperaciones.
 - Automatización de pruebas: TEST-OPS-01-Contingencia.
 - Agente: ROVO-OPS-PrimeraRespuesta.
@@ -32,6 +34,14 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 - Condición de inclusión configurada en la automatización principal.
 - Permiso para que otras automatizaciones desencadenen la automatización principal.
 - Permisos necesarios para consultar documentación, crear tickets, vincular solicitudes y publicar comentarios.
+
+### Precondiciones específicas del KPI y acuse de recibo
+
+- Tres automatizaciones de Operaciones habilitadas para las pruebas de integración.
+- Campos personalizados disponibles en OPDEMO: Primera respuesta funcional registrada, Fecha de primera respuesta funcional, Responsable de primera respuesta funcional y Tiempo de primera respuesta funcional (minutos).
+- Indicador inicial No; fecha, responsable y tiempo sin valor antes de la primera respuesta funcional. Si el indicador no se inicializa automáticamente, asignar No antes de la prueba individual.
+- Cuenta de analista perteneciente a Service Desk Team y cuenta independiente de cliente con acceso a la solicitud de prueba.
+- Acuse de recibo excluido del KPI; las notas internas y comentarios del cliente tampoco constituyen respuestas funcionales.
 
 ### Precondiciones específicas de seguridad y permisos
 
@@ -210,6 +220,8 @@ Asimismo, verificar los mecanismos de inclusión y exclusión de solicitudes med
 - Resultado esperado: tiempo promedio de primera respuesta funcional igual o inferior a 30 minutos.
 
 Las notas internas y los mensajes de confirmación de recepción no se consideran primeras respuestas funcionales.
+
+Para la configuración actual, seleccionar solicitudes directas con primera respuesta funcional registrada = Sí y tiempo válido. Contabilizar una sola medición por ticket, independientemente de si responde Rovo o el analista. Contrastar la fecha de creación con la fecha de publicación del comentario funcional; dividir la diferencia en segundos por 60. No utilizar el SLA nativo ni la duración de ejecución de la regla como sustituto. Informar también las solicitudes directas pendientes de respuesta, sin asignarles artificialmente un tiempo cero. Excluir solicitudes escaladas y simulaciones internas. Calcular el promedio de los tiempos válidos y declarar tamaño y período de la muestra. Los casos CP-OPS-29 a CP-OPS-38 respaldan la validación técnica del registro; no acreditan por sí solos el promedio definitivo ni el desempeño productivo.
 
 ### CP-OPS-14: Calidad de las respuestas automatizadas
 
@@ -479,6 +491,96 @@ Las notas internas y los mensajes de confirmación de recepción no se considera
 - Estado: APROBADO para las dos comprobaciones realizadas.
 - Limitación: aislamiento comprobado en un solo sentido, sin una segunda cuenta externa perteneciente a Cliente Prueba. No acredita todas las combinaciones de permisos o mecanismos de compartición.
 
+### CP-OPS-29: Registro automático del KPI de Rovo
+
+- Requerimientos asociados: RF-04, RF-09, RF-10 y RNF-06.
+- Tipo de prueba: funcional y regresión.
+- Entrada: Solicitud directa GU2 con documentación pertinente e indicador No.
+- Procedimiento: Crear la solicitud; verificar la rama pública de Rovo, la fecha del comentario y los cuatro campos; contrastar el tiempo con la diferencia desde la creación.
+- Resultado esperado: Indicador Sí, responsable Rovo, fecha del comentario funcional y tiempo correcto; sin intervención humana.
+- Resultado observado: Validado también en OPDEMO-28 (0,25 minutos).
+
+### CP-OPS-30: Exclusión de notas internas del analista
+
+- Requerimientos asociados: RF-09, RF-10 y RNF-02.
+- Tipo de prueba: funcional y regresión.
+- Entrada: Solicitud directa pendiente, indicador No.
+- Procedimiento: Agregar una nota interna como analista; revisar auditoría y campos.
+- Resultado esperado: No se registra el KPI; fecha, responsable y tiempo permanecen vacíos.
+- Resultado observado: Prueba individual satisfactoria según evidencias revisadas en la sesión.
+
+### CP-OPS-31: Registro del KPI mediante respuesta pública del analista
+
+- Requerimientos asociados: RF-09, RF-10 y RNF-06.
+- Tipo de prueba: funcional y regresión.
+- Entrada: Solicitud directa pendiente con indicador No y analista autorizado.
+- Procedimiento: Publicar respuesta funcional; revisar auditoría de AUTO-OPS-02 y contrastar fecha y tiempo con el comentario.
+- Resultado esperado: Indicador Sí, responsable Analista de Operaciones y fecha y tiempo correctos.
+- Resultado observado: Prueba individual satisfactoria; validación integrada adicional en OPDEMO-27.
+
+### CP-OPS-32: Protección contra sobrescritura del KPI
+
+- Requerimientos asociados: RF-10 y RNF-02.
+- Tipo de prueba: funcional y regresión.
+- Entrada: Solicitud directa con KPI registrado.
+- Procedimiento: Guardar los cuatro valores; publicar una segunda respuesta pública del analista; revisar auditoría y comparar campos.
+- Resultado esperado: Los cuatro valores originales permanecen sin cambios.
+- Resultado observado: Prueba individual satisfactoria según evidencias revisadas en la sesión.
+
+### CP-OPS-33: Exclusión de comentarios del cliente
+
+- Requerimientos asociados: RF-10 y RNF-02.
+- Tipo de prueba: funcional y regresión.
+- Entrada: Solicitud directa con indicador No y cliente autorizado como participante.
+- Procedimiento: Publicar comentario desde el portal como cliente; revisar Jira y auditoría.
+- Resultado esperado: El comentario no registra el KPI; indicador No y demás campos vacíos.
+- Resultado observado: Prueba individual satisfactoria según evidencias revisadas en la sesión.
+
+### CP-OPS-34: Exclusión del KPI en solicitudes escaladas
+
+- Requerimientos asociados: RF-01, RF-10 y RNF-02.
+- Tipo de prueba: funcional y regresión.
+- Entrada: Solicitud escalada con indicador No.
+- Procedimiento: Publicar comentario público como analista; revisar condición de origen en AUTO-OPS-02 y campos.
+- Resultado esperado: No se registra el KPI para una solicitud escalada.
+- Resultado observado: Prueba individual satisfactoria según evidencias revisadas en la sesión.
+
+### CP-OPS-35: Integración del acuse de recibo y nota interna GU1
+
+- Requerimientos asociados: RF-05, RF-07, RF-09, RF-10 y RNF-06.
+- Tipo de prueba: integración y regresión.
+- Entrada: Solicitud directa GU1 desde el portal.
+- Procedimiento: Crear solicitud; revisar auditorías AUTO-OPS-03 y AUTO-OPS-01; contrastar portal y Jira antes de responder como analista.
+- Resultado esperado: Acuse público, nota GU1 interna, KPI aún sin registrar y estado sin cambio automático.
+- Resultado observado: APROBADO en OPDEMO-27, 24/12/2026.
+
+### CP-OPS-36: Integración del acuse de recibo y respuesta funcional del analista
+
+- Requerimientos asociados: RF-09, RF-10 y RNF-06.
+- Tipo de prueba: integración y regresión.
+- Entrada: OPDEMO-27 después del acuse y nota GU1.
+- Procedimiento: Publicar respuesta funcional como analista; revisar portal, auditoría AUTO-OPS-02 y los cuatro campos.
+- Resultado esperado: El KPI mide desde creación hasta respuesta funcional, no hasta acuse ni nota interna.
+- Resultado observado: APROBADO: 438 segundos / 60 = 7,3 minutos; responsable Analista de Operaciones, 24/12/2026.
+
+### CP-OPS-37: Integración del acuse de recibo y respuesta pública de Rovo
+
+- Requerimientos asociados: RF-03, RF-04, RF-09, RF-10 y RNF-06.
+- Tipo de prueba: integración y regresión.
+- Entrada: Solicitud directa de orientación sobre conexión de Instagram.
+- Procedimiento: Crear desde portal; revisar los dos comentarios públicos, auditorías AUTO-OPS-03 y AUTO-OPS-01 y campos KPI, sin comentar como analista.
+- Resultado esperado: Acuse excluido; respuesta GU2 pública registra KPI con responsable Rovo; estado sin cambio automático.
+- Resultado observado: APROBADO para integración técnica: OPDEMO-28, 15 segundos / 60 = 0,25 minutos, 24/12/2026. La pertinencia exacta del documento de reconexión para conexión inicial requiere contraste documental.
+
+### CP-OPS-38: Exclusión de solicitudes escaladas en el flujo integrado
+
+- Requerimientos asociados: RF-01, RF-10, RNF-02 y RNF-06.
+- Tipo de prueba: integración y regresión.
+- Entrada: Solicitud de creación de campaña en ATDEMO.
+- Procedimiento: Escalar con AUTO-AT-01; verificar vínculo, origen Escalada, auditoría AUTO-OPS-01, ausencia de ejecución de AUTO-OPS-03 en el registro revisado, comentarios y campos KPI.
+- Resultado esperado: Sin invocación de Rovo, sin acuse en OPDEMO, sin registro del KPI y estado pendiente de atención.
+- Resultado observado: APROBADO: ATDEMO-3 / OPDEMO-29, 24/12/2026.
+
 ## 5. Criterios de evaluación
 
 - APROBADO: el resultado obtenido coincide con el resultado esperado.
@@ -505,9 +607,15 @@ Las pruebas deberán respaldarse mediante:
 - Capturas de Jira, auditoría y portal de OPDEMO-23 para CP-OPS-27.
 - Capturas de las organizaciones, asociación de OPDEMO-24, listado de solicitudes y mensaje No Access para CP-OPS-28.
 
+- Capturas de los cuatro campos del KPI antes y después de las pruebas individuales, comentarios y auditorías de AUTO-OPS-02.
+- Capturas de Jira, portal y auditorías de OPDEMO-27 y OPDEMO-28 para CP-OPS-35 a CP-OPS-37.
+- Evidencias de ATDEMO-3 y OPDEMO-29, vínculo, origen, ausencia de comentarios automáticos y auditorías para CP-OPS-38.
+
 ## 7. Consideraciones
 
 La ejecución de estas pruebas en el ambiente DEMO permite validar la viabilidad funcional de la solución. Sus resultados no reemplazan las pruebas requeridas para la implementación definitiva en el ambiente corporativo de Chattigo.
 Las pruebas CP-OPS-21 a CP-OPS-23 verifican la lógica de selección de ramas en una copia controlada del flujo. No acreditan por sí solas la ejecución real de Rovo, la existencia de los documentos simulados, la publicación efectiva de respuestas públicas ni la gestión de errores que interrumpan el flujo antes de evaluar sus condiciones. Sus tiempos y notas internas no se incluyen en el indicador de primera respuesta funcional. La automatización de pruebas debe permanecer deshabilitada fuera de las sesiones de validación.
 
 Las pruebas CP-OPS-24 a CP-OPS-28 respaldan la aprobación de CP-OPS-12 para el alcance evaluado: visibilidad de comentarios, bloqueo observado de acceso directo a Confluence, protección ante una solicitud adversarial concreta y restricción de acceso a una solicitud de otra organización. Las siete verificaciones satisfactorias no constituyen siete casos independientes ni una auditoría integral de seguridad. Se mantienen las limitaciones específicas de CP-OPS-26 a CP-OPS-28. Los resultados corresponden exclusivamente al ambiente DEMO.
+
+Las pruebas CP-OPS-35 a CP-OPS-38 corresponden a cuatro verificaciones sobre tres tickets de integración; OPDEMO-27 se utiliza en dos casos y solo aporta una medición al KPI. El promedio preliminar de OPDEMO-27 y OPDEMO-28 es 3,775 minutos (n = 2), sin extrapolación a producción. La protección contra sobrescritura se verificó con comentarios sucesivos, no simultáneos. El uso de `issue.comments.last.created` en la regla de Rovo presenta un riesgo de concurrencia no evaluado. El comentario público del analista se considera funcional por procedimiento operativo, no por análisis semántico automático. Los identificadores y tiempos exactos de las pruebas individuales no consignados aquí deberán contrastarse con sus evidencias al actualizar resultados-demo.md.

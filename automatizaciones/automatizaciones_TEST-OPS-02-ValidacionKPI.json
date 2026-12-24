@@ -1,0 +1,310 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": 517681755523296,
+      "clientKey": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "name": "TEST-OPS-02-ValidacionKPI",
+      "state": "DISABLED",
+      "description": "",
+      "authorAccountId": "712020:a42682dc-9993-467a-9e41-d67176e98c16",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+      },
+      "created": 1798082370783,
+      "updated": 1798083484539,
+      "trigger": {
+        "id": "d985dc3a-3dd3-48a6-807e-b0b182bdf25a",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.manual.trigger.issue",
+        "value": {
+          "inputFromUsers": false,
+          "inputPrompts": [],
+          "groups": [
+            "1307b549-5208-4a21-8234-9a47577e93ef"
+          ],
+          "issueFilter": null,
+          "jQLFilter": null
+        },
+        "conditions": [
+          {
+            "id": "b6ff3d71-7153-4836-9ef1-c02dcf076571",
+            "parentId": null,
+            "conditionParentId": "d985dc3a-3dd3-48a6-807e-b0b182bdf25a",
+            "component": "CONDITION",
+            "type": "jira.jql.condition",
+            "value": "project = OPDEMO AND key = OPDEMO-26",
+            "conditions": [],
+            "children": [],
+            "schemaVersion": 1,
+            "connectionId": null,
+            "checksum": null
+          }
+        ],
+        "children": [],
+        "schemaVersion": 3,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "6d981670-d35e-4470-8a2f-28f89324e31a",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.refresh.issue",
+          "value": {
+            "delayMs": null
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "cc1013ba-3d3e-402a-ba65-fbe54cb466f5",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "PRUEBA AISLADA - VALIDACION KPI Ticket: {{issue.key}} Fecha de creacion: {{issue.created}} Fecha del ultimo comentario: {{issue.comments.last.created}} Autor del ultimo comentario: {{issue.comments.last.author.displayName}} Cantidad de comentarios: {{issue.comments.size}} Diferencia en segundos: {{issue.created.diff(issue.comments.last.created).seconds}} Tiempo de primera respuesta funcional (minutos): {{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "33888c4e-37c3-49da-8a9b-b8f045097615",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Primera respuesta funcional registrada"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "Sí",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "03bca365-11f3-40fd-9772-9401c2769ddb",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Origen de la solicitud"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "Directa",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "cabdd704-bed2-486a-b919-700543a820ed",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Responsable de primera respuesta funcional"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "Rovo",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "ba13eb53-fb64-4adb-a298-656c81613a0b",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Tiempo de primera respuesta funcional (minutos)"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:float",
+            "comparison": "LESS_THAN",
+            "compareValue": {
+              "type": "VALUE",
+              "modifier": null,
+              "value": "0",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "5b673683-4804-4dab-9625-b4b1dfb51794",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.comments.size}}",
+            "second": "1",
+            "operator": "EQUALS"
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "d53cd72d-68fb-431b-a923-eac70bc63881",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.created.diff(issue.comments.last.created).seconds}}",
+            "second": "0",
+            "operator": "GREATER_THAN"
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "89306a94-070f-40b2-bb78-160e0eef3e4f",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.edit",
+          "value": {
+            "operations": [
+              {
+                "field": {
+                  "type": "NAME",
+                  "value": "Tiempo de primera respuesta funcional (minutos)"
+                },
+                "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:float",
+                "type": "SET",
+                "value": "{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}"
+              }
+            ],
+            "advancedFields": null,
+            "sendNotifications": true
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 12,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": 517709388648150,
+          "ruleIdUuid": "01a2a607-7ba3-7ac9-aabb-f5889583ae59",
+          "tagType": "ORCHESTRATION_VERSION",
+          "tagValue": "2"
+        },
+        {
+          "id": 517709388648151,
+          "ruleIdUuid": "01a2a607-7ba3-7ac9-aabb-f5889583ae59",
+          "tagType": "IS_RULE_AN_ORCHESTRATION",
+          "tagValue": "true"
+        },
+        {
+          "id": 517709388648152,
+          "ruleIdUuid": "01a2a607-7ba3-7ac9-aabb-f5889583ae59",
+          "tagType": "IS_RULE_UPDATED",
+          "tagValue": "true"
+        },
+        {
+          "id": 517709404504082,
+          "ruleIdUuid": "01a2a607-7ba3-7ac9-aabb-f5889583ae59",
+          "tagType": "ORCHESTRATION_CONFIG_ID",
+          "tagValue": "6d8a0df4-ff4b-11f1-9232-df8b4573389f"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-servicedesk::site/55b2ef54-723b-40da-8204-70e55a0b04a8"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "01a2a607-7ba3-7ac9-aabb-f5889583ae59",
+      "partitionId": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "checksum": {
+        "version": 3,
+        "value": "e3cd067f1e5ba2c6a8e183401e7d59a1b01a5788d5e2c013e73bf0635bb82dd7"
+      },
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}

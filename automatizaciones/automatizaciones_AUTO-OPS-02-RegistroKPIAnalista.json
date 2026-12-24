@@ -1,0 +1,288 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": 517719611215623,
+      "clientKey": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "name": "AUTO-OPS-02-RegistroKPIAnalista",
+      "state": "ENABLED",
+      "description": "Registra automáticamente la primera respuesta funcional pública entregada por un analista de Operaciones en solicitudes de origen directo. Valida la visibilidad del comentario, el rol del usuario y la ausencia de un registro previo. Excluye los comentarios generados por Automation for Jira y registra la fecha, el responsable y el tiempo transcurrido desde la creación de la solicitud.",
+      "authorAccountId": "712020:a42682dc-9993-467a-9e41-d67176e98c16",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+      },
+      "created": 1798086149013,
+      "updated": 1798086149013,
+      "trigger": {
+        "id": "65e76ac0-fac7-468b-992e-c83c4e585bf4",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.issue.event.trigger:commented",
+        "value": {
+          "eventTypes": [],
+          "eventFilters": [
+            "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+          ]
+        },
+        "conditions": [],
+        "children": [],
+        "schemaVersion": 1,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "765a9384-0367-42b9-9183-8fba45b175b1",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Origen de la solicitud"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "Directa",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "b8f00904-80c7-4488-b912-c9248205096d",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.issue.condition",
+          "value": {
+            "selectedField": {
+              "type": "NAME",
+              "value": "Primera respuesta funcional registrada"
+            },
+            "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+            "comparison": "EQUALS",
+            "compareValue": {
+              "type": "NAME",
+              "modifier": null,
+              "value": "No",
+              "multiValue": false,
+              "source": null
+            }
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 3,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "8255f05d-72e1-4767-9f08-6e383320f675",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{comment.internal}}",
+            "second": "false",
+            "operator": "EQUALS"
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "e24c79aa-e525-4a60-b1c0-56f832e4bf3c",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.user.condition",
+          "value": {
+            "conditions": [
+              {
+                "field": "initiator",
+                "check": "IN_ROLE",
+                "criteria": [
+                  {
+                    "type": "NAME",
+                    "value": "Service Desk Team"
+                  }
+                ]
+              }
+            ],
+            "operator": "OR"
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 6,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "5e953c42-3ab5-440f-b5ce-855993290045",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.user.condition",
+          "value": {
+            "conditions": [
+              {
+                "field": "initiator",
+                "check": "USER_IS_NOT",
+                "criteria": [
+                  {
+                    "type": "ID",
+                    "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+                  }
+                ]
+              }
+            ],
+            "operator": "OR"
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 6,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "5b083ea0-0ebd-40e6-a964-c6be30760f92",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.issue.edit",
+          "value": {
+            "operations": [
+              {
+                "field": {
+                  "type": "NAME",
+                  "value": "Primera respuesta funcional registrada"
+                },
+                "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                "type": "SET",
+                "value": {
+                  "type": "NAME",
+                  "value": "Sí"
+                }
+              },
+              {
+                "field": {
+                  "type": "NAME",
+                  "value": "Fecha de primera respuesta funcional"
+                },
+                "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:datetime",
+                "type": "SET",
+                "value": "{{comment.created}}"
+              },
+              {
+                "field": {
+                  "type": "NAME",
+                  "value": "Responsable de primera respuesta funcional"
+                },
+                "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                "type": "SET",
+                "value": {
+                  "type": "NAME",
+                  "value": "Analista de Operaciones"
+                }
+              },
+              {
+                "field": {
+                  "type": "NAME",
+                  "value": "Tiempo de primera respuesta funcional (minutos)"
+                },
+                "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:float",
+                "type": "SET",
+                "value": "{{#=}}{{issue.created.diff(comment.created).seconds}} / 60{{/}}"
+              }
+            ],
+            "advancedFields": null,
+            "sendNotifications": true
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 12,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "80306215-72bb-4061-b5a3-f282ea2b9a1c",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "REGISTRO KPI - PRIMERA RESPUESTA FUNCIONAL DEL ANALISTA  Ticket: {{issue.key}} Autor del comentario: {{comment.author.displayName}} ID del autor: {{comment.author.accountId}} Comentario interno: {{comment.internal}} Fecha de creacion: {{issue.created}} Fecha de primera respuesta funcional: {{comment.created}} Responsable: Analista de Operaciones Diferencia en segundos: {{issue.created.diff(comment.created).seconds}} Tiempo de primera respuesta funcional (minutos): {{#=}}{{issue.created.diff(comment.created).seconds}} / 60{{/}}",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": 517754099007520,
+          "ruleIdUuid": "01a2a629-e594-72ea-ad72-134e70b424a4",
+          "tagType": "ORCHESTRATION_CONFIG_ID",
+          "tagValue": "a1bedccc-ff51-11f1-9232-cfb7e320ff5c"
+        },
+        {
+          "id": 517754100225212,
+          "ruleIdUuid": "01a2a629-e594-72ea-ad72-134e70b424a4",
+          "tagType": "IS_RULE_AN_ORCHESTRATION",
+          "tagValue": "true"
+        },
+        {
+          "id": 517754100225211,
+          "ruleIdUuid": "01a2a629-e594-72ea-ad72-134e70b424a4",
+          "tagType": "ORCHESTRATION_VERSION",
+          "tagValue": "1"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:55b2ef54-723b-40da-8204-70e55a0b04a8:project/10000"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-servicedesk::site/55b2ef54-723b-40da-8204-70e55a0b04a8"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "01a2a629-e594-72ea-ad72-134e70b424a4",
+      "partitionId": "01a22855-8f31-7b60-b927-c20f69016d0b",
+      "checksum": {
+        "version": 3,
+        "value": "57785163bd506e68d1ac5009a53b4faf9d4e7d7e7584530e6b6b561c140bbd69"
+      },
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}

@@ -8,6 +8,8 @@ Centralizar la documentación de las variables, valores inteligentes y expresion
 - AUTO-OPS-01-PrimeraRespuesta.
 - AUTO-AT-01-EscalamientoOperaciones.
 - TEST-OPS-01-Contingencia.
+- AUTO-OPS-02-RegistroKPIAnalista.
+- AUTO-OPS-03-AcuseRecibo.
 
 ## 1. Flujo AUTO-OPS-01-PrimeraRespuesta
 
@@ -96,6 +98,19 @@ Se utilizan los siguientes Smart Values para construir el comentario de uso inte
 - `{{agentResponse.asObject.url_documento}}`
 
 La información permite entregar al analista una clasificación preliminar, una orientación funcional y una referencia documental cuando se encuentra disponible.
+
+### Registro del KPI de Rovo
+
+Después de publicar la respuesta pública GU2, el flujo recupera los datos de la actividad y comprueba que `Primera respuesta funcional registrada` sea No antes de editar los campos.
+
+| Campo | Valor |
+|---|---|
+| Primera respuesta funcional registrada | Sí |
+| Fecha de primera respuesta funcional | `{{issue.comments.last.created}}` |
+| Responsable de primera respuesta funcional | Rovo |
+| Tiempo de primera respuesta funcional (minutos) | `{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}` |
+
+La expresión calcula minutos transcurridos desde la creación hasta el último comentario disponible después de recuperar los datos. En OPDEMO-28 se registraron 0,25 minutos (15 segundos). Las notas internas no actualizan el KPI. Existe un riesgo de concurrencia si otro comentario se publica antes de recuperar los datos; la condición de registro previo tampoco constituye un bloqueo atómico.
 
 ## 2. Flujo AUTO-AT-01-EscalamientoOperaciones
 
@@ -238,7 +253,60 @@ PRUEBA DE CONTINGENCIA TIPO: [{{tipoRespuesta}}] CLASIFICACION: [{{clasificacion
 
 El flujo se deshabilitó al finalizar las pruebas. No invoca Rovo, no modifica el estado del ticket y sus notas no se incluyen en el KPI de primera respuesta funcional.
 
-## 4. Convenciones de nomenclatura
+### Smart Values de TEST-OPS-02-ValidacionKPI
+
+| Expresión | Finalidad |
+|---|---|
+| `{{issue.key}}` | Ticket |
+| `{{issue.created}}` | Creación |
+| `{{issue.comments.last.created}}` | Fecha del último comentario |
+| `{{issue.comments.last.author.displayName}}` | Autor |
+| `{{issue.comments.size}}` | Cantidad de comentarios |
+| `{{issue.created.diff(issue.comments.last.created).seconds}}` | Diferencia en segundos |
+
+Conversión: `{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}`.
+
+Condiciones acumulativas: KPI registrado = Sí; origen Directa; responsable Rovo; tiempo registrado inferior a cero; exactamente un comentario; diferencia calculada superior a cero. La restricción de un comentario corresponde exclusivamente a OPDEMO-26, no al flujo integrado con acuse.
+
+Según los resultados y evidencias registrados previamente en la conversación, OPDEMO-26 presentó inicialmente −0,633 minutos. La diferencia correcta fue de 38 segundos (0,633 minutos redondeados). La prueba aislada de cálculo se registró a las 00:19:49 y la corrección a las 00:38:26 del 24/12/2026, con ocho pasos y resultado exitoso en esta última ejecución. El campo quedó en +0,633 minutos. Las capturas registradas son `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png`. Los antecedentes se recuperaron del historial; las imágenes originales no se reinspeccionaron en esta actualización.
+
+## 4. Flujo AUTO-OPS-02-RegistroKPIAnalista
+
+### Condiciones de registro
+
+El desencadenador es Actividad comentada. Se exige origen Directa, campo Primera respuesta funcional registrada igual a No, comentario público, iniciador perteneciente al rol Service Desk Team y distinto de la cuenta Automation for Jira. La propiedad `canOtherRuleTrigger` es false. Un campo de registro vacío no equivale a No.
+
+| Smart Value | Descripción |
+|---|---|
+| `{{comment.internal}}` | Visibilidad interna; se exige false. |
+| `{{comment.created}}` | Fecha del comentario desencadenante. |
+| `{{comment.author.displayName}}` | Nombre del autor para auditoría. |
+| `{{comment.author.accountId}}` | Identificador del autor para auditoría. |
+| `{{issue.created}}` | Fecha de creación del ticket. |
+| `{{issue.created.diff(comment.created).seconds}}` | Diferencia en segundos. |
+
+### Actualización de campos
+
+| Campo | Valor |
+|---|---|
+| Primera respuesta funcional registrada | Sí |
+| Fecha de primera respuesta funcional | `{{comment.created}}` |
+| Responsable de primera respuesta funcional | Analista de Operaciones |
+| Tiempo de primera respuesta funcional (minutos) | `{{#=}}{{issue.created.diff(comment.created).seconds}} / 60{{/}}` |
+
+La fórmula utiliza el comentario desencadenante, no el último comentario del ticket. El flujo no analiza semánticamente el texto: considera funcional el primer comentario público del analista autorizado, conforme al procedimiento definido. Las respuestas posteriores no deben sobrescribir el registro; esta protección se verificó secuencialmente, no bajo concurrencia simultánea.
+
+## 5. Flujo AUTO-OPS-03-AcuseRecibo
+
+| Smart Value | Uso |
+|---|---|
+| `{{issue.key}}` | Identificador dinámico en el mensaje público y auditoría. |
+| `{{issue.created}}` | Fecha de creación para auditoría. |
+| `{{now}}` | Fecha de ejecución del registro de auditoría, no fecha de respuesta funcional. |
+
+La regla se ejecuta al crear una solicitud directa. Configuración exportada: `publicComment: true`, `sendNotifications: true`, `addCommentOnce: true` y `canOtherRuleTrigger: false`. No edita campos del KPI ni el estado. El acuse puede completar el SLA nativo de Jira, pero no constituye respuesta funcional. El mensaje de auditoría indica esta exclusión; la protección efectiva depende de las condiciones de los flujos de registro.
+
+## 6. Convenciones de nomenclatura
 
 - Variables de Jira Automation: camelCase.
 - Atributos JSON: snake_case.
@@ -248,7 +316,7 @@ El flujo se deshabilitó al finalizar las pruebas. No invoca Rovo, no modifica e
 - Automatizaciones de pruebas de Operaciones: prefijo TEST-OPS.
 - Identificadores de proyectos DEMO: OPDEMO y ATDEMO.
 
-## 5. Correcciones técnicas
+## 7. Correcciones técnicas
 
 Durante las pruebas iniciales se identificaron las siguientes incidencias:
 
@@ -266,7 +334,7 @@ Durante las pruebas iniciales se identificaron las siguientes incidencias:
 
 Las correcciones fueron verificadas mediante pruebas funcionales en el ambiente DEMO.
 
-## 6. Reutilización y mantenibilidad
+## 8. Reutilización y mantenibilidad
 
 La extracción de los atributos de la respuesta de Rovo se realiza mediante variables de procesamiento y expresiones Smart Values.
 
@@ -274,9 +342,9 @@ La utilización de una estructura JSON estandarizada facilita la identificación
 
 Los Smart Values utilizados en el flujo de escalamiento permiten reutilizar dinámicamente la información del ticket original y del ticket generado, evitando incorporar identificadores y enlaces estáticos en la configuración.
 
-La separación de responsabilidades entre los tres flujos facilita su mantenimiento, modificación y control de versiones.
+La separación de responsabilidades entre los cinco flujos documentados facilita su mantenimiento, modificación y control de versiones.
 
-## 7. Trazabilidad y validación
+## 9. Trazabilidad y validación
 
 La ejecución de los flujos y la evaluación de sus condiciones pueden verificarse mediante los registros de auditoría de Jira Automation.
 
@@ -317,3 +385,18 @@ Estas pruebas validan la extracción de atributos y la selección de ramas con e
 En OPDEMO-17 se registró la acción de comentario a las 14:16:53. En OPDEMO-18 se registraron únicamente el desencadenador y la evaluación de la condición de origen. La finalización exitosa corresponde a la exclusión prevista, no a la ejecución del agente.
 
 Los tiempos de auditoría y las notas internas no constituyen mediciones de primera respuesta funcional pública. Estas validaciones no requirieron cambios de configuración ni generaron nuevas incidencias técnicas.
+
+### Validaciones del 24 de diciembre de 2026
+
+| Ticket | Escenario | Resultado |
+|---|---|---|
+| OPDEMO-13 | Nota interna, primera respuesta pública y segunda respuesta del analista | Exclusión de nota interna, registro inicial y conservación de valores. |
+| OPDEMO-16 | Comentario público del cliente | Sin registro del KPI. |
+| OPDEMO-12 | Respuesta pública del analista en solicitud escalada | Sin registro del KPI. |
+| OPDEMO-27 | Acuse, nota interna GU1 y respuesta pública del analista | 438 segundos / 60 = 7,3 minutos. |
+| OPDEMO-28 | Acuse y respuesta pública GU2 de Rovo | 15 segundos / 60 = 0,25 minutos. |
+| ATDEMO-3 / OPDEMO-29 | Escalamiento | Sin invocación de Rovo, acuse ni registro del KPI. |
+
+El promedio preliminar de OPDEMO-27 y OPDEMO-28 es (7,3 + 0,25) / 2 = 3,775 minutos. No constituye una medición representativa de producción. Se excluyen las solicitudes escaladas, las notas internas, los comentarios del cliente, los acuses y los tiempos de pruebas simuladas. Los tiempos de ejecución de auditoría no sustituyen la diferencia entre creación y respuesta pública funcional.
+
+En las pruebas integradas los tickets nuevos mostraron el indicador inicial No. La configuración del campo debe conservar ese valor inicial para las solicitudes elegibles; las reglas de registro no inicializan por sí mismas los campos vacíos. No se acredita aquí una validación exhaustiva de concurrencia, seguridad ni calidad documental.

@@ -11,11 +11,104 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 - Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
 - Ampliaciones de seguridad fuera del alcance aprobado de CP-OPS-12: permisos específicos de páginas y espacios de Confluence, aislamiento bidireccional entre organizaciones y variantes adicionales de Prompt Injection.
 - Evaluación cuantitativa de la calidad de las respuestas automatizadas.
-- Implementación de indicadores de tiempos de primera respuesta funcional.
+- Consolidación del reporte del KPI personalizado y ampliación de la muestra (CP-OPS-13).
+- Consolidación de evidencias específicas de CP-OPS-30, CP-OPS-32, CP-OPS-33 y CP-OPS-34.
+- Validación adicional de concurrencia de comentarios y criterios de respuesta funcional del analista.
 - Configuración del dashboard de seguimiento.
 - Pruebas finales de integración.
 - Consolidación de la versión 1.0.0-demo.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [0.4.0-demo] – 2026-12-24
+
+### Incorporado
+
+- Configuración de cuatro campos personalizados en OPDEMO: Primera respuesta funcional registrada, Fecha de primera respuesta funcional, Responsable de primera respuesta funcional y Tiempo de primera respuesta funcional (minutos).
+- Implementación de AUTO-OPS-02-RegistroKPIAnalista para registrar la primera respuesta pública de un analista autorizado en solicitudes directas, excluyendo comentarios internos, usuarios no autorizados y el actor Automation for Jira.
+- Implementación de AUTO-OPS-03-AcuseRecibo para informar públicamente al cliente de la recepción de solicitudes directas, sin registrar el KPI funcional ni modificar el estado.
+- Incorporación de CP-OPS-29 a CP-OPS-38 al plan de pruebas.
+- Exportación de las dos nuevas automatizaciones operativas y de TEST-OPS-02-ValidacionKPI en formato JSON; esta última permanece deshabilitada.
+
+### Modificado
+
+- Actualización de AUTO-OPS-01-PrimeraRespuesta para registrar el KPI tras publicar una respuesta funcional de Rovo en la rama PUBLICA / GU2, recuperando los datos actualizados del ticket.
+- Incorporación de condiciones para evitar sobrescribir una primera respuesta funcional ya registrada.
+- Cálculo del tiempo transcurrido desde la creación hasta el comentario público funcional, en segundos divididos por 60.
+- Actualización de la documentación técnica, Smart Values, plan de pruebas, resultados, registro de incidencias y README.
+- Diferenciación explícita entre el SLA nativo de Jira, el acuse de recibo y el KPI personalizado.
+
+### Validación
+
+| Caso | Evidencia | Estado |
+|---|---|---|
+| CP-OPS-29 | OPDEMO-28: registro del KPI de Rovo | APROBADO |
+| CP-OPS-30 | Exclusión de notas internas del analista; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
+| CP-OPS-31 | OPDEMO-27: registro del KPI del analista | APROBADO |
+| CP-OPS-32 | Protección contra sobrescritura; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
+| CP-OPS-33 | Exclusión de comentarios del cliente; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
+| CP-OPS-34 | Exclusión del KPI ante comentarios del analista en tickets escalados; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
+| CP-OPS-35 | OPDEMO-27: acuse público y nota interna GU1 | APROBADO |
+| CP-OPS-36 | OPDEMO-27: acuse y posterior respuesta funcional del analista | APROBADO |
+| CP-OPS-37 | OPDEMO-28: acuse y respuesta funcional pública de Rovo | APROBADO |
+| CP-OPS-38 | ATDEMO-3 / OPDEMO-29: exclusión del flujo integrado | APROBADO |
+
+- CP-OPS-13: validación parcial; mecanismo de registro y cálculo comprobado en dos solicitudes, pendiente consolidar reporte y ampliar la muestra.
+- CP-OPS-14: pendiente de evaluación cuantitativa de calidad.
+- OPDEMO-29: origen Escalada, sin acuse ni intervención de Rovo, KPI sin registrar. La auditoría de la automatización principal confirma la exclusión antes de ejecutar el agente. Este resultado no sustituye la prueba de un comentario posterior de un analista en un ticket escalado.
+
+### Correcciones realizadas
+
+- INC-OPS-007: corrección del valor negativo del KPI mediante TEST-OPS-02-ValidacionKPI y la expresión `{{#=}}{{issue.created.diff(issue.comments.last.created).seconds}} / 60{{/}}`.
+
+Según los resultados y evidencias registrados previamente en la conversación, OPDEMO-26 presentó inicialmente −0,633 minutos. La diferencia correcta fue de 38 segundos (0,633 minutos redondeados). La prueba aislada de cálculo se registró a las 00:19:49 y la corrección a las 00:38:26 del 24/12/2026, con ocho pasos y resultado exitoso en esta última ejecución. El campo quedó en +0,633 minutos. Las capturas registradas son `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png`. Los antecedentes se recuperaron del historial; las imágenes originales no se reinspeccionaron en esta actualización.
+
+### Indicadores de validación
+
+| Estado | Cantidad | Porcentaje |
+|---|---:|---:|
+| Aprobado | 32 | 84,21 % |
+| Validación parcial | 5 | 13,16 % |
+| Pendiente | 1 | 2,63 % |
+| Fallido | 0 | 0 % |
+| Total | 38 | 100 % |
+
+- Incidencias técnicas registradas y corregidas: 7 de 7.
+- Consideraciones técnicas documentadas: CT-OPS-01 a CT-OPS-05; no se contabilizan como nuevas incidencias corregidas.
+
+### Medición preliminar del KPI
+
+| Ticket | Responsable | Tiempo funcional |
+|---|---|---:|
+| OPDEMO-27 | Analista de Operaciones | 7,30 min |
+| OPDEMO-28 | Rovo | 0,25 min |
+| OPDEMO-29 | No aplica (escalada) | Excluido |
+
+- Promedio de las dos solicitudes válidas: (7,30 + 0,25) / 2 = 3,775 minutos (3,78 minutos redondeados).
+- Meta del proyecto: máximo 30 minutos en promedio.
+- El acuse de recibo y las notas internas no forman parte de la medición. Los tiempos de ejecución mostrados por Jira Automation no equivalen al KPI.
+- Los resultados son preliminares y no acreditan el cumplimiento definitivo de la meta en producción.
+
+### Artefactos técnicos incorporados o actualizados
+
+- automatizaciones/automatizaciones_AUTO-OP-01-PrimeraRespuesta.json
+- automatizaciones/automatizaciones_AUTO-OPS-02-RegistroKPIAnalista.json
+- automatizaciones/automatizaciones_AUTO-OPS-03-AcuseRecibo.json
+- automatizaciones/automatizaciones_TEST-OPS-02-ValidacionKPI.json
+- automatizaciones/configuracion-flujo.md
+- automatizaciones/smart-values.md
+- pruebas/casos-prueba.md
+- pruebas/resultados-demo.md
+- documentacion/registro-incidencias.md
+- README.md
+- CHANGELOG.md
+
+OPDEMO-26 corresponde a una validación aislada y no se incorpora al promedio integrado ni aumenta el número de casos definidos.
+
+### Consideraciones de alcance
+
+El SLA nativo puede detenerse con el acuse de recibo, por lo que no sustituye el KPI personalizado. La automatización de Rovo utiliza la fecha del último comentario tras actualizar los datos del ticket; la concurrencia de comentarios constituye un riesgo potencial que requiere validación adicional. La automatización del analista identifica comentarios públicos de usuarios autorizados mediante condiciones técnicas, sin evaluar semánticamente si su contenido constituye una respuesta funcional.
+
+Los casos con validación parcial requieren consolidar evidencia específica. Las pruebas comparten evidencias y sus porcentajes no representan ejecuciones independientes ni avance de la implementación corporativa. La implementación en producción permanece pendiente. Antes de publicar los archivos exportados, corresponde revisar identificadores internos y posibles datos sensibles. Esta entrada documenta una versión DEMO propuesta; no implica la creación de una etiqueta Git ni la publicación de una release.
 
 ## [0.3.4-demo] – 2026-12-22
 
