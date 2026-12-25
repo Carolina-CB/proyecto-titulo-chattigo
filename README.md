@@ -90,7 +90,7 @@ Principales rutas documentadas (no constituye un inventario exhaustivo):
 | [confluence/](confluence/)                | Estructura y convenciones de la base de conocimiento.                                                                         |
 | [rovo/](rovo/)                            | Configuración, instrucciones y formato de respuesta del agente.                                                               |
 | [documentacion/](documentacion/)          | Configuración complementaria, registro de incidencias y [monitoreo de indicadores](documentacion/monitoreo-indicadores.md).   |
-| [pruebas/](pruebas/)                      | Plan de pruebas y resultados DEMO.                                                                                            |
+| [pruebas/](pruebas/)                      | Plan de pruebas, resultados DEMO y documentación complementaria de validación.                                                |
 | [CHANGELOG.md](CHANGELOG.md)              | Historial de cambios.                                                                                                         |
 
 Para revisar la solución, consultar [configuracion-flujo.md](automatizaciones/configuracion-flujo.md), [smart-values.md](automatizaciones/smart-values.md), [casos-prueba.md](pruebas/casos-prueba.md), [resultados-demo.md](pruebas/resultados-demo.md) y [registro-incidencias.md](documentacion/registro-incidencias.md).
@@ -130,6 +130,20 @@ Promedio preliminar de las dos solicitudes válidas: **3,775 minutos (3,78 redon
 
 Los porcentajes se limitan a esta muestra controlada y no representan tasas de automatización o cumplimiento productivo. La solicitud escalada OPDEMO-29 se excluye del cálculo. Las solicitudes sin respuesta funcional registrada no se contabilizan como tiempos cero.
 
+## Validación documental complementaria
+
+La revisión retrospectiva de las evidencias del ambiente DEMO complementa el plan de pruebas sin modificar sus 38 casos ni sus estados históricos.
+
+| Documento                                                                                 | Resultado y alcance                                                                                                                                                       |
+|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Matriz de trazabilidad de RF](pruebas/matriz-trazabilidad-rf.md)                         | 10 de 10 RF con mecanismos implementados y evidencia favorable; 9 de 10 (90 %) validados según el criterio conservador. RF-10 mantiene reservas.                          |
+| [Cobertura de lógica de negocio](pruebas/cobertura-logica-negocio.md)                     | 17 de 24 escenarios cubiertos (70,83 %), cuatro parciales y tres pendientes. Incluye pruebas aisladas de las tres ramas principales de decisión y pruebas de integración. |
+| [Sesión de pruebas con usuario final simulado](pruebas/sesion-pruebas-usuario-final.md)   | Cinco casos específicos aprobados de cinco evaluados con el perfil cliente Carolina Demo (CP-OPS-24 a CP-OPS-28), consolidados en CP-OPS-12.                              |
+
+No se identificaron errores bloqueantes abiertos en los escenarios críticos demostrados. Esto no garantiza ausencia de defectos en escenarios no evaluados. La cobertura funcional de lógica de negocio es una metodología alternativa para la solución low-code, no cobertura de código fuente ni una medición exclusivamente unitaria. La sesión con Carolina Demo no constituye una aceptación por un cliente real. La equivalencia de ambas evidencias con los requisitos de la rúbrica queda sujeta al criterio docente.
+
+Los porcentajes de RF, cobertura lógica, aprobación de casos y sesión simulada tienen denominadores distintos y no deben combinarse. No se incorporaron nuevas funcionalidades ni se ejecutaron nuevas pruebas para esta revisión documental.
+
 ## Ambientes
 
 - DEMO: ambiente independiente destinado a pruebas de concepto y validación funcional.
@@ -157,7 +171,7 @@ Las pruebas de seguridad DEMO respaldan la separación de comentarios públicos 
 
 Se utiliza Git y la convención Conventional Commits para mantener la trazabilidad de las modificaciones.
 
-Versión de cierre DEMO prevista: `v1.0.0-demo`, pendiente de commit, etiquetado y publicación en el repositorio remoto. Esta versión identifica el cierre del alcance DEMO documentado, no una liberación productiva ni la aprobación de todas las pruebas.
+Versión de cierre DEMO: `v1.0.0-demo`, etiquetada y publicada en el repositorio remoto sobre el commit `9c6f05a`, según la evidencia de Git del 25/12/2026. Esta versión identifica el cierre del alcance DEMO documentado, no una liberación productiva ni la aprobación de todas las pruebas. La documentación complementaria es posterior a dicha etiqueta y no modifica la implementación ni desplaza la etiqueta existente.
 
 El control de versiones mediante Git se inicia con el registro de la configuración existente del ambiente DEMO. Las actividades anteriores se documentan mediante registros de auditoría y evidencias de implementación.
 

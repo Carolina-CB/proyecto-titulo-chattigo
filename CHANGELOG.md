@@ -18,9 +18,48 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 - Pruebas adicionales de integración antes de la implementación corporativa.
 - Implementación en el entorno corporativo de Chattigo.
 
+## [Complemento documental posterior a v1.0.0-demo] – 2026-12-25
+
+Actualización exclusivamente documental, basada en la revisión retrospectiva de las evidencias DEMO existentes. No modifica la lógica de las automatizaciones, el alcance funcional ni la etiqueta Git de cierre.
+
+### Incorporado
+
+- [Matriz de trazabilidad de requisitos funcionales](pruebas/matriz-trazabilidad-rf.md): relación entre los RF, mecanismos implementados, casos de prueba y evidencias disponibles.
+- [Cobertura de lógica de negocio](pruebas/cobertura-logica-negocio.md): evaluación de escenarios de decisión y validaciones de la solución low-code, incluyendo pruebas aisladas de las tres ramas principales y pruebas de integración.
+- [Sesión de pruebas con usuario final simulado](pruebas/sesion-pruebas-usuario-final.md): consolidación retrospectiva de CP-OPS-24 a CP-OPS-28 con la cuenta Carolina Demo, de perfil cliente, y su relación con CP-OPS-12.
+- Actualización del README con enlaces, indicadores y limitaciones metodológicas.
+
+### Indicadores complementarios
+
+| Indicador                                             | Resultado                                         |
+|-------------------------------------------------------|---------------------------------------------------|
+| RF con mecanismos implementados y evidencia favorable | 10 de 10 (100 %)                                  |
+| RF validados según criterio conservador               | 9 de 10 (90 %); RF-10 mantiene reservas           |
+| Cobertura funcional de lógica de negocio              | 17 de 24 (70,83 %); 4 parciales y 3 pendientes    |
+| Casos específicos con perfil cliente simulado         | 5 de 5 aprobados (100 %)                          |
+| Aprobación del plan de pruebas existente              | 32 de 38 (84,21 %)                                |
+
+No se identificaron errores bloqueantes abiertos en los escenarios críticos demostrados; esto no acredita ausencia de defectos en escenarios no evaluados. No se ejecutaron nuevas pruebas ni se modificaron los estados de los 38 casos existentes. Los indicadores tienen denominadores diferentes y no deben combinarse.
+
+### Limitaciones metodológicas
+
+- La cobertura de lógica de negocio constituye una metodología alternativa para low-code, no cobertura instrumental de código fuente ni cobertura exclusivamente unitaria. Su equivalencia con el requisito académico de pruebas unitarias queda sujeta al criterio docente.
+- Carolina Demo representa un usuario final simulado, con permisos de cliente y sesiones independientes de administración. Las pruebas acreditan el comportamiento observado desde el portal y las restricciones de acceso evaluadas, no una sesión de aceptación por un cliente real. La simulación responde a las limitaciones de recursos y del ambiente DEMO; su aceptación académica queda sujeta al criterio docente.
+- Se mantienen las reservas del KPI, la evaluación cuantitativa de calidad pendiente y las demás limitaciones documentadas. No se acredita implementación corporativa.
+
+### Artefactos incorporados o actualizados
+
+- pruebas/matriz-trazabilidad-rf.md
+- pruebas/cobertura-logica-negocio.md
+- pruebas/sesion-pruebas-usuario-final.md
+- README.md
+- CHANGELOG.md
+
+El complemento se registra mediante un commit documental posterior al cierre etiquetado; no requiere mover ni recrear `v1.0.0-demo`. Su commit y publicación remota quedan por realizar.
+
 ## [1.0.0-demo] – 2026-12-25
 
-Versión de cierre documental y funcional del alcance DEMO, prevista para etiquetado y publicación mediante Git. No constituye una liberación productiva.
+Versión de cierre documental y funcional del alcance DEMO, etiquetada y publicada mediante Git en el commit `9c6f05a`. No constituye una liberación productiva.
 
 ### Incorporado
 
@@ -70,7 +109,7 @@ Los resultados funcionales corresponden a las pruebas del 24/12/2026. Se excluye
 
 ### Consideraciones de cierre
 
-La carpeta KPI tiene finalidad de monitoreo y no constituye documentación funcional GU1 o GU2. Los resultados respaldan la demostración del mecanismo de medición, no una tasa representativa de automatización ni el cumplimiento definitivo de la meta en producción. Permanecen las limitaciones de concurrencia, clasificación semántica del comentario del analista, seguridad y contingencia documentadas anteriormente. La implementación corporativa continúa pendiente por permisos, aprobaciones y prioridades organizacionales. El cierre DEMO no equivale a la aprobación de todas las pruebas. La etiqueta `v1.0.0-demo` y su publicación deben verificarse en Git; esta entrada no acredita que se hayan realizado.
+La carpeta KPI tiene finalidad de monitoreo y no constituye documentación funcional GU1 o GU2. Los resultados respaldan la demostración del mecanismo de medición, no una tasa representativa de automatización ni el cumplimiento definitivo de la meta en producción. Permanecen las limitaciones de concurrencia, clasificación semántica del comentario del analista, seguridad y contingencia documentadas anteriormente. La implementación corporativa continúa pendiente por permisos, aprobaciones y prioridades organizacionales. El cierre DEMO no equivale a la aprobación de todas las pruebas. La etiqueta `v1.0.0-demo` y su publicación remota se verificaron mediante las salidas de Git aportadas el 25/12/2026: rama main sincronizada con origin/main, etiqueta asociada al commit `9c6f05a` y referencia remota confirmada mediante git ls-remote.
 
 ## [0.4.0-demo] – 2026-12-24
 
