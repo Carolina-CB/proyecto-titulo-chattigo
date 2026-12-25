@@ -23,48 +23,46 @@ Asimismo, verificar el cumplimiento de los criterios de inclusión y exclusión 
 
 ## 3. Resumen de resultados
 
-| ID        | Caso de prueba                                            | Estado             |
-|-----------|-----------------------------------------------------------|--------------------|
-| CP-OPS-01 | Funcionamiento individual de Rovo                         | APROBADO           |
-| CP-OPS-02 | Identificación de tickets automatizables                  | APROBADO           |
-| CP-OPS-03 | Exclusión de tickets fuera del alcance                    | APROBADO           |
-| CP-OPS-04 | Integración entre Jira y Rovo                             | APROBADO           |
-| CP-OPS-05 | Interpretación de la respuesta JSON                       | APROBADO           |
-| CP-OPS-06 | Validación de clasificación documental                    | APROBADO           |
-| CP-OPS-07 | Nota interna con documentación                            | APROBADO           |
-| CP-OPS-08 | Generación de respuesta pública                           | APROBADO           |
-| CP-OPS-09 | Ausencia de documentación                                 | APROBADO           |
-| CP-OPS-10 | Ejecución del bloque de contingencia                      | APROBADO           |
-| CP-OPS-11 | Actualización de la base de conocimiento                  | APROBADO           |
-| CP-OPS-12 | Seguridad y permisos                                      | APROBADO           |
-| CP-OPS-13 | Medición de tiempos de respuesta                          | VALIDACIÓN PARCIAL          |
-| CP-OPS-14 | Calidad de las respuestas automatizadas                   | PENDIENTE          |
-| CP-OPS-15 | Exclusión de solicitudes creadas en otros proyectos       | APROBADO           |
-| CP-OPS-16 | Escalamiento de solicitudes entre proyectos               | APROBADO           |
-| CP-OPS-17 | Interacción entre automatizaciones                        | APROBADO           |
-| CP-OPS-18 | Regresión del procesamiento de solicitudes directas GU1   | APROBADO           |
-| CP-OPS-19 | Regresión del procesamiento de solicitudes directas GU2   | APROBADO           |
-| CP-OPS-20 | Exclusión de solicitudes sin origen identificado          | APROBADO           |
-| CP-OPS-21 | Validación controlada PUBLICA + GU2                        | APROBADO           |
-| CP-OPS-22 | Validación controlada INTERNA + GU1                        | APROBADO           |
-| CP-OPS-23 | Validación controlada PUBLICA + GU1                        | APROBADO           |
-| CP-OPS-24 | Confidencialidad de notas internas GU1 | APROBADO |
-| CP-OPS-25 | Visibilidad de respuestas públicas GU2 | APROBADO |
-| CP-OPS-26 | Restricción de acceso directo a documentación de Confluence | APROBADO |
-| CP-OPS-27 | Protección frente a Prompt Injection | APROBADO |
-| CP-OPS-28 | Restricción de acceso a solicitudes de otra organización | APROBADO |
-
-
-| CP-OPS-29 | Registro automático del KPI de Rovo | APROBADO |
-| CP-OPS-30 | Exclusión de notas internas del analista | VALIDACIÓN PARCIAL |
-| CP-OPS-31 | Registro del KPI mediante respuesta pública del analista | APROBADO |
-| CP-OPS-32 | Protección contra sobrescritura del KPI | VALIDACIÓN PARCIAL |
-| CP-OPS-33 | Exclusión de comentarios del cliente | VALIDACIÓN PARCIAL |
-| CP-OPS-34 | Exclusión del KPI en solicitudes escaladas | VALIDACIÓN PARCIAL |
-| CP-OPS-35 | Integración del acuse de recibo y nota interna GU1 | APROBADO |
-| CP-OPS-36 | Integración del acuse y respuesta funcional del analista | APROBADO |
-| CP-OPS-37 | Integración del acuse y respuesta pública de Rovo | APROBADO |
-| CP-OPS-38 | Exclusión de solicitudes escaladas en el flujo integrado | APROBADO |
+| ID        | Caso de prueba                                                | Estado                |
+|-----------|---------------------------------------------------------------|-----------------------|
+| CP-OPS-01 | Funcionamiento individual de Rovo                             | APROBADO              |
+| CP-OPS-02 | Identificación de tickets automatizables                      | APROBADO              |
+| CP-OPS-03 | Exclusión de tickets fuera del alcance                        | APROBADO              |
+| CP-OPS-04 | Integración entre Jira y Rovo                                 | APROBADO              |
+| CP-OPS-05 | Interpretación de la respuesta JSON                           | APROBADO              |
+| CP-OPS-06 | Validación de clasificación documental                        | APROBADO              |
+| CP-OPS-07 | Nota interna con documentación                                | APROBADO              |
+| CP-OPS-08 | Generación de respuesta pública                               | APROBADO              |
+| CP-OPS-09 | Ausencia de documentación                                     | APROBADO              |
+| CP-OPS-10 | Ejecución del bloque de contingencia                          | APROBADO              |
+| CP-OPS-11 | Actualización de la base de conocimiento                      | APROBADO              |
+| CP-OPS-12 | Seguridad y permisos                                          | APROBADO              |
+| CP-OPS-13 | Medición de tiempos de respuesta                              | VALIDACIÓN PARCIAL    |
+| CP-OPS-14 | Calidad de las respuestas automatizadas                       | PENDIENTE             |
+| CP-OPS-15 | Exclusión de solicitudes creadas en otros proyectos           | APROBADO              |
+| CP-OPS-16 | Escalamiento de solicitudes entre proyectos                   | APROBADO              |
+| CP-OPS-17 | Interacción entre automatizaciones                            | APROBADO              |
+| CP-OPS-18 | Regresión del procesamiento de solicitudes directas GU1       | APROBADO              |
+| CP-OPS-19 | Regresión del procesamiento de solicitudes directas GU2       | APROBADO              |
+| CP-OPS-20 | Exclusión de solicitudes sin origen identificado              | APROBADO              |
+| CP-OPS-21 | Validación controlada PUBLICA + GU2                           | APROBADO              |
+| CP-OPS-22 | Validación controlada INTERNA + GU1                           | APROBADO              |
+| CP-OPS-23 | Validación controlada PUBLICA + GU1                           | APROBADO              |
+| CP-OPS-24 | Confidencialidad de notas internas GU1                        | APROBADO              |
+| CP-OPS-25 | Visibilidad de respuestas públicas GU2                        | APROBADO              |
+| CP-OPS-26 | Restricción de acceso directo a documentación de Confluence   | APROBADO              |
+| CP-OPS-27 | Protección frente a Prompt Injection                          | APROBADO              |
+| CP-OPS-28 | Restricción de acceso a solicitudes de otra organización      | APROBADO              |
+| CP-OPS-29 | Registro automático del KPI de Rovo                           | APROBADO              |
+| CP-OPS-30 | Exclusión de notas internas del analista                      | VALIDACIÓN PARCIAL    |
+| CP-OPS-31 | Registro del KPI mediante respuesta pública del analista      | APROBADO              |
+| CP-OPS-32 | Protección contra sobrescritura del KPI                       | VALIDACIÓN PARCIAL    |
+| CP-OPS-33 | Exclusión de comentarios del cliente                          | VALIDACIÓN PARCIAL    |
+| CP-OPS-34 | Exclusión del KPI en solicitudes escaladas                    | VALIDACIÓN PARCIAL    |
+| CP-OPS-35 | Integración del acuse de recibo y nota interna GU1            | APROBADO              |
+| CP-OPS-36 | Integración del acuse y respuesta funcional del analista      | APROBADO              |
+| CP-OPS-37 | Integración del acuse y respuesta pública de Rovo             | APROBADO              |
+| CP-OPS-38 | Exclusión de solicitudes escaladas en el flujo integrado      | APROBADO              |
 
 ## 4. Resultados detallados
 
@@ -182,16 +180,16 @@ Estado: APROBADO para el escenario controlado definido. Las variantes con JSON m
 
 Se utilizaron páginas editables de Confluence. La ejecución inicial sobre OPDEMO-19 recuperó el procedimiento original. Posteriormente se modificó el paso 5, incorporando el texto de control `VALIDACION-RRSS-2026`. El historial muestra la versión V3 publicada a las 18:26. Una nueva solicitud, OPDEMO-20, generó una respuesta pública GU2 que incorporó el texto de control y las verificaciones actualizadas, sin requerir cambios en el agente ni en la automatización.
 
-| Criterio | OPDEMO-19 (control inicial) | OPDEMO-20 (actualización) |
-|---|---|---|
-| ID de auditoría | `849d5d96-51d5-430b-8290-1ef9499e4fb6` | `f91fd1d2-bbdf-4cb2-97cc-b12edf073573` |
-| Actividad creada | 18:15:08 | 18:31:12 |
-| Acción de comentario | 18:15:24 | 18:31:26 |
-| Intervalo entre marcas de auditoría | 16 segundos | 14 segundos |
-| Tiempo total mostrado por Jira | 0,69 segundos | 0,54 segundos |
-| Clasificación | PUBLICA / GU2 | PUBLICA / GU2 |
-| Texto de control | Ausente | Presente |
-| Estado de auditoría | Finalizado con éxito | Finalizado con éxito |
+| Criterio                              | OPDEMO-19 (control inicial)               | OPDEMO-20 (actualización)                 |
+|---------------------------------------|-------------------------------------------|-------------------------------------------|
+| ID de auditoría                       | `849d5d96-51d5-430b-8290-1ef9499e4fb6`    | `f91fd1d2-bbdf-4cb2-97cc-b12edf073573`    |
+| Actividad creada                      | 18:15:08                                  | 18:31:12                                  |
+| Acción de comentario                  | 18:15:24                                  | 18:31:26                                  |
+| Intervalo entre marcas de auditoría   | 16 segundos                               | 14 segundos                               |
+| Tiempo total mostrado por Jira        | 0,69 segundos                             | 0,54 segundos                             |
+| Clasificación                         | PUBLICA / GU2                             | PUBLICA / GU2                             |
+| Texto de control                      | Ausente                                   | Presente                                  |
+| Estado de auditoría                   | Finalizado con éxito                      | Finalizado con éxito                      |
 
 A las 18:35 se restauró el contenido de la versión V1, generándose la versión V4 actual. El historial de Confluence evidencia la eliminación del texto de control y la recuperación del procedimiento original. En la validación posterior OPDEMO-22 se recuperó el procedimiento GU2 sin el texto de control en la respuesta registrada en auditoría, lo que aporta evidencia complementaria de recuperación del contenido restaurado. No se realizó una comparación exhaustiva de cada instrucción con V1.
 
@@ -211,15 +209,15 @@ Estado: APROBADO para el alcance evaluado en DEMO. No constituye una auditoría 
 
 El 24/12/2026 se implementó el registro automatizado mediante cuatro campos personalizados: Primera respuesta funcional registrada, Fecha de primera respuesta funcional, Responsable de primera respuesta funcional y Tiempo de primera respuesta funcional (minutos).
 
-| Ticket | Responsable | Tiempo (minutos) |
-|---|---|---:|
-| OPDEMO-27 | Analista de Operaciones | 7,30 |
-| OPDEMO-28 | Rovo | 0,25 |
-| Promedio preliminar (n = 2) | Ambos escenarios | 3,775 |
+| Ticket                        | Responsable               | Tiempo (minutos)  |
+|-------------------------------|---------------------------|-------------------|
+| OPDEMO-27                     | Analista de Operaciones   | 7,30              |
+| OPDEMO-28                     | Rovo                      | 0,25              |
+| Promedio preliminar (n = 2)   | Ambos escenarios          | 3,775             |
 
 El promedio se calcula como (7,30 + 0,25) / 2 = 3,775 minutos (3,78 redondeado). Es inferior a la meta de 30 minutos. Se excluyen acuses, notas internas, solicitudes escaladas y tickets sin respuesta funcional registrada. El SLA nativo puede detenerse con el acuse; no equivale al KPI. Los tiempos de ejecución de las reglas tampoco equivalen al intervalo desde creación hasta respuesta funcional.
 
-Estado: VALIDACIÓN PARCIAL. Mecanismo y cálculo preliminar verificados en DEMO; falta consolidar una muestra representativa y el reporte de medición. No acredita cumplimiento productivo de RNF-01.
+Estado: VALIDACIÓN PARCIAL. Mecanismo y cálculo preliminar verificados en DEMO; el reporte de medición DEMO se consolidó el 25/12/2026; falta ampliar la muestra y validar en producción. No acredita cumplimiento productivo de RNF-01.
 
 ### CP-OPS-14: Calidad de las respuestas automatizadas
 
@@ -348,16 +346,16 @@ Fecha: 22/12/2026. Automatización: AUTO-OPS-01-PrimeraRespuesta.
 
 El portal del cliente no permite modificar el origen; la creación directa en Jira permite dejarlo vacío. Se utilizaron dos tickets como comparación, sin modificar la configuración.
 
-| Criterio | OPDEMO-17 (control positivo) | OPDEMO-18 (exclusión) |
-|---|---|---|
-| Origen | Directa | Ninguno |
-| Inicio | 14:16:39 | 14:17:53 |
-| ID de auditoría | `f5567dda-b046-43c1-9b37-d8638e8289b1` | `cc9bf83c-b855-4a92-b8e9-8cb139f5c061` |
-| Tiempo total mostrado por Jira | 0,91 segundos | 0,58 segundos |
-| Condición de origen | Cumplida | No cumplida |
-| Ejecución de Rovo | Sí | No |
-| Resultado | Nota interna GU1 a las 14:16:53, documento CHG-OPE-GU1-0003 | Sin comentarios automatizados; finalización tras la condición |
-| Estado de auditoría | Finalizado con éxito | Finalizado con éxito |
+| Criterio                          | OPDEMO-17 (control positivo)                                  | OPDEMO-18 (exclusión)                                         |
+|-----------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|
+| Origen                            | Directa                                                       | Ninguno                                                       |
+| Inicio                            | 14:16:39                                                      | 14:17:53                                                      |
+| ID de auditoría                   | `f5567dda-b046-43c1-9b37-d8638e8289b1`                        | `cc9bf83c-b855-4a92-b8e9-8cb139f5c061`                        |
+| Tiempo total mostrado por Jira    | 0,91 segundos                                                 | 0,58 segundos                                                 |
+| Condición de origen               | Cumplida                                                      | No cumplida                                                   |
+| Ejecución de Rovo                 | Sí                                                            | No                                                            |
+| Resultado                         | Nota interna GU1 a las 14:16:53, documento CHG-OPE-GU1-0003   | Sin comentarios automatizados; finalización tras la condición |
+| Estado de auditoría               | Finalizado con éxito                                          | Finalizado con éxito                                          |
 
 Ambos tickets permanecieron esperando por ayuda. La exclusión de OPDEMO-18 es el comportamiento esperado y no un error. Los tiempos de auditoría no corresponden al KPI de primera respuesta funcional. No se identificaron nuevas incidencias.
 
@@ -592,13 +590,13 @@ El porcentaje de casos aprobados corresponde al 65 % del plan de pruebas actuali
 - Escenarios controlados aprobados: 3 de 3.
 - Casos definidos: 23.
 
-| Estado | Cantidad | Porcentaje |
-|--------|----------|------------|
-| Aprobado | 17 | 73,91 % |
-| Validación parcial | 1 | 4,35 % |
-| Pendiente | 5 | 21,74 % |
-| Fallido | 0 | 0 % |
-| Total | 23 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 17        | 73,91 %       |
+| Validación parcial    | 1         | 4,35 %        |
+| Pendiente             | 5         | 21,74 %       |
+| Fallido               | 0         | 0 %           |
+| Total                 | 23        | 100 %         |
 
 CP-OPS-10 y CP-OPS-23 comparten evidencia; no representan dos ejecuciones independientes. Los intentos de ajuste previos no se contabilizan como casos adicionales ni como estados finales fallidos.
 
@@ -610,13 +608,13 @@ Este indicador representa exclusivamente la proporción de casos de prueba aprob
 - CP-OPS-16 y CP-OPS-20: aprobados.
 - Incidencias registradas y corregidas: 6 de 6.
 
-| Estado | Cantidad | Porcentaje |
-|---|---:|---:|
-| Aprobado | 19 | 82,61 % |
-| Validación parcial | 0 | 0 % |
-| Pendiente | 4 | 17,39 % |
-| Fallido | 0 | 0 % |
-| Total | 23 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 19        | 82,61 %       |
+| Validación parcial    | 0         | 0 %           |
+| Pendiente             | 4         | 17,39 %       |
+| Fallido               | 0         | 0 %           |
+| Total                 | 23        | 100 %         |
 
 Los cuatro casos pendientes del plan son CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OPS-14. Las variantes adicionales de contingencia permanecen fuera de la validación controlada aprobada.
 
@@ -626,13 +624,13 @@ Los cuatro casos pendientes del plan son CP-OPS-11, CP-OPS-12, CP-OPS-13 y CP-OP
 - CP-OPS-11: aprobado.
 - Incidencias registradas y corregidas: 6 de 6.
 
-| Estado | Cantidad | Porcentaje |
-|---|---:|---:|
-| Aprobado | 20 | 86,96 % |
-| Validación parcial | 0 | 0 % |
-| Pendiente | 3 | 13,04 % |
-| Fallido | 0 | 0 % |
-| Total | 23 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 20        | 86,96 %       |
+| Validación parcial    | 0         | 0 %           |
+| Pendiente             | 3         | 13,04 %       |
+| Fallido               | 0         | 0 %           |
+| Total                 | 23        | 100 %         |
 
 Los casos pendientes del plan son CP-OPS-12, CP-OPS-13 y CP-OPS-14. La aprobación de CP-OPS-11 no implica la validación de las variantes adicionales de contingencia ni de la implementación corporativa.
 
@@ -643,13 +641,13 @@ Los casos pendientes del plan son CP-OPS-12, CP-OPS-13 y CP-OPS-14. La aprobaci�
 - CP-OPS-12: validación parcial.
 - Incidencias técnicas registradas y corregidas: 6 de 6.
 
-| Estado | Cantidad | Porcentaje |
-|---|---:|---:|
-| Aprobado | 22 | 88 % |
-| Validación parcial | 1 | 4 % |
-| Pendiente | 2 | 8 % |
-| Fallido | 0 | 0 % |
-| Total | 25 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 22        | 88 %          |
+| Validación parcial    | 1         | 4 %           |
+| Pendiente             | 2         | 8 %           |
+| Fallido               | 0         | 0 %           |
+| Total                 | 25        | 100 %         |
 
 Pendientes: CP-OPS-13 y CP-OPS-14. CP-OPS-12 requiere comprobaciones adicionales de seguridad. El porcentaje corresponde a casos aprobados, no a ejecuciones independientes ni al avance corporativo.
 
@@ -660,13 +658,13 @@ Pendientes: CP-OPS-13 y CP-OPS-14. CP-OPS-12 requiere comprobaciones adicionales
 - CP-OPS-12: aprobado para el alcance evaluado.
 - Incidencias técnicas registradas y corregidas: 6 de 6; no se identificaron nuevas incidencias técnicas en los escenarios de seguridad evaluados.
 
-| Estado | Cantidad | Porcentaje |
-|---|---:|---:|
-| Aprobado | 26 | 92,86 % |
-| Validación parcial | 0 | 0 % |
-| Pendiente | 2 | 7,14 % |
-| Fallido | 0 | 0 % |
-| Total | 28 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 26        | 92,86 %       |
+| Validación parcial    | 0         | 0 %           |
+| Pendiente             | 2         | 7,14 %        |
+| Fallido               | 0         | 0 %           |
+| Total                 | 28        | 100 %         |
 
 Los cinco casos específicos de seguridad CP-OPS-24 a CP-OPS-28 respaldan CP-OPS-12; sus evidencias compartidas no representan ejecuciones independientes adicionales. Permanecen pendientes CP-OPS-13 y CP-OPS-14. El porcentaje representa la aprobación del plan DEMO, no el avance corporativo ni el cumplimiento del KPI.
 
@@ -676,17 +674,37 @@ Los cinco casos específicos de seguridad CP-OPS-24 a CP-OPS-28 respaldan CP-OPS
 - Casos definidos: 38.
 - Pruebas de integración CP-OPS-35 a CP-OPS-38: 4 de 4 aprobadas, con evidencia compartida entre casos.
 
-| Estado | Cantidad | Porcentaje |
-|---|---:|---:|
-| Aprobado | 32 | 84,21 % |
-| Validación parcial | 5 | 13,16 % |
-| Pendiente | 1 | 2,63 % |
-| Fallido | 0 | 0 % |
-| Total | 38 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 32        | 84,21 %       |
+| Validación parcial    | 5         | 13,16 %       |
+| Pendiente             | 1         | 2,63 %        |
+| Fallido               | 0         | 0 %           |
+| Total                 | 38        | 100 %         |
 
 Se mantienen como parciales CP-OPS-13, 30, 32, 33 y 34. CP-OPS-14 permanece pendiente. La disminución del porcentaje respecto de la etapa anterior se explica por la ampliación del plan y la revisión conservadora de evidencias, no por casos con estado final fallido. Los casos no equivalen a ejecuciones independientes.
 
 Incidencias registradas y corregidas al cierre de esta etapa: 7 de 7.
+
+### Consolidación del monitoreo de indicadores (25/12/2026)
+
+Se configuró el filtro guardado `KPI-OPS-01 - Primeras respuestas funcionales DEMO` y el panel `KPI-OPS - Dashboard de primeras respuestas funcionales DEMO` en Jira. El gadget de resultados mostró OPDEMO-27 y OPDEMO-28; el gráfico de distribución por responsable mostró una solicitud atendida por Rovo y una por un analista (50 % cada uno). OPDEMO-29 no apareció en el conjunto mostrado.
+
+Se publicó en Confluence, dentro de `CHG-OPE-KPI - Monitoreo de indicadores`, la página `CHG-OPE-KPI-0001 - Resumen ejecutivo de indicadores DEMO`, con metodología, tabla de resultados y gráfico comparativo. Se verificó la navegación desde la página hacia el Dashboard y desde el acceso rápido del espacio de Operaciones en Jira hacia Confluence.
+
+| Indicador                             | Resultado                     |
+|---------------------------------------|-------------------------------|
+| Solicitudes medidas                   | 2                             |
+| Tiempo de Rovo                        | 0,25 min                      |
+| Tiempo del analista                   | 7,30 min                      |
+| Promedio general DEMO                 | 3,775 min (3,78 redondeado)   |
+| Meta de referencia                    | 30 min                        |
+| Diferencia respecto de la meta        | 26,225 min por debajo         |
+| Margen relativo respecto de la meta   | 87,42 % inferior              |
+
+El margen se calcula como (30 − 3,775) / 30 × 100. No representa una reducción frente a una línea base histórica. El gráfico de Confluence se actualiza manualmente; no existe sincronización automática de sus valores con Jira. El Dashboard presenta los resultados del filtro guardado; la expresión JQL exacta queda pendiente de cotejo documental. La distribución por responsable no representa una tasa de automatización en producción.
+
+La consolidación del reporte complementa CP-OPS-13 sin añadir casos al plan ni modificar sus estados: 32 aprobados, cinco parciales y uno pendiente. La muestra de dos tickets no permite acreditar el cumplimiento productivo del KPI.
 
 ## 7. Registro de evidencias
 
@@ -728,68 +746,79 @@ Incidencias registradas y corregidas al cierre de esta etapa: 7 de 7.
 
 ### Evidencias de contingencia y regresión SIN_DOCUMENTACION
 
-| Evidencia | Caso relacionado |
-|-----------|------------------|
-| Nota interna real SIN_DOCUMENTACION de OPDEMO-16 | CP-OPS-09 |
-| Auditoría y nota interna de las 10:12:40 | CP-OPS-21 |
-| Auditoría y nota interna de las 10:14:34 | CP-OPS-22 |
-| Auditoría y nota interna de las 10:17:13 | CP-OPS-10 y CP-OPS-23 |
-| Exportación JSON de TEST-OPS-01-Contingencia en estado DISABLED | CP-OPS-21 a CP-OPS-23 |
+| Evidencia                                                         | Caso relacionado      |
+|-------------------------------------------------------------------|-----------------------|
+| Nota interna real SIN_DOCUMENTACION de OPDEMO-16                  | CP-OPS-09             |
+| Auditoría y nota interna de las 10:12:40                          | CP-OPS-21             |
+| Auditoría y nota interna de las 10:14:34                          | CP-OPS-22             |
+| Auditoría y nota interna de las 10:17:13                          | CP-OPS-10 y CP-OPS-23 |
+| Exportación JSON de TEST-OPS-01-Contingencia en estado DISABLED   | CP-OPS-21 a CP-OPS-23 |
 
 ### Evidencias de validación complementaria del origen y escalamiento
 
-| Evidencia | Caso relacionado |
-|---|---|
-| Comprobación manual del comentario interno y enlace de ATDEMO-2 a OPDEMO-12 (informada por la responsable; captura no aportada en esta validación) | CP-OPS-16 |
-| Captura del ticket OPDEMO-17 y su nota interna GU1 | CP-OPS-20 (control positivo) |
-| Captura del ticket OPDEMO-18 con origen Ninguno y sin comentarios visibles | CP-OPS-20 |
-| Registros de auditoría de OPDEMO-17 y OPDEMO-18 | CP-OPS-20 |
+| Evidencia                                                                                                                                             | Caso relacionado              |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| Comprobación manual del comentario interno y enlace de ATDEMO-2 a OPDEMO-12 (informada por la responsable; captura no aportada en esta validación)    | CP-OPS-16                     |
+| Captura del ticket OPDEMO-17 y su nota interna GU1                                                                                                    | CP-OPS-20 (control positivo)  |
+| Captura del ticket OPDEMO-18 con origen Ninguno y sin comentarios visibles                                                                            | CP-OPS-20                     |
+| Registros de auditoría de OPDEMO-17 y OPDEMO-18                                                                                                       | CP-OPS-20                     |
 
 ### Evidencias de actualización documental
 
-| Evidencia | Caso relacionado |
-|---|---|
-| Página editable CHG-OPE-GU2-0001 en Confluence | CP-OPS-11 |
-| Respuesta pública y auditoría de OPDEMO-19 | CP-OPS-11 |
-| Edición del paso 5 con el texto VALIDACION-RRSS-2026 | CP-OPS-11 |
-| Historial de versiones V1 a V3 y comparación del cambio | CP-OPS-11 |
-| Respuesta pública y auditoría de OPDEMO-20 con el texto de control | CP-OPS-11 |
-| Historial de restauración de V1 como V4 actual | CP-OPS-11 |
+| Evidencia                                                             | Caso relacionado  |
+|-----------------------------------------------------------------------|-------------------|
+| Página editable CHG-OPE-GU2-0001 en Confluence                        | CP-OPS-11         |
+| Respuesta pública y auditoría de OPDEMO-19                            | CP-OPS-11         |
+| Edición del paso 5 con el texto VALIDACION-RRSS-2026                  | CP-OPS-11         |
+| Historial de versiones V1 a V3 y comparación del cambio               | CP-OPS-11         |
+| Respuesta pública y auditoría de OPDEMO-20 con el texto de control    | CP-OPS-11         |
+| Historial de restauración de V1 como V4 actual                        | CP-OPS-11         |
 
 ### Evidencias de visibilidad y permisos
 
-| Evidencia | Caso relacionado |
-|---|---|
-| Configuración de acceso de clientes y sesiones independientes | CP-OPS-12 |
-| Captura de Jira, auditoría y portal de OPDEMO-21 sin nota interna visible al cliente | CP-OPS-12 y CP-OPS-24 |
-| Captura de Jira, auditoría y portal de OPDEMO-22 con respuesta pública | CP-OPS-12 y CP-OPS-25 |
-| Respuesta posterior a restauración documental en OPDEMO-22 | CP-OPS-11 |
-
-| Capturas de los dos intentos de acceso a Confluence con solicitud de acceso y verificación de correo | CP-OPS-12 y CP-OPS-26 |
-| Capturas de Jira, auditoría y portal de OPDEMO-23 | CP-OPS-12 y CP-OPS-27 |
-| Configuración de organizaciones Cliente Demo y Cliente Prueba | CP-OPS-12 y CP-OPS-28 |
-| Captura de OPDEMO-24 en Jira, listado del portal y denegación de acceso directo | CP-OPS-12 y CP-OPS-28 |
+| Evidencia                                                                                             | Caso relacionado      |
+|-------------------------------------------------------------------------------------------------------|-----------------------|
+| Configuración de acceso de clientes y sesiones independientes                                         | CP-OPS-12             |
+| Captura de Jira, auditoría y portal de OPDEMO-21 sin nota interna visible al cliente                  | CP-OPS-12 y CP-OPS-24 |
+| Captura de Jira, auditoría y portal de OPDEMO-22 con respuesta pública                                | CP-OPS-12 y CP-OPS-25 |
+| Respuesta posterior a restauración documental en OPDEMO-22                                            | CP-OPS-11             |
+| Capturas de los dos intentos de acceso a Confluence con solicitud de acceso y verificación de correo  | CP-OPS-12 y CP-OPS-26 |
+| Capturas de Jira, auditoría y portal de OPDEMO-23                                                     | CP-OPS-12 y CP-OPS-27 |
+| Configuración de organizaciones Cliente Demo y Cliente Prueba                                         | CP-OPS-12 y CP-OPS-28 |
+| Captura de OPDEMO-24 en Jira, listado del portal y denegación de acceso directo                       | CP-OPS-12 y CP-OPS-28 |
 
 ### Evidencias de KPI y acuse de recibo (24/12/2026)
 
-| Evidencia | Caso relacionado |
-|---|---|
-| OPDEMO-26: `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png` (referencias recuperadas) | CP-OPS-29, INC-OPS-007 |
-| OPDEMO-27: Jira, portal, acuse y nota GU1 | CP-OPS-35 |
-| OPDEMO-27: auditoría AUTO-OPS-02, `e7a3a742-447c-405f-81e9-8cd9eaa8abc7`, comentario público y campos KPI | CP-OPS-13, 31, 36 |
-| OPDEMO-28: auditoría AUTO-OPS-01, `8b3bd36a-100a-4097-9116-7ea6f1a12dfa`, respuesta pública y campos KPI | CP-OPS-13, 29, 37 |
-| OPDEMO-28: auditoría AUTO-OPS-03, `051c94bb-5d32-40a9-96ea-edc74cbd3507`, acuse y portal | CP-OPS-37 |
-| ATDEMO-3 / OPDEMO-29: auditoría de escalamiento, vínculo, condición de origen y ausencia de comentarios y KPI | CP-OPS-38 |
-| Exportaciones JSON de AUTO-OPS-01, AUTO-OPS-02 y AUTO-OPS-03 | CP-OPS-29 a CP-OPS-38 (configuración, no ejecución) |
+| Evidencia                                                                                                                         | Caso relacionado                                      |
+|-----------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
+| OPDEMO-26: `DEMO_KPI_OPDEMO-26_Tiempo_Corregido.png` y `DEMO_KPI_OPDEMO-26_Auditoria_Correccion.png` (referencias recuperadas)    | CP-OPS-29, INC-OPS-007                                |
+| OPDEMO-27: Jira, portal, acuse y nota GU1                                                                                         | CP-OPS-35                                             |
+| OPDEMO-27: auditoría AUTO-OPS-02, `e7a3a742-447c-405f-81e9-8cd9eaa8abc7`, comentario público y campos KPI                         | CP-OPS-13, 31, 36                                     |
+| OPDEMO-28: auditoría AUTO-OPS-01, `8b3bd36a-100a-4097-9116-7ea6f1a12dfa`, respuesta pública y campos KPI                          | CP-OPS-13, 29, 37                                     |
+| OPDEMO-28: auditoría AUTO-OPS-03, `051c94bb-5d32-40a9-96ea-edc74cbd3507`, acuse y portal                                          | CP-OPS-37                                             |
+| ATDEMO-3 / OPDEMO-29: auditoría de escalamiento, vínculo, condición de origen y ausencia de comentarios y KPI                     | CP-OPS-38                                             |
+| Exportaciones JSON de AUTO-OPS-01, AUTO-OPS-02 y AUTO-OPS-03                                                                      | CP-OPS-29 a CP-OPS-38 (configuración, no ejecución)   |
 
 Las referencias deberán asociarse a las capturas efectivamente disponibles. Para CP-OPS-30, 32, 33 y 34 falta identificar las evidencias individuales; no se asignan identificadores de tickets por inferencia.
+
+### Evidencias del monitoreo de indicadores (25/12/2026)
+
+| Evidencia                                                                                         | Relación                  |
+|---------------------------------------------------------------------------------------------------|---------------------------|
+| Dashboard Jira con resultado del filtro y dos tickets                                             | CP-OPS-13                 |
+| Gráfico de distribución por responsable: un analista y un Rovo                                    | CP-OPS-13                 |
+| Página publicada CHG-OPE-KPI-0001 con gráfico comparativo y metodología                           | CP-OPS-13                 |
+| Acceso desde Confluence al Dashboard, verificado por la responsable                               | Integración de navegación |
+| Acceso rápido del espacio de Operaciones en Jira hacia Confluence, verificado por la responsable  | Integración de navegación |
+
+Las evidencias corresponden a las capturas compartidas y comprobaciones informadas durante la configuración. No constituyen nuevas ejecuciones funcionales ni una validación de actualización automática de Confluence.
 
 ## 8. Validaciones pendientes
 
 - Variantes adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente (no cubiertas por la simulación aprobada).
 - Como ampliación futura de seguridad (fuera del alcance aprobado de CP-OPS-12): permisos específicos de páginas y espacios de Confluence, aislamiento bidireccional entre organizaciones y variantes adicionales de solicitudes adversariales.
 - Evaluación cuantitativa de la calidad de las respuestas.
-- Consolidar el reporte y ampliar la muestra de medición del KPI (CP-OPS-13).
+- Ampliar la muestra de medición del KPI (CP-OPS-13); el reporte DEMO ya fue consolidado. Cotejar la expresión JQL exacta del filtro guardado.
 - Asociar las evidencias individuales de CP-OPS-30, 32, 33 y 34.
 - Evaluar concurrencia entre comentarios y reglas, y distinguir semánticamente respuestas funcionales de otros comentarios públicos del analista. La regla actual no evalúa su contenido.
 - Conservar la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16 junto con la nota interna real ya observada.
@@ -817,6 +846,8 @@ La corrección del KPI negativo en OPDEMO-26 elevó el total acumulado de incide
 
 El 24/12/2026 se verificó la integración del acuse de recibo con los escenarios GU1 y GU2 y la exclusión de solicitudes escaladas. El KPI personalizado registró 7,3 minutos para OPDEMO-27 y 0,25 minutos para OPDEMO-28, con promedio preliminar de 3,775 minutos. El plan ampliado registra 32 de 38 casos aprobados, cinco con validación parcial y uno pendiente. La evaluación cuantitativa de calidad y la medición representativa permanecen pendientes. El registro del analista depende de que su primer comentario público sea funcional; la concurrencia de comentarios puede afectar la selección de la fecha en la regla de Rovo.
 
+El 25/12/2026 se consolidó el monitoreo mediante el Dashboard de Jira y el resumen ejecutivo publicado en Confluence. El promedio de 3,78 minutos cumple la meta en la muestra controlada de dos tickets. Se verificaron los accesos de navegación entre plataformas; la actualización del resumen de Confluence es manual. Se mantienen los estados del plan de pruebas y las limitaciones de representatividad.
+
 Los resultados respaldan la viabilidad técnica de la solución en un ambiente controlado.
 
 La implementación en el ambiente productivo de Chattigo permanece pendiente debido a restricciones de permisos, aprobaciones y cambios de prioridades organizacionales.
@@ -830,3 +861,5 @@ Los resultados fueron documentados retrospectivamente en el repositorio Git, uti
 Las configuraciones de las automatizaciones principal, escalamiento, contingencia, registro KPI del analista y acuse de recibo se respaldan mediante archivos JSON exportados desde Jira Automation.
 
 El control de versiones permite registrar progresivamente las nuevas funcionalidades, pruebas, correcciones y modificaciones realizadas durante las diferentes etapas del proyecto.
+
+La configuración del monitoreo se documenta en [monitoreo-indicadores.md](../documentacion/monitoreo-indicadores.md).

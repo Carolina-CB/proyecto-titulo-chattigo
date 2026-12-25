@@ -31,25 +31,25 @@ Este repositorio contiene los artefactos técnicos, configuraciones exportables,
 
 ## Arquitectura y funcionamiento
 
-Jira Service Management recibe las solicitudes; Jira Automation orquesta los flujos; Rovo analiza el contenido y consulta la base de conocimiento de Confluence. Las reglas interpretan la respuesta JSON y controlan la visibilidad de los comentarios. Los campos personalizados de Jira conservan la medición funcional.
+Jira Service Management recibe las solicitudes; Jira Automation orquesta los flujos; Rovo analiza el contenido y consulta la base de conocimiento de Confluence. Las reglas interpretan la respuesta JSON y controlan la visibilidad de los comentarios. Los campos personalizados de Jira conservan la medición funcional. El componente de monitoreo utiliza un filtro guardado y un Dashboard de Jira para consultar los registros, complementados por un resumen ejecutivo publicado en Confluence.
 
-| Clasificación | Comportamiento de Rovo |
-|---|---|
-| GU2 | Respuesta pública cuando el procedimiento puede ser realizado por el cliente y existe documentación suficiente. |
-| GU1 | Nota interna con orientación y referencia documental para el analista. |
-| SIN_DOCUMENTACION | Nota interna solicitando revisión humana, sin inventar procedimientos. |
-| Resultado inconsistente | Nota interna de contingencia cuando no se cumplen las condiciones de las ramas anteriores. |
+| Clasificación             | Comportamiento de Rovo                                                                                            |
+|---------------------------|-------------------------------------------------------------------------------------------------------------------|
+| GU2                       | Respuesta pública cuando el procedimiento puede ser realizado por el cliente y existe documentación suficiente.   |
+| GU1                       | Nota interna con orientación y referencia documental para el analista.                                            |
+| SIN_DOCUMENTACION         | Nota interna solicitando revisión humana, sin inventar procedimientos.                                            |
+| Resultado inconsistente   | Nota interna de contingencia cuando no se cumplen las condiciones de las ramas anteriores.                        |
 
 ## Automatizaciones
 
-| Regla | Responsabilidad | Estado DEMO |
-|---|---|---|
-| AUTO-OPS-01-PrimeraRespuesta | Clasificación, respuesta pública o nota interna y registro del KPI de Rovo. | Habilitada |
-| AUTO-OPS-02-RegistroKPIAnalista | Registro del primer comentario público elegible de un analista. | Habilitada |
-| AUTO-OPS-03-AcuseRecibo | Confirmación pública de recepción de solicitudes directas, sin registrar el KPI. | Habilitada |
-| AUTO-AT-01-EscalamientoOperaciones | Simulación manual de escalamiento desde ATDEMO hacia OPDEMO. | Habilitada |
-| TEST-OPS-01-Contingencia | Pruebas controladas con JSON simulado y notas exclusivamente internas. | Deshabilitada tras las pruebas |
-| TEST-OPS-02-ValidacionKPI | Validación aislada y corrección del KPI en OPDEMO-26. | Deshabilitada tras las pruebas |
+| Regla                                 | Responsabilidad                                                                   | Estado DEMO                       |
+|---------------------------------------|-----------------------------------------------------------------------------------|-----------------------------------|
+| AUTO-OPS-01-PrimeraRespuesta          | Clasificación, respuesta pública o nota interna y registro del KPI de Rovo.       | Habilitada                        |
+| AUTO-OPS-02-RegistroKPIAnalista       | Registro del primer comentario público elegible de un analista.                   | Habilitada                        |
+| AUTO-OPS-03-AcuseRecibo               | Confirmación pública de recepción de solicitudes directas, sin registrar el KPI.  | Habilitada                        |
+| AUTO-AT-01-EscalamientoOperaciones    | Simulación manual de escalamiento desde ATDEMO hacia OPDEMO.                      | Habilitada                        |
+| TEST-OPS-01-Contingencia              | Pruebas controladas con JSON simulado y notas exclusivamente internas.            | Deshabilitada tras las pruebas    |
+| TEST-OPS-02-ValidacionKPI             | Validación aislada y corrección del KPI en OPDEMO-26.                             | Deshabilitada tras las pruebas    |
 
 Se documentan seis automatizaciones: cuatro operativas DEMO y dos temporales deshabilitadas. La exportación de la segunda regla de prueba se encuentra en [su JSON](automatizaciones/automatizaciones_TEST-OPS-02-ValidacionKPI.json).
 
@@ -66,42 +66,69 @@ Campos personalizados:
 
 El tiempo se calcula como la diferencia en segundos entre la creación del ticket y la primera respuesta funcional pública, dividida por 60. Se busca registrar una sola medición por solicitud directa. Las notas internas, los acuses de recibo, los comentarios del cliente y las solicitudes escaladas no forman parte del indicador. El SLA nativo de Jira puede detenerse con el acuse de recibo, por lo que no sustituye este KPI.
 
+## Monitoreo de indicadores
+
+El 25/12/2026 se consolidó el monitoreo DEMO mediante los siguientes componentes:
+
+- Filtro guardado: `KPI-OPS-01 - Primeras respuestas funcionales DEMO`, para solicitudes directas con primera respuesta funcional registrada.
+- Dashboard: `KPI-OPS - Dashboard de primeras respuestas funcionales DEMO`, con tabla de resultados y gráfico de distribución por responsable.
+- Carpeta de Confluence: `CHG-OPE-KPI - Monitoreo de indicadores`.
+- Página publicada: `CHG-OPE-KPI-0001 - Resumen ejecutivo de indicadores DEMO`, con resultados, metodología y gráfico comparativo respecto de la meta.
+- Navegación verificada desde Confluence al Dashboard y desde el acceso rápido del espacio de Operaciones en Jira hacia Confluence.
+
+El Dashboard consulta los registros de Jira. El resumen ejecutivo de Confluence se actualiza manualmente, dado que los gadgets evaluados no permitieron calcular directamente el promedio del campo numérico personalizado. No se instalaron complementos adicionales. La documentación KPI tiene finalidad de monitoreo y no debe emplearse como fuente de procedimientos GU1 o GU2; su exclusión técnica del conocimiento de Rovo no se ha verificado.
+
+Consultar [monitoreo-indicadores.md](documentacion/monitoreo-indicadores.md) y [estructura-base-conocimiento.md](confluence/estructura-base-conocimiento.md) para conocer la configuración y las limitaciones.
+
 ## Estructura del repositorio
 
 Principales rutas documentadas (no constituye un inventario exhaustivo):
 
-| Ruta | Contenido |
-|---|---|
-| [automatizaciones/](automatizaciones/) | Exportaciones JSON, configuración de flujos y Smart Values. |
-| [confluence/](confluence/) | Estructura y convenciones de la base de conocimiento. |
-| [rovo/](rovo/) | Configuración, instrucciones y formato de respuesta del agente. |
-| [documentacion/](documentacion/) | Configuración complementaria y registro de incidencias. |
-| [pruebas/](pruebas/) | Plan de pruebas y resultados DEMO. |
-| [CHANGELOG.md](CHANGELOG.md) | Historial de cambios. |
+| Ruta                                      | Contenido                                                                                                                     |
+|-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [automatizaciones/](automatizaciones/)    | Exportaciones JSON, configuración de flujos y Smart Values.                                                                   |
+| [confluence/](confluence/)                | Estructura y convenciones de la base de conocimiento.                                                                         |
+| [rovo/](rovo/)                            | Configuración, instrucciones y formato de respuesta del agente.                                                               |
+| [documentacion/](documentacion/)          | Configuración complementaria, registro de incidencias y [monitoreo de indicadores](documentacion/monitoreo-indicadores.md).   |
+| [pruebas/](pruebas/)                      | Plan de pruebas y resultados DEMO.                                                                                            |
+| [CHANGELOG.md](CHANGELOG.md)              | Historial de cambios.                                                                                                         |
 
 Para revisar la solución, consultar [configuracion-flujo.md](automatizaciones/configuracion-flujo.md), [smart-values.md](automatizaciones/smart-values.md), [casos-prueba.md](pruebas/casos-prueba.md), [resultados-demo.md](pruebas/resultados-demo.md) y [registro-incidencias.md](documentacion/registro-incidencias.md).
 
 ## Resultados de validación DEMO
 
-Corte documental: 24/12/2026.
+Corte documental: 25/12/2026. Los estados del plan corresponden a las pruebas consolidadas al 24/12/2026 y se mantienen sin cambios tras configurar el monitoreo.
 
-| Estado | Casos | Porcentaje |
-|---|---:|---:|
-| Aprobado | 32 | 84,21 % |
-| Validación parcial | 5 | 13,16 % |
-| Pendiente | 1 | 2,63 % |
-| Fallido | 0 | 0 % |
-| Total | 38 | 100 % |
+| Estado                | Casos | Porcentaje    |
+|-----------------------|-------|---------------|
+| Aprobado              | 32    | 84,21 %       |
+| Validación parcial    | 5     | 13,16 %       |
+| Pendiente             | 1     | 2,63 %        |
+| Fallido               | 0     | 0 %           |
+| Total                 | 38    | 100 %         |
 
 Se registraron siete incidencias técnicas, todas corregidas en DEMO según los resultados documentados. La séptima corresponde al valor negativo de OPDEMO-26, corregido de −0,633 a +0,633 minutos en una prueba aislada excluida del promedio integrado. El porcentaje de aprobación corresponde al plan documentado, no a ejecuciones independientes ni al avance productivo.
 
-| Ticket | Responsable | Tiempo funcional |
-|---|---|---:|
-| OPDEMO-27 | Analista de Operaciones | 7,30 min |
-| OPDEMO-28 | Rovo | 0,25 min |
-| OPDEMO-29 | No aplica (escalada) | No aplica |
+| Ticket    | Responsable               | Tiempo funcional  |
+|-----------|---------------------------|-------------------|
+| OPDEMO-27 | Analista de Operaciones   | 7,30 min          |
+| OPDEMO-28 | Rovo                      | 0,25 min          |
+| OPDEMO-29 | No aplica (escalada)      | No aplica         |
 
 Promedio preliminar de las dos solicitudes válidas: **3,775 minutos (3,78 redondeado)**. El resultado está por debajo de la meta de 30 minutos para esta muestra, pero no acredita el cumplimiento definitivo del objetivo. CP-OPS-13 permanece en validación parcial; CP-OPS-30, 32, 33 y 34 requieren consolidar evidencia específica. CP-OPS-14 (evaluación cuantitativa de calidad) permanece pendiente.
+
+### Resumen de indicadores de la muestra integrada
+
+| Indicador                                                 | Resultado         |
+|-----------------------------------------------------------|-------------------|
+| Solicitudes directas medidas                              | 2                 |
+| Meta promedio                                             | ≤ 30 min          |
+| Promedio general                                          | 3,78 min          |
+| Respuestas funcionales de Rovo                            | 1 de 2 (50 %)     |
+| Respuestas funcionales del analista                       | 1 de 2 (50 %)     |
+| Solicitudes medidas dentro de la referencia de 30 minutos | 2 de 2 (100 %)    |
+
+Los porcentajes se limitan a esta muestra controlada y no representan tasas de automatización o cumplimiento productivo. La solicitud escalada OPDEMO-29 se excluye del cálculo. Las solicitudes sin respuesta funcional registrada no se contabilizan como tiempos cero.
 
 ## Ambientes
 
@@ -112,7 +139,8 @@ La implementación corporativa permanece pendiente por permisos, aprobaciones y 
 
 ## Limitaciones y próximos pasos
 
-- Consolidar el reporte del KPI y ampliar la muestra de solicitudes.
+- Ampliar la muestra de solicitudes para evaluar el KPI de forma representativa; el reporte DEMO ya fue consolidado.
+- Cotejar la expresión JQL exacta del filtro guardado y mantener actualizado manualmente el resumen de Confluence.
 - Validar la calidad de las respuestas frente a la documentación (meta de al menos 90 %).
 - Consolidar las pruebas de exclusión de notas internas, comentarios de clientes, sobrescritura y comentarios de analistas en solicitudes escaladas.
 - Evaluar concurrencia de comentarios: la rama pública de Rovo utiliza `issue.comments.last.created` después de actualizar los datos del ticket, lo que puede identificar otro comentario si existen ejecuciones simultáneas.
@@ -128,6 +156,8 @@ Las pruebas de seguridad DEMO respaldan la separación de comentarios públicos 
 ## Control de versiones
 
 Se utiliza Git y la convención Conventional Commits para mantener la trazabilidad de las modificaciones.
+
+Versión de cierre DEMO prevista: `v1.0.0-demo`, pendiente de commit, etiquetado y publicación en el repositorio remoto. Esta versión identifica el cierre del alcance DEMO documentado, no una liberación productiva ni la aprobación de todas las pruebas.
 
 El control de versiones mediante Git se inicia con el registro de la configuración existente del ambiente DEMO. Las actividades anteriores se documentan mediante registros de auditoría y evidencias de implementación.
 

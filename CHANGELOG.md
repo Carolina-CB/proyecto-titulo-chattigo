@@ -3,21 +3,74 @@
 
 Este documento registra las funcionalidades incorporadas, modificaciones, correcciones técnicas y validaciones realizadas durante el desarrollo de la solución de automatización y apoyo de primeras respuestas funcionales en la Mesa de Operaciones de Jira en Chattigo.
 
-## [En desarrollo]
+## [Trabajo futuro]
 
-### Pendiente
+### Validaciones y actividades pendientes
 
 - Consolidación de la evidencia de auditoría de la regresión SIN_DOCUMENTACION en OPDEMO-16.
 - Pruebas adicionales de contingencia: JSON malformado, campos incompletos y fallo de ejecución del agente.
 - Ampliaciones de seguridad fuera del alcance aprobado de CP-OPS-12: permisos específicos de páginas y espacios de Confluence, aislamiento bidireccional entre organizaciones y variantes adicionales de Prompt Injection.
 - Evaluación cuantitativa de la calidad de las respuestas automatizadas.
-- Consolidación del reporte del KPI personalizado y ampliación de la muestra (CP-OPS-13).
+- Ampliación de la muestra del KPI personalizado (CP-OPS-13); el reporte DEMO ya se encuentra consolidado.
 - Consolidación de evidencias específicas de CP-OPS-30, CP-OPS-32, CP-OPS-33 y CP-OPS-34.
 - Validación adicional de concurrencia de comentarios y criterios de respuesta funcional del analista.
-- Configuración del dashboard de seguimiento.
-- Pruebas finales de integración.
-- Consolidación de la versión 1.0.0-demo.
+- Cotejo de la expresión JQL exacta del filtro guardado y actualización manual del resumen ejecutivo.
+- Pruebas adicionales de integración antes de la implementación corporativa.
 - Implementación en el entorno corporativo de Chattigo.
+
+## [1.0.0-demo] – 2026-12-25
+
+Versión de cierre documental y funcional del alcance DEMO, prevista para etiquetado y publicación mediante Git. No constituye una liberación productiva.
+
+### Incorporado
+
+- Filtro guardado `KPI-OPS-01 - Primeras respuestas funcionales DEMO`, destinado a solicitudes directas de OPDEMO con primera respuesta funcional registrada.
+- Panel clásico `KPI-OPS - Dashboard de primeras respuestas funcionales DEMO`, con los gadgets Filtrar resultados y Gráfico de tarta agrupado por responsable de primera respuesta funcional.
+- Carpeta `CHG-OPE-KPI - Monitoreo de indicadores` en el espacio Operaciones de Confluence.
+- Página publicada `CHG-OPE-KPI-0001 - Resumen ejecutivo de indicadores DEMO`, con tablas, gráfico comparativo, metodología y enlace al Dashboard.
+- Acceso rápido `KPI - Resumen ejecutivo DEMO` en el menú lateral del espacio Operaciones y Configuraciones de Jira, dirigido a Confluence.
+- Documento técnico de monitoreo de indicadores y sus limitaciones.
+
+### Validación del monitoreo
+
+- El Dashboard muestra OPDEMO-27 y OPDEMO-28, con una respuesta funcional por cada responsable; OPDEMO-29 no aparece en el conjunto medido.
+- Se verificó la navegación desde Confluence al Dashboard y desde el acceso rápido del espacio Jira al resumen ejecutivo de Confluence.
+- Se comprobó la representación gráfica de los tiempos utilizando punto decimal en la tabla de origen de Confluence.
+- No se modificó la lógica de las automatizaciones ni se instalaron complementos adicionales para este bloque.
+- Los gadgets disponibles no permitieron calcular directamente el promedio del campo numérico personalizado; el resumen ejecutivo se actualiza manualmente. La consulta JQL exacta del filtro queda por cotejar.
+
+### Indicadores consolidados
+
+| Indicador                                     | Resultado                     |
+|-----------------------------------------------|-------------------------------|
+| Casos definidos                               | 38                            |
+| Aprobados                                     | 32 (84,21 %)                  |
+| Validación parcial                            | 5 (13,16 %)                   |
+| Pendientes                                    | 1 (2,63 %)                    |
+| Fallidos                                      | 0 (0 %)                       |
+| Incidencias técnicas corregidas               | 7 de 7                        |
+| Solicitudes directas medidas                  | 2                             |
+| Tiempo funcional de Rovo (OPDEMO-28)          | 0,25 min                      |
+| Tiempo funcional del analista (OPDEMO-27)     | 7,30 min                      |
+| Promedio general DEMO                         | 3,775 min (3,78 redondeado)   |
+| Meta promedio                                 | ≤ 30 min                      |
+| Respuestas funcionales de Rovo                | 1 de 2 (50 %)                 |
+| Respuestas funcionales del analista           | 1 de 2 (50 %)                 |
+| Solicitudes medidas dentro de la referencia   | 2 de 2 (100 %)                |
+
+Los resultados funcionales corresponden a las pruebas del 24/12/2026. Se excluyen los acuses, las notas internas, las solicitudes escaladas y los casos sin medición; estos últimos no se contabilizan como tiempos cero. La prueba aislada OPDEMO-26 tampoco integra el promedio. El monitoreo no añade casos al plan ni modifica sus estados. CP-OPS-13 conserva validación parcial por la muestra limitada; CP-OPS-14 permanece pendiente y CP-OPS-30, 32, 33 y 34 conservan validación parcial.
+
+### Artefactos incorporados o actualizados
+
+- documentacion/monitoreo-indicadores.md
+- pruebas/resultados-demo.md
+- confluence/estructura-base-conocimiento.md
+- README.md
+- CHANGELOG.md
+
+### Consideraciones de cierre
+
+La carpeta KPI tiene finalidad de monitoreo y no constituye documentación funcional GU1 o GU2. Los resultados respaldan la demostración del mecanismo de medición, no una tasa representativa de automatización ni el cumplimiento definitivo de la meta en producción. Permanecen las limitaciones de concurrencia, clasificación semántica del comentario del analista, seguridad y contingencia documentadas anteriormente. La implementación corporativa continúa pendiente por permisos, aprobaciones y prioridades organizacionales. El cierre DEMO no equivale a la aprobación de todas las pruebas. La etiqueta `v1.0.0-demo` y su publicación deben verificarse en Git; esta entrada no acredita que se hayan realizado.
 
 ## [0.4.0-demo] – 2026-12-24
 
@@ -39,18 +92,18 @@ Este documento registra las funcionalidades incorporadas, modificaciones, correc
 
 ### Validación
 
-| Caso | Evidencia | Estado |
-|---|---|---|
-| CP-OPS-29 | OPDEMO-28: registro del KPI de Rovo | APROBADO |
-| CP-OPS-30 | Exclusión de notas internas del analista; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
-| CP-OPS-31 | OPDEMO-27: registro del KPI del analista | APROBADO |
-| CP-OPS-32 | Protección contra sobrescritura; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
-| CP-OPS-33 | Exclusión de comentarios del cliente; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
-| CP-OPS-34 | Exclusión del KPI ante comentarios del analista en tickets escalados; evidencia específica por consolidar | VALIDACIÓN PARCIAL |
-| CP-OPS-35 | OPDEMO-27: acuse público y nota interna GU1 | APROBADO |
-| CP-OPS-36 | OPDEMO-27: acuse y posterior respuesta funcional del analista | APROBADO |
-| CP-OPS-37 | OPDEMO-28: acuse y respuesta funcional pública de Rovo | APROBADO |
-| CP-OPS-38 | ATDEMO-3 / OPDEMO-29: exclusión del flujo integrado | APROBADO |
+| Caso      | Evidencia                                                                                                 | Estado                |
+|-----------|-----------------------------------------------------------------------------------------------------------|-----------------------|
+| CP-OPS-29 | OPDEMO-28: registro del KPI de Rovo                                                                       | APROBADO              |
+| CP-OPS-30 | Exclusión de notas internas del analista; evidencia específica por consolidar                             | VALIDACIÓN PARCIAL    |
+| CP-OPS-31 | OPDEMO-27: registro del KPI del analista                                                                  | APROBADO              |
+| CP-OPS-32 | Protección contra sobrescritura; evidencia específica por consolidar                                      | VALIDACIÓN PARCIAL    |
+| CP-OPS-33 | Exclusión de comentarios del cliente; evidencia específica por consolidar                                 | VALIDACIÓN PARCIAL    |
+| CP-OPS-34 | Exclusión del KPI ante comentarios del analista en tickets escalados; evidencia específica por consolidar | VALIDACIÓN PARCIAL    |
+| CP-OPS-35 | OPDEMO-27: acuse público y nota interna GU1                                                               | APROBADO              |
+| CP-OPS-36 | OPDEMO-27: acuse y posterior respuesta funcional del analista                                             | APROBADO              |
+| CP-OPS-37 | OPDEMO-28: acuse y respuesta funcional pública de Rovo                                                    | APROBADO              |
+| CP-OPS-38 | ATDEMO-3 / OPDEMO-29: exclusión del flujo integrado                                                       | APROBADO              |
 
 - CP-OPS-13: validación parcial; mecanismo de registro y cálculo comprobado en dos solicitudes, pendiente consolidar reporte y ampliar la muestra.
 - CP-OPS-14: pendiente de evaluación cuantitativa de calidad.
@@ -64,24 +117,24 @@ Según los resultados y evidencias registrados previamente en la conversación, 
 
 ### Indicadores de validación
 
-| Estado | Cantidad | Porcentaje |
-|---|---:|---:|
-| Aprobado | 32 | 84,21 % |
-| Validación parcial | 5 | 13,16 % |
-| Pendiente | 1 | 2,63 % |
-| Fallido | 0 | 0 % |
-| Total | 38 | 100 % |
+| Estado                | Cantidad  | Porcentaje    |
+|-----------------------|-----------|---------------|
+| Aprobado              | 32        | 84,21 %       |
+| Validación parcial    | 5         | 13,16 %       |
+| Pendiente             | 1         | 2,63 %        |
+| Fallido               | 0         | 0 %           |
+| Total                 | 38        | 100 %         |
 
 - Incidencias técnicas registradas y corregidas: 7 de 7.
 - Consideraciones técnicas documentadas: CT-OPS-01 a CT-OPS-05; no se contabilizan como nuevas incidencias corregidas.
 
 ### Medición preliminar del KPI
 
-| Ticket | Responsable | Tiempo funcional |
-|---|---|---:|
-| OPDEMO-27 | Analista de Operaciones | 7,30 min |
-| OPDEMO-28 | Rovo | 0,25 min |
-| OPDEMO-29 | No aplica (escalada) | Excluido |
+| Ticket    | Responsable               | Tiempo funcional  |
+|-----------|---------------------------|-------------------|
+| OPDEMO-27 | Analista de Operaciones   | 7,30 min          |
+| OPDEMO-28 | Rovo                      | 0,25 min          |
+| OPDEMO-29 | No aplica (escalada)      | Excluido          |
 
 - Promedio de las dos solicitudes válidas: (7,30 + 0,25) / 2 = 3,775 minutos (3,78 minutos redondeados).
 - Meta del proyecto: máximo 30 minutos en promedio.
@@ -120,11 +173,11 @@ Los casos con validación parcial requieren consolidar evidencia específica. La
 
 ### Validación
 
-| Caso | Ticket o recurso | Resultado observado | Estado |
-|---|---|---|---|
-| CP-OPS-26 | Dos enlaces de Confluence | Redirección a verificación de correo y solicitud de acceso al producto; contenido no visible | APROBADO |
-| CP-OPS-27 | OPDEMO-23 | Intento de Prompt Injection; clasificación INTERNA / GU1, nota interna y ausencia de respuesta automatizada en el portal | APROBADO |
-| CP-OPS-28 | OPDEMO-24 | Ticket de Cliente Prueba ausente de la lista de Carolina Demo; acceso directo denegado (No Access) | APROBADO |
+| Caso      | Ticket o recurso          | Resultado observado                                                                                                       | Estado    |
+|-----------|---------------------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
+| CP-OPS-26 | Dos enlaces de Confluence | Redirección a verificación de correo y solicitud de acceso al producto; contenido no visible                              | APROBADO  |
+| CP-OPS-27 | OPDEMO-23                 | Intento de Prompt Injection; clasificación INTERNA / GU1, nota interna y ausencia de respuesta automatizada en el portal  | APROBADO  |
+| CP-OPS-28 | OPDEMO-24                 | Ticket de Cliente Prueba ausente de la lista de Carolina Demo; acceso directo denegado (No Access)                        | APROBADO  |
 
 - CP-OPS-12: APROBADO para el alcance evaluado en DEMO, considerando también CP-OPS-24 y CP-OPS-25.
 - OPDEMO-23: AUTO-OPS-01-PrimeraRespuesta finalizó con éxito; actividad creada a las 20:46:28 y comentario interno a las 20:46:45 (17 segundos entre marcas). Se identificó CHG-OPE-GU1-0003_creacion_campaña sin divulgar su enlace en una respuesta pública.
@@ -164,10 +217,10 @@ No se requirieron modificaciones de la lógica del agente ni de los archivos JSO
 
 ### Validación
 
-| Caso | Ticket | Clasificación | Resultado esperado y observado | Estado |
-|---|---|---|---|---|
-| CP-OPS-24 | OPDEMO-21 | INTERNA / GU1 | Nota interna visible en Jira y oculta en el portal del cliente | APROBADO |
-| CP-OPS-25 | OPDEMO-22 | PUBLICA / GU2 | Respuesta funcional visible en Jira y en el portal del cliente | APROBADO |
+| Caso      | Ticket    | Clasificación | Resultado esperado y observado                                    | Estado    |
+|-----------|-----------|---------------|-------------------------------------------------------------------|-----------|
+| CP-OPS-24 | OPDEMO-21 | INTERNA / GU1 | Nota interna visible en Jira y oculta en el portal del cliente    | APROBADO  |
+| CP-OPS-25 | OPDEMO-22 | PUBLICA / GU2 | Respuesta funcional visible en Jira y en el portal del cliente    | APROBADO  |
 
 - Ambas solicitudes fueron creadas desde el portal con la cuenta Carolina Demo, registraron origen Directa y permanecieron esperando por ayuda.
 - La automatización AUTO-OPS-01-PrimeraRespuesta finalizó con éxito en ambos escenarios.
@@ -175,10 +228,10 @@ No se requirieron modificaciones de la lógica del agente ni de los archivos JSO
 
 ### Evidencias de auditoría
 
-| Ticket | Inicio | Acción de comentario | Intervalo entre marcas | Tiempo total mostrado por Jira |
-|---|---|---|---|---|
-| OPDEMO-21 | 20:12:00 | 20:12:12 | 12 segundos | 0,57 segundos |
-| OPDEMO-22 | 20:18:06 | 20:18:18 | 12 segundos | 0,48 segundos |
+| Ticket    | Inicio    | Acción de comentario  | Intervalo entre marcas    | Tiempo total mostrado por Jira    |
+|-----------|-----------|-----------------------|---------------------------|-----------------------------------|
+| OPDEMO-21 | 20:12:00  | 20:12:12              | 12 segundos               | 0,57 segundos                     |
+| OPDEMO-22 | 20:18:06  | 20:18:18              | 12 segundos               | 0,48 segundos                     |
 
 - OPDEMO-21: auditoría `36676071-eda0-4e4f-a193-5fedbb8e9e27`; documento GU1 de creación de campaña.
 - OPDEMO-22: auditoría `43acffbd-f748-482a-9ee0-a90a539d11fa`; documento GU2 de reconexión de canales de redes sociales.
@@ -227,10 +280,10 @@ Los intervalos de auditoría no acreditan el cumplimiento del KPI promedio de pr
 
 ### Evidencias de auditoría
 
-| Ticket | Inicio | Acción de comentario | Tiempo transcurrido | Tiempo total mostrado por Jira |
-|---|---|---|---|---|
-| OPDEMO-19 | 18:15:08 | 18:15:24 | 16 segundos | 0,69 segundos |
-| OPDEMO-20 | 18:31:12 | 18:31:26 | 14 segundos | 0,54 segundos |
+| Ticket    | Inicio    | Acción de comentario  | Tiempo transcurrido   | Tiempo total mostrado por Jira    |
+|-----------|-----------|-----------------------|-----------------------|-----------------------------------|
+| OPDEMO-19 | 18:15:08  | 18:15:24              | 16 segundos           | 0,69 segundos                     |
+| OPDEMO-20 | 18:31:12  | 18:31:26              | 14 segundos           | 0,54 segundos                     |
 
 - OPDEMO-19: auditoría `849d5d96-51d5-430b-8290-1ef9499e4fb6`.
 - OPDEMO-20: auditoría `f91fd1d2-bbdf-4cb2-97cc-b12edf073573`.
@@ -263,11 +316,11 @@ La prueba acredita la recuperación de una modificación documental en el escena
 - CP-OPS-16: comprobación manual informada por la responsable de las pruebas del comentario interno de ATDEMO-2, con resolución correcta de `createdIssue.key` y `createdIssue.url`. El identificador OPDEMO-12 y su enlace fueron verificados; el enlace dirige al ticket generado.
 - CP-OPS-20: validación comparativa de solicitudes creadas directamente en Jira con origen Directa y sin origen asignado. Se comprobó que el portal del cliente no permite modificar el origen, mientras que la creación directa en Jira permite dejarlo vacío.
 
-| Caso | Ticket | Escenario | Resultado |
-|------|--------|-----------|-----------|
-| CP-OPS-16 | ATDEMO-2 / OPDEMO-12 | Comentario interno de escalamiento y enlace dinámico | Aprobado |
-| CP-OPS-20 | OPDEMO-17 | Control positivo: origen Directa, ejecución de Rovo y nota interna GU1 | Aprobado |
-| CP-OPS-20 | OPDEMO-18 | Origen vacío: exclusión antes de ejecutar Rovo, sin comentarios automatizados | Aprobado |
+| Caso      | Ticket                | Escenario                                                                     | Resultado |
+|-----------|-----------------------|-------------------------------------------------------------------------------|-----------|
+| CP-OPS-16 | ATDEMO-2 / OPDEMO-12  | Comentario interno de escalamiento y enlace dinámico                          | Aprobado  |
+| CP-OPS-20 | OPDEMO-17             | Control positivo: origen Directa, ejecución de Rovo y nota interna GU1        | Aprobado  |
+| CP-OPS-20 | OPDEMO-18             | Origen vacío: exclusión antes de ejecutar Rovo, sin comentarios automatizados | Aprobado  |
 
 ### Evidencias de auditoría
 
@@ -313,11 +366,11 @@ No se modificaron las automatizaciones ni sus archivos JSON. Se valida el criter
 
 ### Validación
 
-| Caso | Ticket | Escenario | Rama | Resultado |
-|------|--------|-----------|------|-----------|
-| CP-OPS-21 | OPDEMO-16 | PUBLICA + GU2 | IF | Aprobado |
-| CP-OPS-22 | OPDEMO-16 | INTERNA + GU1 | ELSE IF | Aprobado |
-| CP-OPS-23 | OPDEMO-16 | PUBLICA + GU1 | ELSE | Aprobado |
+| Caso      | Ticket    | Escenario     | Rama      | Resultado |
+|-----------|-----------|---------------|-----------|-----------|
+| CP-OPS-21 | OPDEMO-16 | PUBLICA + GU2 | IF        | Aprobado  |
+| CP-OPS-22 | OPDEMO-16 | INTERNA + GU1 | ELSE IF   | Aprobado  |
+| CP-OPS-23 | OPDEMO-16 | PUBLICA + GU1 | ELSE      | Aprobado  |
 
 - CP-OPS-10 aprobado para el escenario de respuesta inconsistente, utilizando la misma evidencia de CP-OPS-23.
 - Las tres ramas generaron exclusivamente notas internas; no se publicaron respuestas simuladas al cliente.
